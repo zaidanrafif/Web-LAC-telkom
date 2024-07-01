@@ -1,13 +1,22 @@
-from . import views
+from django.contrib import admin
 from django.urls import path
-
-app_name = 'app'
+from . import views
 
 urlpatterns = [
     path('', views.index, name='index'),
     path('test', views.test, name='test'),
     path('soal', views.soal, name='soal'),
     path('institutions', views.institutions, name='institutions'),
+    # path('kuis/', views.kuis, name='kuis'),
+    path('kuis/', views.kuis, name='kuis'),  # Add this line
+    # path('kuis/<int:quiz_id>/', kuis_view, name='kuis'),
+    # path('kuis', views.kuis, name='kuis'),
+    path('kuis2', views.kuis2, name='kuis2'),
+    path('kuis3', views.kuis3, name='kuis3'),
+    path('kuis4', views.kuis4, name='kuis4'),
+    path('result', views.result_view, name='result_view'),
+    path('register1', views.registration, name='register1'),
+    # path('kuis4', views.kuis4, name='kuis4'),
     path('about', views.about, name='about'),
     path('aatest', views.aatest, name='aatest'),
     path('isikata', views.isikata, name='isikata'),

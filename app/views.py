@@ -2,7 +2,7 @@ from django.shortcuts import get_object_or_404, render
 from . models import Passage, Question, VoiceNote
 from .forms import VoiceNoteForm
 from django.shortcuts import render, get_object_or_404
-from .models import Passage, Question, Question2
+from .models import Passage, Question, Question2, Kuis
  
 def about (request): 
     return render(request, 'about.html')
@@ -90,6 +90,82 @@ def test(request):
 def institutions(request):
     return render(request, 'institutions.html')
 
+
+def kuis(request):
+    task_id = 2  # Manually specified task ID
+    kuis = get_object_or_404(Kuis, task=task_id)  # Fetching quiz based on the task field
+
+    if request.method == 'POST':
+        selected_option = request.POST.get('option')
+        # Process the selected option
+        # For example, save it to the database or check if it's correct
+
+        # Redirect to a specific view or handle the post submission
+        return redirect('kuis2')  # Adjust this to the appropriate view
+
+    return render(request, 'kuis.html', {'kuis': kuis})
+
+def kuis2(request):
+    kuis = get_object_or_404(Kuis, task=1)  # Mengambil kuis dengan task=1
+
+    if request.method == 'POST':
+        selected_option = request.POST.get('option')
+        # Simpan atau proses jawaban yang dipilih
+        # Misalnya simpan ke database atau cek jawaban benar/salah
+
+        return redirect('kuis3')  # Redirect ke halaman berikutnya atau ke halaman yang sama
+
+    return render(request, 'kuis2.html', {'kuis': kuis})
+
+# def kuis3(request):
+#     # Filter tasks untuk hanya menampilkan yang levelnya 1
+#     kuis = Kuis.objects.filter(task=1)
+#     return render(request, 'kuis3.html', {'kuiss': kuis})
+
+def kuis3(request):
+    task_id = 3  # Manually specified task ID
+    kuis = get_object_or_404(Kuis, task=task_id)  # Fetching quiz based on the task field
+
+    if request.method == 'POST':
+        selected_option = request.POST.get('option')
+        # Process the selected option
+        # For example, save it to the database or check if it's correct
+
+        # Redirect to a specific view or handle the post submission
+        # return redirect('kuis4')  # Adjust this to the appropriate view
+
+    return render(request, 'kuis.html', {'kuis': kuis})
+
+def kuis4(request, task_id):
+    if request.method == 'POST':
+        audio_file = request.POST.get('audio_file')
+        correct_answer = request.POST.get('correct_answer')
+        replays_left = request.POST.get('replays_left')
+        
+        Quiz.objects.create(
+            audio_file=audio_file,
+            correct_answer=correct_answer,
+            replays_left=replays_left
+        )
+        
+        return redirect('kuis')  # Redirect to a view that lists quizzes or wherever you want
+
+    return render(request, 'kuis4.html')
+
+def result_view(request):
+    answers = Answer.objects.all()
+    return render(request, 'result.html', {'answers': answers})
+
+def registration(request):
+    if request.method == 'POST':
+        form = RegistrationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('login')  # Ganti 'login' dengan nama URL untuk halaman login
+    else:
+        form = RegistrationForm()
+
+    return render(request, 'register1.html', {'form': form})
 # Fungsi lain tetap sama
 def accordion(request): 
     return render(request, 'accordion.html')

@@ -3,9 +3,9 @@ from django import forms
 from django.contrib.auth.forms import UserCreationForm
 # from .models import CustomUser
 from .models import VoiceNote
-from django import forms
 from django.contrib.auth.models import User
 from .models import UserProfile
+from .models import User
 
 # class CustomUserCreationForm(UserCreationForm):
 #     email = forms.EmailField(required=True)
@@ -27,3 +27,9 @@ class RegistrationForm(forms.ModelForm):
     class Meta:
         model = User
         fields = ('username', 'email', 'password')
+
+        
+# class AnswerEssayForm(forms.ModelForm):
+#     class Meta:
+#         model = AnswerEssay
+#         fields = ['text']
