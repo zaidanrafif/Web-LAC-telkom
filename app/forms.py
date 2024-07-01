@@ -5,10 +5,10 @@ from django.contrib.auth.forms import UserCreationForm
 from .models import VoiceNote
 from django.contrib.auth.models import User
 from .models import UserProfile
-from .models import User
 from django import forms
 from django.contrib.auth.forms import UserCreationForm, UserChangeForm
 from .models import User
+from django import forms
 
 # class CustomUserCreationForm(UserCreationForm):
 #     email = forms.EmailField(required=True)
@@ -66,3 +66,13 @@ class CustomUserChangeForm(UserChangeForm):
     class Meta:
         model = User
         fields = ('email', 'username')
+
+class RegistrationForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ['username', 'email', 'password']
+        
+class LoginForm(forms.Form):
+    email = forms.EmailField(max_length=254, required=True)
+    password = forms.CharField(widget=forms.PasswordInput, required=True)
+        

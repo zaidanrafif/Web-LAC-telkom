@@ -5,10 +5,15 @@ from django.core.validators import MinValueValidator, MaxValueValidator
 #     # text = models.TextField()
 #     text_before_blank = models.TextField()
 #     text_after_blank = models.TextField()
+from django.contrib.auth.models import User
+    
+# class Passage(models.Model):
+#     text = models.TextField()
 
 # class Question(models.Model):
 #     passage = models.ForeignKey(Passage, on_delete=models.CASCADE)
 #     text = models.CharField(max_length=255)
+#     correct_answer = models.CharField(max_length=255)
 
 # class Option(models.Model):
 #     question = models.ForeignKey(Question, on_delete=models.CASCADE)
@@ -122,6 +127,24 @@ class Quiz(models.Model):
 
     def __str__(self):
         return f"Quiz {self.id}"
+    
+
+from django.db import models
+
+class Question(models.Model):
+    text = models.CharField(max_length=255)
+
+    def __str__(self):
+        return self.text
+
+class Answer(models.Model):
+    question = models.ForeignKey(Question, on_delete=models.CASCADE)
+    text = models.CharField(max_length=3, choices=[('yes', 'Yes'), ('no', 'No')])
+    is_correct = models.BooleanField()
+
+    def __str__(self):
+        return f"{self.text} - {self.is_correct}"
+
 
 class User(models.Model):
     username = models.CharField(max_length=100)

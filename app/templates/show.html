@@ -1,0 +1,29 @@
+{% extends 'components/base.html' %}
+{% load static %}
+
+{% block styles %}
+<!-- Add any custom styles here -->
+{% endblock %}
+
+{% block content %}
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Password</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for user in users %}
+            <tr>  
+                <td>{{ user.id }}</td>  
+                <td>{{ user.username }}</td>  
+                <td>{{ user.email }}</td>  
+                <td>{{ user.password }}</td>  
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

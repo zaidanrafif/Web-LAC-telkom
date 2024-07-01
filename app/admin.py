@@ -43,3 +43,16 @@ class UserAdmin(admin.ModelAdmin):
 admin.site.register(Instruction)
 admin.site.register(Image)
 admin.site.register(Audio)
+from.models import Question, Answer
+from.models import User
+
+
+admin.site.register(Answer)
+admin.site.register(Question)
+
+from django.contrib import admin
+
+@admin.register(User)
+class UserAdmin(admin.ModelAdmin):
+    list_display = ('username', 'email')
+    search_fields = ('username', 'email')
