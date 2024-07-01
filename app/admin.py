@@ -2,6 +2,7 @@ from django.contrib import admin
 from . import models
 from . models import Question, Passage, VoiceNote, Question2, Option, Title, Duration, UserProfile
 from .models import Kuis, User, Quiz #Answer
+from .models import Instruction, Image, Audio
 # Register your models here.
 
 admin.site.register(Question)
@@ -36,3 +37,9 @@ class TaskAdmin(admin.ModelAdmin):
 class UserAdmin(admin.ModelAdmin):
     list_display = ('username', 'email')
     search_fields = ('username', 'email')
+
+
+# Register your models here.
+admin.site.register(Instruction)
+admin.site.register(Image)
+admin.site.register(Audio)

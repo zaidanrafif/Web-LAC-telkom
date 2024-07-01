@@ -4,6 +4,11 @@ from .forms import VoiceNoteForm
 from django.shortcuts import render, get_object_or_404
 from .models import Passage, Question, Question2, Kuis
  
+from django.shortcuts import render, redirect
+from django.contrib.auth.decorators import login_required
+from .models import Instruction, Image, Audio, User
+from .forms import CustomUserCreationForm, CustomUserChangeForm
+
 def about (request): 
     return render(request, 'about.html')
 def aatest (request): 
@@ -523,8 +528,14 @@ def register(request):
 
 
 def scroll(request):
-    return render(request, 'scroll.html')
-
+    if request.method == 'POST':
+        form = CustomUserCreationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('login')
+    else:
+        form = CustomUserCreationForm()
+    return render(request, 'register.html', {'form': form})
 
 def services(request):
     return render(request, 'services.html')
@@ -610,171 +621,34 @@ def wysiwyag(request):
 
 def wishlist(request): 
     return render(request, 'wishlist.html')
-
-def treeview(request): 
-    return render(request, 'treeview.html')
-
-def users_list(request): 
-    return render(request, 'users_list.html')
-
-def tooltipandpopover(request): 
-    return render(request, 'tooltipandpopover.html')
-
-def typography(request): 
-    return render(request, 'typography.html')
-
-def timeline(request): 
-    return render(request, 'timeline.html')
-
-def width(request): 
-    return render(request, 'width.html')
-
-def landing(request): 
-    return render(request, 'landing.html')
-
-def loaders(request): 
-    return render(request, 'loaders.html')
-
-def lockscreen(request): 
-    return render(request, 'lockscreen.html')
-
-def login(request): 
-    return render(request, 'login.html')
-
-def mail_compose(request): 
-    return render(request, 'mail-compose.html')
-
-def mail_inbox(request): 
-    return render(request, 'mail-inbox.html')
-
-def mail_read(request): 
-    return render(request, 'mail-read.html')
-
-def mail_settings(request): 
-    return render(request, 'mail-settings.html')
-
-def maps(request): 
-    return render(request, 'maps.html')
-
-def maps1(request): 
-    return render(request, 'maps1.html')
-
-def maps2(request): 
-    return render(request, 'maps2.html')
-
-def margin(request): 
-    return render(request, 'margin.html')
-
-def mediaobject(request): 
-    return render(request, 'mediaobject.html')
-
-def modal(request): 
-    return render(request, 'modal.html')
-
-def navigation(request): 
-    return render(request, 'navigation.html')
-
-def notify(request): 
-    return render(request, 'notify.html')
-
-def offcanvas(request): 
-    return render(request, 'offcanvas.html')
-
-def opacity(request): 
-    return render(request, 'opacity.html')
-
-def padding(request): 
-    return render(request, 'padding.html')
-
-def pagination(request): 
-    return render(request, 'pagination.html')
-
-def panels(request): 
-    return render(request, 'panels.html')
-
-def position(request): 
-    return render(request, 'position.html')
-
-def pricing(request): 
-    return render(request, 'pricing.html')
-
-def product_details(request): 
-    return render(request, 'product-details.html')
-
-def products(request): 
-    return render(request, 'products.html')
-
-def profile(request): 
-    return render(request, 'profile.html')
-
-def progress(request): 
-    return render(request, 'progress.html')
-
-def project_details(request): 
-    return render(request, 'project-details.html')
-
-def project_edit(request): 
-    return render(request, 'project-edit.html')
-
-def project_new(request): 
-    return render(request, 'project-new.html')
-
-def projects_list(request): 
-    return render(request, 'projects-list.html')
-
-def projects(request): 
-    return render(request, 'projects.html')
-
-def rangeslider(request): 
-    return render(request, 'rangeslider.html')
-
-def rating(request): 
-    return render(request, 'rating.html')
-
-def register(request): 
-    return render(request, 'register.html')
-
-def scroll(request): 
-    return render(request, 'scroll.html')
-
-def services(request): 
-    return render(request, 'services.html')
-
-def settings(request): 
-    return render(request, 'settings.html')
-
-def sweetalert(request): 
-    return render(request, 'sweetalert.html')
-
-def switcherpage(request): 
-    return render(request, 'switcherpage.html')
-
-def table_editable(request): 
-    return render(request, 'table-editable.html')
-
-def tables(request): 
-    return render(request, 'tables.html')
-
-def tabs(request): 
-    return render(request, 'tabs.html')
-
-def tags(request): 
-    return render(request, 'tags.html')
-
-def task_create(request): 
-    return render(request, 'task-create.html')
-
-def task_edit(request): 
-    return render(request, 'task-edit.html')
-
-def tasks_list(request): 
-    return render(request, 'tasks-list.html')
-
-def terms(request): 
-    return render(request, 'terms.html')
-
-def thumbnails(request): 
-    return render(request, 'thumbnails.html')
-
-def ticket_details(request):
-    return render(request, 'ticket_details.html')
+def wysiwyag (request): 
+    return render(request, 'wysiwyag.html')
+def kuis1(request):
+    instructions = Instruction.objects.get(pk=1)
+    image = Image.objects.get(pk=8)
+    return render(request, 'kuis1.html', {'instructions': instructions, 'image': image})
+def kuis2(request):
+    instructions = Instruction.objects.get(pk=2)
+    return render(request, 'kuis2farell.html', {'instructions': instructions})
+def kuis3prepare (request): 
+    instructions = Instruction.objects.get(pk=6)
+    image = Image.objects.get(pk=9)
+    return render(request, 'kuis3prepare.html', {'instructions': instructions, 'image': image})
+def kuis3 (request): 
+    instructions = Instruction.objects.get(pk=3)
+    image = Image.objects.get(pk=9)
+    return render(request, 'kuis3farell.html', {'instructions': instructions, 'image': image})
+def kuis4prepare (request): 
+    instructions = Instruction.objects.get(pk=7)
+    audio = Audio.objects.get(pk=1)
+    return render(request, 'kuis4prepare.html', {'instructions': instructions, 'audio': audio})
+def kuis4 (request): 
+    instructions = Instruction.objects.get(pk=4)
+    audio = Audio.objects.get(pk=1)
+    return render(request, 'kuis4farell.html', {'instructions': instructions, 'audio': audio})
+def kuis5prepare (request):
+    instructions = Instruction.objects.get(pk=7)
+    return render(request, 'kuis5prepare.html', {'instructions': instructions})
+def kuis5 (request):
+    instructions = Instruction.objects.get(pk=5)
+    return render(request, 'kuis5.html', {'instructions': instructions})
