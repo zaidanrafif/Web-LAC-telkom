@@ -1,7 +1,46 @@
-from django.shortcuts import render
-
+from django.shortcuts import get_object_or_404, render
+from . models import Passage, Question, VoiceNote
+from .forms import VoiceNoteForm
+ 
 def about (request): 
     return render(request, 'about.html')
+def aatest (request): 
+    return render(request, 'aatest.html')
+def isikata (request): 
+    passage = get_object_or_404(Passage, pk=1)
+    question = get_object_or_404(Question, passage=passage)
+    context = {
+        'passage': passage,
+        'question': question
+    }
+    print(context)
+    return render(request, 'isikata.html', context)
+def summarize(request): 
+    passage = get_object_or_404(Passage, pk=4)
+    context = {
+        'passage': passage
+    }
+    print(context)
+    return render(request, 'summarize.html', context)
+def score (request): 
+    return render(request, 'score.html')
+def statement(request):
+    if request.method == 'POST':
+        form = VoiceNoteForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('statement')
+    else:
+        form = VoiceNoteForm()
+    
+    voice_notes = VoiceNote.objects.all()
+    return render(request, 'statement.html', {'form': form, 'voice_notes': voice_notes})
+def login (request): 
+    return render(request, 'login.html')
+def logout (request): 
+    return render(request, 'logout.html')
+def register (request): 
+    return render(request, 'register.html')
 def accordion (request): 
     return render(request, 'accordion.html')
 def alerts (request): 
@@ -140,8 +179,7 @@ def loaders (request):
     return render(request, 'loaders.html')
 def lockscreen (request): 
     return render(request, 'lockscreen.html')
-def login (request): 
-    return render(request, 'login.html')
+
 def mail_compose (request): 
     return render(request, 'mail-compose.html')
 def mail_inbox (request): 
@@ -202,8 +240,6 @@ def rangeslider (request):
     return render(request, 'rangeslider.html')
 def rating (request): 
     return render(request, 'rating.html')
-def register (request): 
-    return render(request, 'register.html')
 def scroll (request): 
     return render(request, 'scroll.html')
 def services (request): 

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centered Text</title>
+    {% load static %}
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            position: relative;
+        }
+        .back-button {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 10px 20px;
+            background-color: #3B5D87;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .container {
+            text-align: center;
+        }
+        .content {
+            text-align: left;
+            display: inline-block;
+            margin-top: 20px;
+            display: grid; /* Mengaktifkan grid untuk kontainer */
+            grid-template-columns: auto 1fr; /* Mengatur dua kolom, satu untuk gambar dan satu untuk teks */
+            align-items: center; /* Mengatur konten agar sejajar secara vertikal */
+        }
+        .content p {
+            margin: 20px 0;
+        }
+        .images {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+        .button {
+            margin-top: 20px;
+            padding: 10px 30px;
+            background-color: #3B5D87;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .title {
+            margin-top: 10px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .subtitle {
+            color: #ffb400;
+        }
+    </style>
+</head>
+<body>
+    <a href=""><i class="ion-arrow-left-c" data-bs-toggle="tooltip" title="ion-arrow-left-c"></i></a>
+    <div class="container">
+        <div>
+            <p><strong>LACLET</strong> with English Test</p>
+        </div>
+        <div>
+            <img src="{% static 'assets/images/brand/logo-2.png' %}" alt="Logo">
+        </div>
+        <div class="title">Launch your journey — trusted by <br><span class="subtitle">millions</span> of applicants</div>
+        <div class="content">
+            <img src="{% static 'assets/images/brand/logo-2.png' %}" class="images" alt="">
+            <p>Accepted by 5000+ universities</p>
+            <img src="{% static 'assets/images/brand/logo-2.png' %}" class="images" alt="">
+            <p>Get results in as little as 12 hours</p>
+            <img src="{% static 'assets/images/brand/logo-2.png' %}" class="images" alt="">
+            <p>Test anytime, anywhere</p>
+            <img src="{% static 'assets/images/brand/logo-2.png' %}" class="images" alt="">
+            <p>Only $65</p>
+        </div>
+        <div>
+            <button class="button">CONTINUE</button>
+        </div>
+    </div>
+
+    <script>
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+</body>
+</html>
