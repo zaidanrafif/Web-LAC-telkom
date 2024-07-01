@@ -1,0 +1,129 @@
+{% extends 'components/base.html' %}
+{% load static %}
+
+{% block styles %}
+    <!-- Any additional stylesheets can be included here -->
+    <style>
+        .card-body-soal {
+            background-color: #ffffff; /* Warna abu yang diinginkan */
+            padding: 15px; /* Padding untuk memisahkan konten dari tepi */
+            border-radius: 5px; /* Membuat sudut card membulat */
+            margin-right: 10px; /* Jarak antara card-body-soal dan card-body-soal2 */
+        }
+
+        .card-body-soal2 {
+            background-color: #ffffff; /* Warna putih */
+            padding: 15px; /* Padding untuk memisahkan konten dari tepi */
+        }
+
+        .progress .progress-bar {
+            background-color: #ff8c00; 
+        }
+
+        .input-jawab {
+            background-color: #eeeded;
+            padding: 10px; /* Ubah padding untuk menyesuaikan kebutuhan Anda */
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 100%;
+            height: 200px; /* Contoh tinggi elemen input */
+            box-sizing: border-box;
+        }
+
+        .card-body-soal2 .label {
+            border: 1px solid #ccc;
+        }
+
+        .text-placeholder {
+            color: #aaa; /* Warna untuk teks bayangan */
+            font-style: italic; /* Gaya huruf untuk teks bayangan */
+        }
+
+        .btn-quit {
+            background-color: white; /* Warna latar putih */
+            color: gray; /* Warna teks abu-abu */
+            border: 1px solid #ccc; /* Border untuk tombol */
+            padding: 0.25rem 0.5rem; /* Padding untuk tombol */
+            font-size: 0.75rem; /* Ukuran font */
+        }
+
+        .btn-quit:hover {
+            background-color: #f8f9fa; /* Warna latar saat hover */
+            color: darkgray; /* Warna teks saat hover */
+        }
+
+        /* Penyesuaian tambahan jika diperlukan */
+        .mb-5 {
+            margin-bottom: 0.5rem !important; /* Mengurangi margin bawah pada h5 */
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <!-- PAGE-HEADER -->
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Soal</h1>
+        </div>
+        <div class="ms-auto pageheader-btn">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:void(0);">Apps</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Test</li>
+            </ol>
+        </div>
+    </div>
+    <!-- PAGE-HEADER END -->
+
+    <!-- MAIN-CONTENT -->
+    <div class="main-content">
+        <!-- CARD -->
+        <div class="card">
+            <div class="card-body d-flex align-items-center justify-content-between">
+                <h5 class="mb-5 time"><strong>2.54</strong></h5>
+                <button class="btn btn-sm btn-quit ms-auto">Quit Test</button> <!-- Tombol disesuaikan dengan grid Bootstrap -->
+            </div>
+            <div class="card-body">
+                <div class="storage-percent">
+                    <div class="progress fileprogress h-auto ps-0 shadow1">
+                        <span class="progress-bar progress-bar-xs wd-75p received" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 75%;"></span>
+                    </div>
+                    <br>
+                    <div class="d-flex flex-row"> <!-- Menggunakan flexbox untuk mengatur row -->
+                        <div class="card-body-soal">
+                            <strong>Write about the topic below for 5 minutes</strong><br><br>
+                            Describe the last time you did something that challenge you. what did you do? What did you learn from the experience?
+                            <br>
+                            <br>
+                            <textarea class="input-jawab" placeholder="hello, i really dont know yet about this topic, so i just want to write here"></textarea>
+                            <br>
+                            <br>
+                        </div>
+                        <div class="card-body-soal2">
+                            <h4><strong>Write about the topic below for 5 minutes</strong></h4><br>
+                            Explain how this challenging experience pushed you out of your comfort zone. what changes. if any, did you notice in your comfort zone after this experience?
+                            <br>
+                            <br>
+                            <textarea class="input-jawab" placeholder="hi"></textarea>
+                            <br>
+                            <br>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- END CARD EXAMPLE -->
+    </div>
+    <!-- MAIN-CONTENT END -->
+{% endblock %}
+
+{% block scripts %}
+    <!--- TABS JS -->
+    <script src="{% static 'assets/plugins/tabs/jquery.multipurpose_tabcontent.js' %}"></script>
+    <script src="{% static 'assets/plugins/tabs/tab-content.js' %}"></script>
+
+    <!-- Internal Chat js-->
+    <script src="{% static 'assets/js/chat.js' %}"></script>
+
+    <!-- THEMECOLORS JS -->
+    <script src="{% static 'assets/js/themeColors.js' %}"></script>
+{% endblock %}
