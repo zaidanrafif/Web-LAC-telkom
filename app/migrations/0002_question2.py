@@ -11,12 +11,12 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
-        migrations.CreateModel(
-            name='Question2',
-            fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('text', models.CharField(max_length=225)),
-                ('passage', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='app.passage')),
-            ],
-        ),
+        # migrations.CreateModel(
+        #     name='Question2',
+        #     fields=[
+        #         ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+        #         ('text', models.CharField(max_length=225)),
+        #         ('passage', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='app.passage')),
+        #     ],
+        # ),
     ]
