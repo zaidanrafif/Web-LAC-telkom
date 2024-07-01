@@ -1,7 +1,152 @@
-from django.shortcuts import render
+import random
+from django.shortcuts import render, get_object_or_404, redirect
+from .models import Kuis, Answer, Quiz
+from .forms import RegistrationForm
+
 
 def about (request): 
     return render(request, 'about.html')
+
+def kuis(request):
+    task_id = 2  # Manually specified task ID
+    kuis = get_object_or_404(Kuis, task=task_id)  # Fetching quiz based on the task field
+
+    if request.method == 'POST':
+        selected_option = request.POST.get('option')
+        # Process the selected option
+        # For example, save it to the database or check if it's correct
+
+        # Redirect to a specific view or handle the post submission
+        return redirect('kuis2')  # Adjust this to the appropriate view
+
+    return render(request, 'kuis.html', {'kuis': kuis})
+
+def kuis2(request):
+    kuis = get_object_or_404(Kuis, task=1)  # Mengambil kuis dengan task=1
+
+    if request.method == 'POST':
+        selected_option = request.POST.get('option')
+        # Simpan atau proses jawaban yang dipilih
+        # Misalnya simpan ke database atau cek jawaban benar/salah
+
+        return redirect('kuis3')  # Redirect ke halaman berikutnya atau ke halaman yang sama
+
+    return render(request, 'kuis2.html', {'kuis': kuis})
+
+# def kuis3(request):
+#     # Filter tasks untuk hanya menampilkan yang levelnya 1
+#     kuis = Kuis.objects.filter(task=1)
+#     return render(request, 'kuis3.html', {'kuiss': kuis})
+
+def kuis3(request):
+    task_id = 3  # Manually specified task ID
+    kuis = get_object_or_404(Kuis, task=task_id)  # Fetching quiz based on the task field
+
+    if request.method == 'POST':
+        selected_option = request.POST.get('option')
+        # Process the selected option
+        # For example, save it to the database or check if it's correct
+
+        # Redirect to a specific view or handle the post submission
+        # return redirect('kuis4')  # Adjust this to the appropriate view
+
+    return render(request, 'kuis.html', {'kuis': kuis})
+
+def kuis4(request, task_id):
+    if request.method == 'POST':
+        audio_file = request.POST.get('audio_file')
+        correct_answer = request.POST.get('correct_answer')
+        replays_left = request.POST.get('replays_left')
+        
+        Quiz.objects.create(
+            audio_file=audio_file,
+            correct_answer=correct_answer,
+            replays_left=replays_left
+        )
+        
+        return redirect('kuis')  # Redirect to a view that lists quizzes or wherever you want
+
+    return render(request, 'kuis4.html')
+
+def result_view(request):
+    answers = Answer.objects.all()
+    return render(request, 'result.html', {'answers': answers})
+
+def registration(request):
+    if request.method == 'POST':
+        form = RegistrationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('login')  # Ganti 'login' dengan nama URL untuk halaman login
+    else:
+        form = RegistrationForm()
+
+    return render(request, 'register1.html', {'form': form})
+
+from .models import User
+
+def index(request):
+    # Add logic for index view if necessary
+    return render(request, 'index.html')
+# def kuis (request): 
+#     passage = get_object_or_404(Passage, pk=1)  # Gantilah pk=1 dengan ID yang sesuai
+#     question = get_object_or_404(Question, passage=passage)
+#     options = Option.objects.filter(question=question)
+#     context = {
+#         # 'passage': passage,
+#         'passage_before': passage.text_before_blank,
+#         'passage_after': passage.text_after_blank,
+#         'question': question,
+#         'options': options
+#     }
+#     return render(request, 'kuis.html', context)
+# def kuis2 (request): 
+#     passage = get_object_or_404(Passage, pk=4)  # Gantilah pk=1 dengan ID yang sesuai
+#     question = get_object_or_404(Question, passage=passage)
+#     options = Option.objects.filter(question=question)
+#     context = {
+#         # 'passage': passage,
+#         'passage_before': passage.text_before_blank,
+#         'passage_after': passage.text_after_blank,
+#         'question': question,
+#         'options': options
+#     }
+#     return render(request, 'kuis2.html', context)
+# def kuis3 (request):
+#     passage = get_object_or_404(Passage, pk=1)
+#     question = get_object_or_404(Question, passage=passage)
+#     options = Option.objects.filter(question=question)
+#     context = {
+#         # 'passage': passage,
+#         'passage_before': passage.text_before_blank,
+#         'passage_after': passage.text_after_blank,
+#         'question': question,
+#         'options': options
+#     }
+#     print(context)
+#     return render(request, 'kuis3.html', context)
+# def kuis4(request):
+#     question = Question.objects.first()  # Fetch the first question
+#     options = list(Option.objects.filter(question=question))
+#     random.shuffle(options)  # Mengacak opsi
+
+#     if request.method == 'POST':
+#         answer_text = request.POST.get('answer')
+#         is_correct = options[int(answer_text)].is_correct
+#         answer = Answer.objects.create(question=question, text=answer_text, is_correct=is_correct)
+#         return render(request, 'cocok.html', {'question': question, 'submitted': True, 'answer': answer, 'options': options})
+    
+#     return render(request, 'kuis4.html', {'question': question, 'submitted': False, 'options': options})
+# def kuis3(request):
+#     # Filter tasks to only display those with level 1
+#     kuiss = Kuis.objects.filter(task=1)
+#     return render(request, 'kuis3.html', {'kuiss': kuiss})
+
+# def kuis32(request):
+#     # Filter tasks untuk hanya menampilkan yang levelnya 2
+#     task = Task.objects.filter(task=2)
+#     return render(request, 'kuis32.html', {'tasks': task})
+
 def accordion (request): 
     return render(request, 'accordion.html')
 def alerts (request): 
