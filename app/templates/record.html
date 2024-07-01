@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speech to Text</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        .centered-text {
+            color: blue;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 900px;
+            padding: 40px;
+            text-align: center;
+            box-sizing: border-box;
+            position: relative;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .timer {
+            font-size: 2em;
+            color: #333;
+        }
+        .quit-button {
+            background-color: #ffffff;
+            color: #6c757d;
+            border: 2px solid #6c757d;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        .quit-button:hover {
+            background-color: #f8d7da;
+            border-color: #c82333;
+            color: #c82333;
+        }
+        .progress-bar-container {
+            background-color: #e9ecef;
+            height: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            width: 100%;
+            position: relative;
+        }
+        .progress-bar {
+            background-color: #4caf50;
+            height: 100%;
+            border-radius: 5px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+        }
+        .content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .content img {
+            margin-right: 20px;
+            width: 200px; /* reduced image size */
+            height: 200px;
+        }
+        .content p {
+            font-size: 1.2em;
+        }
+        .buttons {
+            display: flex;
+            justify-content: flex-end;
+            width: 100%;
+        }
+        .buttons button {
+            background-color: blue;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .buttons button:disabled {
+            background-color: #d6d8db;
+        }
+        .separator {
+            border-top: 1px solid #ccc;
+            margin: 20px 0;
+        }
+        .next-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="timer" id="timer">05:00</div>
+            <button class="quit-button" onclick="quitTest()">QUIT TEST</button>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="centered-text">Record yourself saying the statement below.</div>
+        <div class="content">
+            {% load static %}
+            <img src="{% static 'assets/images/media/spech.png' %}" alt="counter-image" class="wd-5000 ht-5000">
+            <p>"How can I change this sentence?"</p>
+        </div>
+        <div class="separator"></div>
+        <div class="buttons">
+            <button id="startButton">Start Recording</button>
+            <button id="stopButton" disabled>Stop Recording</button>
+            <button class="next-button">NEXT</button>
+        </div>
+        <p id="status">Recording...</p>
+        <p id="result"></p>
+    </div>
+    <script>
+        const startButton = document.getElementById('startButton');
+        const stopButton = document.getElementById('stopButton');
+        const status = document.getElementById('status');
+        const result = document.getElementById('result');
+        const timer = document.getElementById('timer');
+        const progressBar = document.getElementById('progress-bar');
+
+        let recognition;
+        let isRecording = false;
+        let speechResult = '';
+        let startTime;
+        let timerInterval;
+        let progressInterval;
+
+        // Check for browser support
+        if (!('webkitSpeechRecognition' in window)) {
+            status.innerHTML = 'Web Speech API is not supported in this browser.';
+        } else {
+            recognition = new webkitSpeechRecognition();
+            recognition.continuous = true;
+            recognition.interimResults = false;
+            recognition.lang = 'en-US';
+
+            recognition.onstart = function() {
+                isRecording = true;
+                status.innerHTML = 'Recording...';
+                startButton.disabled = true;
+                stopButton.disabled = false;
+                startTime = new Date();
+                timerInterval = setInterval(updateTimer, 1000);
+                progressInterval = setInterval(updateProgress, 100);
+            };
+
+            recognition.onresult = function(event) {
+                speechResult = '';
+                for (let i = event.resultIndex; i < event.results.length; ++i) {
+                    if (event.results[i].isFinal) {
+                        speechResult += event.results[i][0].transcript;
+                    }
+                }
+                result.innerHTML = 'You said: ' + speechResult;
+            };
+
+            recognition.onerror = function(event) {
+                status.innerHTML = 'Error occurred in recognition: ' + event.error;
+                isRecording = false;
+                startButton.disabled = false;
+                stopButton.disabled = true;
+                clearInterval(timerInterval);
+                clearInterval(progressInterval);
+            };
+
+            recognition.onend = function() {
+                status.innerHTML = 'Recording stopped.';
+                isRecording = false;
+                startButton.disabled = false;
+                stopButton.disabled = true;
+                clearInterval(timerInterval);
+                clearInterval(progressInterval);
+            };
+        }
+
+        startButton.addEventListener('click', () => {
+            if (!isRecording) {
+                recognition.start();
+            }
+        });
+
+        stopButton.addEventListener('click', () => {
+            if (isRecording) {
+                recognition.stop();
+            }
+        });
+
+        function startTimer(duration, display, progressBar) {
+            var timer = duration, minutes, seconds;
+            setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                display.textContent = minutes + ":" + seconds;
+
+                var percent = (timer / duration) * 100;
+                progressBar.style.width = percent + "%";
+
+                if (--timer < 0) {
+                    timer = duration;
+                }
+            }, 1000);
+        }
+
+        window.onload = function () {
+            var timeLimit = 60 * 5; // 5 minutes
+            var display = document.querySelector('#timer');
+            var progressBar = document.querySelector('#progress-bar');
+            startTimer(timeLimit, display, progressBar);
+        };
+
+        function updateProgress() {
+            const now = new Date();
+            const elapsedTime = now - startTime;
+            const progressPercent = (elapsedTime / (60 * 5 * 1000)) * 100;
+            progressBar.style.width = progressPercent + '%';
+        }
+
+        function quitTest() {
+            if (isRecording) {
+                recognition.stop();
+            }
+            alert('Test quit');
+        }
+    </script>
+</body>
+</html>

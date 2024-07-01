@@ -55,6 +55,8 @@ INSTALLED_APPS = [
     'app'
 ]
 
+APPEND_SLASH=False 
+
 MIDDLEWARE = [
 
     # other middleware classes

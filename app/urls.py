@@ -5,6 +5,17 @@ app_name = 'app'
 
 urlpatterns = [
     path('', views.index, name='index'),
+    path('record', views.record, name='record'),
+    path('recordgambar', views.recordgambar, name='recordgambar'),
+    path('essay', views.essay, name='essay'),
+    path('essay1/', views.essay_view, name='essay1'),
+    path('login1', views.login_view, name='login1'),
+    path('show', views.show, name='show'),
+    path('register1', views.registration, name='register1'),
+    # path('register/', views.registration_view, name='register'),
+    path('cocok/', views.cocok, name='cocok'), 
+    path('test', views.test, name='test'),
+    path('coba', views.coba, name='coba'),
     path('about', views.about, name='about'),
     path('accordion', views.accordion, name='accordion'),
     path('alerts', views.alerts, name='alerts'),

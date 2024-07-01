@@ -1,0 +1,116 @@
+{% extends 'components/base.html' %}
+{% load static %}
+
+{% block styles %}
+    <style>
+        .centered-text {
+            color: blue;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .centered-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            position: relative;
+        }
+        .description-text {
+            text-align: center;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        .separator {
+            border-top: 1px solid #ccc;
+            margin: 20px 0;
+        }
+        .continue-button {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background-color: blue;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            z-index: 1;
+        }
+        .quit-button {
+            position: absolute;
+            top: 10px; /* Adjusted from 20px to 10px */
+            right: 20px;
+            background-color: white;
+            color: black;
+            border: 1px solid #ccc;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            z-index: 1;
+        }
+        .progress-container {
+            width: 100%;
+            max-width: 95%; /* Adjust width as needed */
+            background-color: #e0e0e0;
+            height: 10px; /* Adjust height as needed */
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 50px 0 10px; /* Adjusted to add more margin at the top */
+            position: relative;
+            z-index: 0; /* Lower z-index for progress bar */
+        }
+        .progress-bar {
+            width: 50%; /* You can set the progress percentage here */
+            height: 100%;
+            background-color: orange;
+        }
+        .timer {
+            position: absolute;
+            top: 10px; /* Adjusted from 20px to 10px */
+            left: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            z-index: 1;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+<div class="col-md-12">
+    <div class="card">
+        <div class="card-header border-bottom">
+        </div>
+        <div class="card-body centered-image">
+            <div class="timer">0:12</div>
+            <button class="quit-button">Quit Test</button>
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+            <div class="centered-text">Read and Select</div>
+            <img src="{% static 'assets/images/media/select.png' %}" alt="counter-image" class="wd-5000 ht-5000">
+            <div class="mt-4 text-white p-3 br-5">
+                <span id="timer-countinbetween1" class="text-26 mb-0"></span>
+            </div>
+            <p class="description-text">
+                This section will have 15-18 questions. For each question, you will see a word on the screen. You will have 5 seconds to decide if the word is a real word in English.
+            </p>
+            <div class="separator"></div>
+            <button class="continue-button">Continue</button>
+        </div>
+    </div>
+</div><!-- COL-END -->
+{% endblock %}
+
+{% block scripts %}
+    <!-- INTERNAL ion.rangeSlider.min js -->
+    <script src="{% static 'assets/plugins/ion-rangeslider/js/ion.rangeSlider.min.js' %}"></script>
+    <script src="{% static 'assets/js/rangeslider.js' %}"></script>
+
+    <!-- THEMECOLORS JS -->
+    <script src="{% static 'assets/js/themeColors.js' %}"></script>
+{% endblock %}

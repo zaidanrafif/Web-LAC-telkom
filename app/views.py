@@ -1,5 +1,106 @@
 from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
+#from .models import QuizSession, Question, UserAnswer
+from django.utils import timezone
 
+
+from django.shortcuts import render, get_object_or_404, redirect
+from .models import Question, Answer
+
+from django.shortcuts import render
+
+from django.shortcuts import render, redirect
+from .models import QuestionEssay, AnswerEssay
+from django.http import HttpResponse
+
+
+def cocok(request):
+    question = Question.objects.get(id=1)  # Fetch the first question
+    if request.method == 'POST':
+        answer_text = request.POST.get('answer')
+        answer = Answer.objects.create(question=question, text=answer_text, is_correct=(answer_text.lower() == 'yes'))
+        return render(request, 'cocok.html', {'question': question, 'submitted': True, 'answer': answer})
+    return render(request, 'cocok.html', {'question': question, 'submitted': False})
+
+
+from .forms import AnswerEssayForm
+def essay_view(request, question_id):
+    question = get_object_or_404(QuestionEssay, pk=question_id)
+
+    if request.method == 'POST':
+        form = AnswerEssayForm(request.POST)
+        if form.is_valid():
+            answer = form.save(commit=False)
+            answer.question = question
+            answer.save()
+            return HttpResponse("Your answer has been submitted.")
+    else:
+        form = AnswerEssayForm()
+
+    return render(request, 'essay1.html', {'question': question, 'form': form})
+
+from .forms import RegistrationForm
+
+def registration(request):
+    if request.method == 'POST':
+        form = RegistrationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('/login1')  
+    else:
+        form = RegistrationForm()
+
+    return render(request, 'register1.html', {'form': form})
+
+from .models import User
+
+def show(request):  
+    userss = User.objects.all()  
+    return render(request, 'show.html', {'users': userss}) 
+
+from django.shortcuts import render, redirect
+from django.contrib.auth import authenticate, login
+from django.contrib import messages
+from .models import User
+from .forms import LoginForm
+from django.urls import reverse
+
+def login_view(request):
+    if request.method == 'POST':
+        form = RegistrationForm(request.POST)
+        if form.is_valid():
+            email = form.cleaned_data['email']
+            password = form.cleaned_data['password']
+            try:
+                user = User.objects.get(email=email)
+                if user.password == password:  # Simple check, consider hashing passwords
+                    request.session['user_id'] = user.id
+                    return redirect(reverse('index'))  # Redirect to the index page or any other page
+                else:
+                    messages.error(request, 'Invalid email or password')
+            except User.DoesNotExist:
+                messages.error(request, 'Invalid email or password')
+    else:
+        form = RegistrationForm()
+    return render(request, 'login1.html', {'form': form})
+
+
+def recordgambar (request): 
+    return render(request, 'recordgambar.html')
+def record (request): 
+    return render(request, 'record.html')
+def essay1 (request): 
+    return render(request, 'essay1.html')
+def login1 (request): 
+    return render(request, 'login1.html')
+def register1 (request): 
+    return render(request, 'register1.html')
+def essay (request): 
+    return render(request, 'essay.html')
+def test (request): 
+    return render(request, 'test.html')
+def coba (request): 
+    return render(request, 'coba.html')
 def about (request): 
     return render(request, 'about.html')
 def accordion (request): 
