@@ -1,4 +1,7 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.contrib.auth.decorators import login_required
+from .models import Instruction, Image, Audio, User
+from .forms import CustomUserCreationForm, CustomUserChangeForm
 
 def about (request): 
     return render(request, 'about.html')
@@ -203,7 +206,14 @@ def rangeslider (request):
 def rating (request): 
     return render(request, 'rating.html')
 def register (request): 
-    return render(request, 'register.html')
+    if request.method == 'POST':
+        form = CustomUserCreationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('login')
+    else:
+        form = CustomUserCreationForm()
+    return render(request, 'register.html', {'form': form})
 def scroll (request): 
     return render(request, 'scroll.html')
 def services (request): 
@@ -250,3 +260,32 @@ def wishlist (request):
     return render(request, 'wishlist.html')
 def wysiwyag (request): 
     return render(request, 'wysiwyag.html')
+def kuis1(request):
+    instructions = Instruction.objects.get(pk=1)
+    image = Image.objects.get(pk=8)
+    return render(request, 'kuis1.html', {'instructions': instructions, 'image': image})
+def kuis2(request):
+    instructions = Instruction.objects.get(pk=2)
+    return render(request, 'kuis2.html', {'instructions': instructions})
+def kuis3prepare (request): 
+    instructions = Instruction.objects.get(pk=6)
+    image = Image.objects.get(pk=9)
+    return render(request, 'kuis3prepare.html', {'instructions': instructions, 'image': image})
+def kuis3 (request): 
+    instructions = Instruction.objects.get(pk=3)
+    image = Image.objects.get(pk=9)
+    return render(request, 'kuis3.html', {'instructions': instructions, 'image': image})
+def kuis4prepare (request): 
+    instructions = Instruction.objects.get(pk=7)
+    audio = Audio.objects.get(pk=1)
+    return render(request, 'kuis4prepare.html', {'instructions': instructions, 'audio': audio})
+def kuis4 (request): 
+    instructions = Instruction.objects.get(pk=4)
+    audio = Audio.objects.get(pk=1)
+    return render(request, 'kuis4.html', {'instructions': instructions, 'audio': audio})
+def kuis5prepare (request):
+    instructions = Instruction.objects.get(pk=7)
+    return render(request, 'kuis5prepare.html', {'instructions': instructions})
+def kuis5 (request):
+    instructions = Instruction.objects.get(pk=5)
+    return render(request, 'kuis5.html', {'instructions': instructions})

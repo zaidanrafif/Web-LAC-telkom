@@ -130,4 +130,12 @@ urlpatterns = [
     path('width', views.width, name='width'),
     path('wishlist', views.wishlist, name='wishlist'),
     path('wysiwyag', views.wysiwyag, name='wysiwyag'),
+    path('kuis1', views.kuis1, name='kuis1'),
+    path('kuis2', views.kuis2, name='kuis2'),
+    path('kuis3prepare', views.kuis3prepare, name='kuis3prepare'),
+    path('kuis3', views.kuis3, name='kuis3'),
+    path('kuis4prepare', views.kuis4prepare, name='kuis4prepare'),
+    path('kuis4', views.kuis4, name='kuis4'),
+    path('kuis5prepare', views.kuis5prepare, name='kuis5prepare'),
+    path('kuis5', views.kuis5, name='kuis5'),
 ]
