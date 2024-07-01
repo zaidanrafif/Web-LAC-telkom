@@ -5,6 +5,9 @@ app_name = 'app'
 
 urlpatterns = [
     path('', views.index, name='index'),
+    path('test', views.test, name='test'),
+    path('soal', views.soal, name='soal'),
+    path('institutions', views.institutions, name='institutions'),
     path('about', views.about, name='about'),
     path('accordion', views.accordion, name='accordion'),
     path('alerts', views.alerts, name='alerts'),

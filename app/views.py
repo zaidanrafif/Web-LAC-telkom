@@ -1,252 +1,546 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
+from .models import Passage, Question, Option, Title, Duration, UserProfile
+# Register
+from django.shortcuts import render, redirect
+from django.contrib.auth.models import User
+from .forms import RegistrationForm
 
-def about (request): 
+
+def about(request):
     return render(request, 'about.html')
-def accordion (request): 
+
+
+def soal(request):
+    passage = get_object_or_404(Passage)
+    question = get_object_or_404(Question, passage=passage)
+    options = Option.objects.filter(question=question)
+    context = {
+        'passage': passage,
+        'question': question,
+        'options': options
+    }
+    return render(request, 'soal.html', context)
+
+
+def test(request):
+    title = get_object_or_404(Title)
+    duration = get_object_or_404(Duration, title=title)
+    context = {
+        'title': title,
+        'duration': duration
+    }
+    return render(request, 'test.html', context)
+
+
+def institutions(request):
+    return render(request, 'institutions.html')
+
+
+def accordion(request):
     return render(request, 'accordion.html')
-def alerts (request): 
+
+
+def alerts(request):
     return render(request, 'alerts.html')
-def avatar (request): 
+
+
+def avatar(request):
     return render(request, 'avatar.html')
-def background (request): 
+
+
+def background(request):
     return render(request, 'background.html')
-def badge (request): 
+
+
+def badge(request):
     return render(request, 'badge.html')
-def blog_details (request): 
+
+
+def blog_details(request):
     return render(request, 'blog-details.html')
-def blog_edit (request): 
+
+
+def blog_edit(request):
     return render(request, 'blog-edit.html')
-def blog (request): 
+
+
+def blog(request):
     return render(request, 'blog.html')
-def border (request): 
+
+
+def border(request):
     return render(request, 'border.html')
-def breadcrumbs (request): 
+
+
+def breadcrumbs(request):
     return render(request, 'breadcrumbs.html')
-def buttons (request): 
+
+
+def buttons(request):
     return render(request, 'buttons.html')
-def calendar2 (request): 
+
+
+def calendar2(request):
     return render(request, 'calendar2.html')
-def cards (request): 
+
+
+def cards(request):
     return render(request, 'cards.html')
-def carousel (request): 
+
+
+def carousel(request):
     return render(request, 'carousel.html')
-def cart (request): 
+
+
+def cart(request):
     return render(request, 'cart.html')
-def chart_chartjs (request): 
+
+
+def chart_chartjs(request):
     return render(request, 'chart-chartjs.html')
-def chart_echart (request): 
+
+
+def chart_echart(request):
     return render(request, 'chart-echart.html')
-def chart_flot (request): 
+
+
+def chart_flot(request):
     return render(request, 'chart-flot.html')
-def chart_morris (request): 
+
+
+def chart_morris(request):
     return render(request, 'chart-morris.html')
-def chart_nvd3 (request): 
+
+
+def chart_nvd3(request):
     return render(request, 'chart-nvd3.html')
-def chat (request): 
+
+
+def chat(request):
     return render(request, 'chat.html')
-def checkout (request): 
+
+
+def checkout(request):
     return render(request, 'checkout.html')
-def client_create (request): 
+
+
+def client_create(request):
     return render(request, 'client-create.html')
-def clients (request): 
+
+
+def clients(request):
     return render(request, 'clients.html')
-def colors (request): 
+
+
+def colors(request):
     return render(request, 'colors.html')
-def construction (request): 
+
+
+def construction(request):
     return render(request, 'construction.html')
-def counters (request): 
+
+
+def counters(request):
     return render(request, 'counters.html')
-def datatable (request): 
+
+
+def datatable(request):
     return render(request, 'datatable.html')
-def display (request): 
+
+
+def display(request):
     return render(request, 'display.html')
-def dropdown (request): 
+
+
+def dropdown(request):
     return render(request, 'dropdown.html')
-def empty (request): 
+
+
+def empty(request):
     return render(request, 'empty.html')
-def error404 (request): 
+
+
+def error404(request):
     return render(request, 'error404.html')
-def error500 (request): 
+
+
+def error500(request):
     return render(request, 'error500.html')
-def error501 (request): 
+
+
+def error501(request):
     return render(request, 'error501.html')
-def faq (request): 
+
+
+def faq(request):
     return render(request, 'faq.html')
-def file_attachments (request): 
+
+
+def file_attachments(request):
     return render(request, 'file-attachments.html')
-def file_manager_1 (request): 
+
+
+def file_manager_1(request):
     return render(request, 'file-manager-1.html')
-def file_manager_2 (request): 
+
+
+def file_manager_2(request):
     return render(request, 'file-manager-2.html')
-def file_manager (request): 
+
+
+def file_manager(request):
     return render(request, 'file-manager.html')
-def flex (request): 
+
+
+def flex(request):
     return render(request, 'flex.html')
-def footers (request): 
+
+
+def footers(request):
     return render(request, 'footers.html')
-def forgot_password (request): 
+
+
+def forgot_password(request):
     return render(request, 'forgot-password.html')
-def form_advanced (request): 
+
+
+def form_advanced(request):
     return render(request, 'form-advanced.html')
-def form_editable (request): 
+
+
+def form_editable(request):
     return render(request, 'form-editable.html')
-def form_elements (request): 
+
+
+def form_elements(request):
     return render(request, 'form-elements.html')
-def form_layouts (request): 
+
+
+def form_layouts(request):
     return render(request, 'form-layouts.html')
-def form_validation (request): 
+
+
+def form_validation(request):
     return render(request, 'form-validation.html')
-def form_wizard (request): 
+
+
+def form_wizard(request):
     return render(request, 'form-wizard.html')
-def gallery (request): 
+
+
+def gallery(request):
     return render(request, 'gallery.html')
-def height (request): 
+
+
+def height(request):
     return render(request, 'height.html')
-def icons (request): 
+
+
+def icons(request):
     return render(request, 'icons.html')
-def icons2 (request): 
+
+
+def icons2(request):
     return render(request, 'icons2.html')
-def icons3 (request): 
+
+
+def icons3(request):
     return render(request, 'icons3.html')
-def icons4 (request): 
+
+
+def icons4(request):
     return render(request, 'icons4.html')
-def icons5 (request): 
+
+
+def icons5(request):
     return render(request, 'icons5.html')
-def icons6 (request): 
+
+
+def icons6(request):
     return render(request, 'icons6.html')
-def icons7 (request): 
+
+
+def icons7(request):
     return render(request, 'icons7.html')
-def icons8 (request): 
+
+
+def icons8(request):
     return render(request, 'icons8.html')
-def icons9 (request): 
+
+
+def icons9(request):
     return render(request, 'icons9.html')
-def icons10 (request): 
+
+
+def icons10(request):
     return render(request, 'icons10.html')
-def index (request): 
+
+
+def index(request):
     return render(request, 'index.html')
-def invoice_create (request): 
+
+
+def invoice_create(request):
     return render(request, 'invoice-create.html')
-def invoice_details (request): 
+
+
+def invoice_details(request):
     return render(request, 'invoice-details.html')
-def invoice_edit (request): 
+
+
+def invoice_edit(request):
     return render(request, 'invoice-edit.html')
-def invoice_list (request): 
+
+
+def invoice_list(request):
     return render(request, 'invoice-list.html')
-def invoice_timelog (request): 
+
+
+def invoice_timelog(request):
     return render(request, 'invoice-timelog.html')
-def landing (request): 
+
+
+def landing(request):
     return render(request, 'landing.html')
-def loaders (request): 
+
+
+def loaders(request):
     return render(request, 'loaders.html')
-def lockscreen (request): 
+
+
+def lockscreen(request):
     return render(request, 'lockscreen.html')
-def login (request): 
+
+
+def login(request):
     return render(request, 'login.html')
-def mail_compose (request): 
+
+
+def mail_compose(request):
     return render(request, 'mail-compose.html')
-def mail_inbox (request): 
+
+
+def mail_inbox(request):
     return render(request, 'mail-inbox.html')
-def mail_read (request): 
+
+
+def mail_read(request):
     return render(request, 'mail-read.html')
-def mail_settings (request): 
+
+
+def mail_settings(request):
     return render(request, 'mail-settings.html')
-def maps (request): 
+
+
+def maps(request):
     return render(request, 'maps.html')
-def maps1 (request): 
+
+
+def maps1(request):
     return render(request, 'maps1.html')
-def maps2 (request): 
+
+
+def maps2(request):
     return render(request, 'maps2.html')
-def margin (request): 
+
+
+def margin(request):
     return render(request, 'margin.html')
-def mediaobject (request): 
+
+
+def mediaobject(request):
     return render(request, 'mediaobject.html')
-def modal (request): 
+
+
+def modal(request):
     return render(request, 'modal.html')
-def navigation (request): 
+
+
+def navigation(request):
     return render(request, 'navigation.html')
-def notify (request): 
+
+
+def notify(request):
     return render(request, 'notify.html')
-def offcanvas (request): 
+
+
+def offcanvas(request):
     return render(request, 'offcanvas.html')
-def opacity (request): 
+
+
+def opacity(request):
     return render(request, 'opacity.html')
-def padding (request): 
+
+
+def padding(request):
     return render(request, 'padding.html')
-def pagination (request): 
+
+
+def pagination(request):
     return render(request, 'pagination.html')
-def panels (request): 
+
+
+def panels(request):
     return render(request, 'panels.html')
-def position (request): 
+
+
+def position(request):
     return render(request, 'position.html')
-def pricing (request): 
+
+
+def pricing(request):
     return render(request, 'pricing.html')
-def product_details (request): 
+
+
+def product_details(request):
     return render(request, 'product-details.html')
-def products (request): 
+
+
+def products(request):
     return render(request, 'products.html')
-def profile (request): 
+
+
+def profile(request):
     return render(request, 'profile.html')
-def progress (request): 
+
+
+def progress(request):
     return render(request, 'progress.html')
-def project_details (request): 
+
+
+def project_details(request):
     return render(request, 'project-details.html')
-def project_edit (request): 
+
+
+def project_edit(request):
     return render(request, 'project-edit.html')
-def project_new (request): 
+
+
+def project_new(request):
     return render(request, 'project-new.html')
-def projects_list (request): 
+
+
+def projects_list(request):
     return render(request, 'projects-list.html')
-def projects (request): 
+
+
+def projects(request):
     return render(request, 'projects.html')
-def rangeslider (request): 
+
+
+def rangeslider(request):
     return render(request, 'rangeslider.html')
-def rating (request): 
+
+
+def rating(request):
     return render(request, 'rating.html')
-def register (request): 
-    return render(request, 'register.html')
-def scroll (request): 
+
+
+def register(request):
+    if request.method == 'POST':
+        form = RegistrationForm(request.POST)
+        if form.is_valid():
+            # Simpan user
+            user = form.save()
+
+            # Buat profil pengguna (jika diperlukan)
+            UserProfile.objects.create(user=user)
+
+            # Redirect ke halaman sukses atau halaman lain yang diinginkan
+            return redirect('login')
+    else:
+        form = RegistrationForm()
+
+    return render(request, 'register.html', {'form': form})
+
+
+def scroll(request):
     return render(request, 'scroll.html')
-def services (request): 
+
+
+def services(request):
     return render(request, 'services.html')
-def settings (request): 
+
+
+def settings(request):
     return render(request, 'settings.html')
-def sweetalert (request): 
+
+
+def sweetalert(request):
     return render(request, 'sweetalert.html')
-def switcherpage (request): 
+
+
+def switcherpage(request):
     return render(request, 'switcherpage.html')
-def table_editable (request): 
+
+
+def table_editable(request):
     return render(request, 'table-editable.html')
-def tables (request): 
+
+
+def tables(request):
     return render(request, 'tables.html')
-def tabs (request): 
+
+
+def tabs(request):
     return render(request, 'tabs.html')
-def tags (request): 
+
+
+def tags(request):
     return render(request, 'tags.html')
-def task_create (request): 
+
+
+def task_create(request):
     return render(request, 'task-create.html')
-def task_edit (request): 
+
+
+def task_edit(request):
     return render(request, 'task-edit.html')
-def tasks_list (request): 
+
+
+def tasks_list(request):
     return render(request, 'tasks-list.html')
-def terms (request): 
+
+
+def terms(request):
     return render(request, 'terms.html')
-def thumbnails (request): 
+
+
+def thumbnails(request):
     return render(request, 'thumbnails.html')
-def ticket_details (request): 
+
+
+def ticket_details(request):
     return render(request, 'ticket-details.html')
-def timeline (request): 
+
+
+def timeline(request):
     return render(request, 'timeline.html')
-def tooltipandpopover (request): 
+
+
+def tooltipandpopover(request):
     return render(request, 'tooltipandpopover.html')
-def treeview (request): 
+
+
+def treeview(request):
     return render(request, 'treeview.html')
-def typography (request): 
+
+
+def typography(request):
     return render(request, 'typography.html')
-def users_list (request): 
+
+
+def users_list(request):
     return render(request, 'users-list.html')
-def width (request): 
+
+
+def width(request):
     return render(request, 'width.html')
-def wishlist (request): 
+
+
+def wishlist(request):
     return render(request, 'wishlist.html')
-def wysiwyag (request): 
+
+
+def wysiwyag(request):
     return render(request, 'wysiwyag.html')

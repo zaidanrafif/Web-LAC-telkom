@@ -1,0 +1,114 @@
+{% extends 'components/base.html' %} {% load static %} {% block styles %}
+<!-- Any additional stylesheets can be included here -->
+<style>
+  .card-body-soal {
+    background-color: #f0f0f0; /* Warna abu yang diinginkan */
+    padding: 15px; /* Padding untuk memisahkan konten dari tepi */
+    border-radius: 5px; /* Membuat sudut card membulat */
+    margin-right: 10px; /* Jarak antara card-body-soal dan card-body-soal2 */
+  }
+
+  .card-body-soal2 {
+    padding: 15px; /* Padding untuk memisahkan konten dari tepi */
+  }
+
+  .progress .progress-bar {
+    background-color: #ff8c00;
+  }
+
+  .input-jawab {
+    background-color: #eeeded;
+    padding: 5px;
+    border: 1px solid #ccc; /* Garis pinggiran abu-abu untuk input */
+    border-radius: 4px;
+    width: 100%;
+    box-sizing: border-box; /* Agar padding tidak mempengaruhi lebar input */
+  }
+
+  .card-body-soal2 .label {
+    border: 1px solid #ccc;
+  }
+</style>
+{% endblock %} {% block content %}
+<!-- PAGE-HEADER -->
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Soal</h1>
+  </div>
+  <div class="ms-auto pageheader-btn">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="javascript:void(0);">Apps</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Soal</li>
+    </ol>
+  </div>
+</div>
+<!-- PAGE-HEADER END -->
+
+<!-- MAIN-CONTENT -->
+<div class="main-content">
+  <!-- CARD -->
+  <div class="card">
+    <div class="card-body">
+      <h5 class="mb-5 time"><strong>7.30</strong></h5>
+      <div class="storage-percent">
+        <div class="progress fileprogress h-auto ps-0 shadow1">
+          <span
+            class="progress-bar progress-bar-xs wd-15p received"
+            role="progressbar"
+            aria-valuenow="25"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          ></span>
+        </div>
+        <br />
+        <div class="d-flex flex-row">
+          <!-- Menggunakan flexbox untuk mengatur row -->
+          <div class="card-body-soal">
+            <strong>PESSAGE</strong><br /><br />
+            <p>{{passage.text}}</p>
+            <input type="text" class="input-jawab" />
+            <br />
+            <br />
+            <p>
+              Sed ut semper dui. Morbi et odio nec elit elementum eleifend sed a
+              arcu. Proin vitae placerat elit. Vestibulum sit amet metus vitae
+              ipsum facilisis sodales. Donec non mauris in leo finibus ultricies
+              at at elit. In sollicitudin felis eget est placerat, nec eleifend
+              nisi iaculis.
+            </p>
+          </div>
+          <div class="card-body-soal2">
+            <div class="questions-container">
+              <div class="questions"><strong>{{question.text}}</strong></div>
+              <br />
+              <div class="options">
+                {% for option in options %}
+                <label class="options">
+                  <input type="radio" name="options" value="{{option.id}}" />
+                  {{option.text}}
+                </label>
+                {% endfor %}
+              </div>
+              <div class="button-container">
+                <button class="next-button">NEXT</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- END CARD EXAMPLE -->
+</div>
+<!-- MAIN-CONTENT END -->
+{% endblock %} {% block scripts %}
+<!--- TABS JS -->
+<script src="{% static 'assets/plugins/tabs/jquery.multipurpose_tabcontent.js' %}"></script>
+<script src="{% static 'assets/plugins/tabs/tab-content.js' %}"></script>
+
+<!-- Internal Chat js-->
+<script src="{% static 'assets/js/chat.js' %}"></script>
+
+<!-- THEMECOLORS JS -->
+<script src="{% static 'assets/js/themeColors.js' %}"></script>
+{% endblock %}
