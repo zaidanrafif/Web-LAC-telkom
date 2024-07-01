@@ -40,27 +40,6 @@
 																});
 															</script>
 															<script>
-																let mediaRecorder;
-																let stream;
-															
-																// Cek apakah browser mendukung getUserMedia
-																if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-																	navigator.mediaDevices.getUserMedia({ audio: true })
-																	.then(function(str) {
-																		// Izin diberikan dan mikrofon siap digunakan
-																		console.log('Permission granted and microphone ready for use.');
-																		stream = str;
-																		mediaRecorder = new MediaRecorder(stream);
-																	})
-																	.catch(function(err) {
-																		// Gagal mendapatkan akses ke mikrofon
-																		console.log('Failed to gain access to microphone: ', err);
-																	});
-																} else {
-																	// Browser tidak mendukung getUserMedia
-																	console.log('Browser does not support getUserMedia.');
-																}
-															
 																// Countdown timer logic
 																let timerElement = document.getElementById('timer');
 																let progressBarElement = document.getElementById('progressBar');
@@ -81,14 +60,11 @@
 																		remainingTime--;
 																	} else {
 																		window.location.href = 'http://127.0.0.1:8000/kuis5prepare'; // Ganti dengan URL tujuan Anda
-																		mediaRecorder.stop(); // Menghentikan perekaman
 																		return; // Menghentikan eksekusi fungsi setelah pengalihan
 																	}
 																	setTimeout(updateTimer, 1000);
 																}
 															
-																// Mulai perekaman saat timer dimulai
-																mediaRecorder.start();
 																updateTimer();
 															</script>
 														</div>
@@ -158,8 +134,44 @@
                                                                     timeLeft -= 1;
                                                                 }, 1000);
                                                             </script>
-															
+															<script>
+																document.getElementById("myButton").addEventListener("click", function() {
+																	window.location.href = "kuis5prepare";
+																});
+															</script>
+															<script>
+																var mediaRecorder;
+																document.addEventListener('DOMContentLoaded', (event) => {
+																  startRecording();
+																});
 
+																window.addEventListener('pagehide', stopRecording);
+																window.addEventListener('unload', stopRecording);
+																
+																function startRecording() {
+																  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+																	navigator.mediaDevices.getUserMedia({ audio: true })
+																	.then(function(stream) {
+																	  var mediaRecorder = new MediaRecorder(stream);
+																	  mediaRecorder.start();
+																
+																	  window.onbeforeunload = function() {
+																		mediaRecorder.stop();
+																	  };
+																	})
+																	.catch(function(err) {
+																	  console.log('Failed to gain access to microphone: ', err);
+																	});
+																  } else {
+																	console.log('Browser does not support getUserMedia.');
+																  }
+																}
+																function stopRecording() {
+																	if (mediaRecorder && mediaRecorder.state === 'recording') {
+																		mediaRecorder.stop();
+																	}
+																}
+																</script>
                                                             
                                                             
 														</div>
