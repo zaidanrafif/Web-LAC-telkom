@@ -92,6 +92,7 @@
                                                             <hr>
 															<div class="recording-bar">
                                                                 <span id="recording-text">RECORDING...</span>
+																<canvas id="waveform"></canvas>
                                                                 <div class="btn-list text-end mt-3">
                                                                     <button type="button" class="btn btn-info mx-2" id="myButton" disabled>YOU CAN CONTINUE AFTER 30 SECONDS</button>
                                                                 </div>
@@ -130,6 +131,37 @@
 																});
 															</script>
 															<script>
+																var audioContext = new (window.AudioContext || window.webkitAudioContext)();
+																var analyser = audioContext.createAnalyser();
+																analyser.fftSize = 2048;
+																var bufferLength = analyser.frequencyBinCount;
+																var dataArray = new Uint8Array(bufferLength);
+																
+																function drawWaveform() {
+																	requestAnimationFrame(drawWaveform);
+																	analyser.getByteTimeDomainData(dataArray);
+																	var canvas = document.getElementById('waveform');
+																	var context = canvas.getContext('2d');
+																	context.fillStyle = 'rgb(200, 200, 200)';
+																	context.fillRect(0, 0, canvas.width, canvas.height);
+																	context.lineWidth = 2;
+																	context.strokeStyle = 'rgb(0, 0, 0)';
+																	context.beginPath();
+																	var sliceWidth = canvas.width * 1.0 / bufferLength;
+																	var x = 0;
+																	for(var i = 0; i < bufferLength; i++) {
+																		var v = dataArray[i] / 128.0;
+																		var y = v * canvas.height/2;
+																		if(i === 0) {
+																			context.moveTo(x, y);
+																		} else {
+																			context.lineTo(x, y);
+																		}
+																		x += sliceWidth;
+																	}
+																	context.lineTo(canvas.width, canvas.height/2);
+																	context.stroke();
+																}
 																var mediaRecorder;
 																document.addEventListener('DOMContentLoaded', (event) => {
 																  startRecording();
@@ -162,7 +194,6 @@
 																	}
 																}
 																</script>
-                                                            
                                                             
 														</div>
 													</div>																																		

@@ -1,30 +1,132 @@
 from django.db import models
-from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
+from django import forms
 
 class Instruction(models.Model):
     instruction = models.TextField()
 
 class Image(models.Model):
-    image_file = models.ImageField(upload_to='')
+    image_file = models.ImageField(upload_to='image/')
     description = models.TextField()
 
 class Audio(models.Model):
     audio_file = models.FileField(upload_to='')
 
-class UserManager(BaseUserManager):
-    def create_user(self, email, username, password=None):
-        if not email:
-            raise ValueError('Users must have an email address')
-        if not username:
-            raise ValueError('Users must have a username')
-        user = self.model(email=self.normalize_email(email), username=username)
-        user.set_password(password)
-        user.save(using=self._db)
-        return user
-
-class User(AbstractBaseUser):
+class User(models.Model):
+    user_id = models.AutoField(primary_key=True)
+    username = models.CharField(max_length=100)
     email = models.EmailField(unique=True)
-    username = models.CharField(max_length=255, unique=True)
-    objects = UserManager()
-    USERNAME_FIELD = 'email'
-    REQUIRED_FIELDS = ['username']
+    password = models.CharField(max_length=100)
+
+    def _str_(self):
+        return f'User {self.user_id}'
+
+class Test(models.Model):
+    test_id = models.AutoField(primary_key=True)
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    tanggal = models.DateField()
+    durasi = models.DurationField()
+
+    def _str_(self):
+        return f'Test {self.test_id}'
+
+class Practice(models.Model):
+    practice_id = models.AutoField(primary_key=True)
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    tanggal = models.DateField()
+    durasi = models.DurationField()
+
+    def _str_(self):
+        return f'Practice {self.practice_id}'
+
+class Question(models.Model):
+    question_id = models.AutoField(primary_key=True)
+    test = models.ForeignKey(Test, on_delete=models.CASCADE, null=True, blank=True)
+    practice = models.ForeignKey(Practice, on_delete=models.CASCADE, null=True, blank=True)
+
+    def _str_(self):
+        return f'Question {self.question_id}'
+
+class ReadAndSelect(models.Model):
+    read_and_select_id = models.AutoField(primary_key=True)
+    question = models.ForeignKey(Question, on_delete=models.CASCADE)
+    word = models.CharField(max_length=50)
+    true = models.BooleanField(default=True)
+
+    def _str_(self):
+        return f'ReadAndSelect {self.read_and_select_id}'
+
+class ReadAndComplete(models.Model):
+    read_and_complete_id = models.AutoField(primary_key=True)
+    question = models.ForeignKey(Question, on_delete=models.CASCADE)
+    pertanyaan = models.TextField()
+    status = models.CharField(max_length=50)
+
+    def _str_(self):
+        return f'ReadAndComplete {self.read_and_complete_id}'
+
+class FillInTheBlanks(models.Model):
+    fill_in_the_blanks_id = models.AutoField(primary_key=True)
+    question = models.ForeignKey(Question, on_delete=models.CASCADE)
+    paragraf = models.TextField()
+    status = models.CharField(max_length=50)
+
+    def _str_(self):
+        return f'FillInTheBlanks {self.fill_in_the_blanks_id}'
+
+class ListenAndType(models.Model):
+    listen_and_type_id = models.AutoField(primary_key=True)
+    question = models.ForeignKey(Question, on_delete=models.CASCADE)
+    audiofile = models.FileField(upload_to='audio/')
+    jawaban = models.TextField()
+
+    def _str_(self):
+        return f'ListenAndType {self.listen_and_type_id}'
+
+class InteractiveReading(models.Model):
+    interactive_reading_id = models.AutoField(primary_key=True)
+    question = models.ForeignKey(Question, on_delete=models.CASCADE)
+    paragraf = models.TextField()
+    jawaban = models.TextField()
+
+    def _str_(self):
+        return f'InteractiveReading {self.interactive_reading_id}'
+
+class ReadAloud(models.Model):
+    read_aloud_id = models.AutoField(primary_key=True)
+    question = models.ForeignKey(Question, on_delete=models.CASCADE)
+    pertanyaan = models.TextField()
+
+    def _str_(self):
+        return f'ReadAloud {self.read_aloud_id}'
+
+class SpeakAboutThePhoto(models.Model):
+    speak_about_the_photo_id = models.AutoField(primary_key=True)
+    question = models.ForeignKey(Question, on_delete=models.CASCADE)
+    image_file = models.ImageField(upload_to='image/')
+
+    def _str_(self):
+        return f'SpeakAboutThePhoto {self.speak_about_the_photo_id}'
+
+class ReadThenSpeak(models.Model):
+    read_then_speak_id = models.AutoField(primary_key=True)
+    question = models.ForeignKey(Question, on_delete=models.CASCADE)
+    pertanyaan = models.TextField()
+
+    def _str_(self):
+        return f'ReadThenSpeak {self.read_then_speak_id}'
+
+class ListenThenSpeak(models.Model):
+    listen_then_speak_id = models.AutoField(primary_key=True)
+    question = models.ForeignKey(Question, on_delete=models.CASCADE)
+    audiofile = models.FileField(upload_to='audio/')
+
+    def _str_(self):
+        return f'ListenThenSpeak {self.listen_then_speak_id}'
+
+class SpeakingSample(models.Model):
+    speaking_sample_id = models.AutoField(primary_key=True)
+    question = models.ForeignKey(Question, on_delete=models.CASCADE)
+    paragraf = models.TextField()
+
+    def _str_(self):
+        return f'SpeakingSample {self.speaking_sample_id}'

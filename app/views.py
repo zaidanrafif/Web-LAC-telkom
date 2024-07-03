@@ -1,7 +1,5 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth.decorators import login_required
-from .models import Instruction, Image, Audio, User
-from .forms import CustomUserCreationForm, CustomUserChangeForm
+from .models import Instruction, Image, Audio, SpeakAboutThePhoto
 
 def about (request): 
     return render(request, 'about.html')
@@ -205,15 +203,8 @@ def rangeslider (request):
     return render(request, 'rangeslider.html')
 def rating (request): 
     return render(request, 'rating.html')
-def register (request): 
-    if request.method == 'POST':
-        form = CustomUserCreationForm(request.POST)
-        if form.is_valid():
-            form.save()
-            return redirect('login')
-    else:
-        form = CustomUserCreationForm()
-    return render(request, 'register.html', {'form': form})
+def register (request):
+    return render(request, 'register.html')
 def scroll (request): 
     return render(request, 'scroll.html')
 def services (request): 
@@ -269,11 +260,11 @@ def kuis2(request):
     return render(request, 'kuis2.html', {'instructions': instructions})
 def kuis3prepare (request): 
     instructions = Instruction.objects.get(pk=6)
-    image = Image.objects.get(pk=9)
+    image = SpeakAboutThePhoto.objects.get(pk=1)
     return render(request, 'kuis3prepare.html', {'instructions': instructions, 'image': image})
 def kuis3 (request): 
     instructions = Instruction.objects.get(pk=3)
-    image = Image.objects.get(pk=9)
+    image = SpeakAboutThePhoto.objects.get(pk=1)
     return render(request, 'kuis3.html', {'instructions': instructions, 'image': image})
 def kuis4prepare (request): 
     instructions = Instruction.objects.get(pk=7)
