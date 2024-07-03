@@ -52,7 +52,7 @@
 <body>
     <div class="container">
         <h1>Add Quiz</h1>
-        <form method="post" action="{% url 'add_quiz' %}">
+        <form method="post" action="{% url 'kuis5' %}">
             {% csrf_token %}
             <label for="audio_file">Audio file:</label>
             <input type="url" name="audio_file" required>

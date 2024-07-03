@@ -158,7 +158,7 @@
                 {{ question.text }}
             </div>
             <div class="response">
-                <form method="post">
+                <form method="post" action="{% url 'record' %}">
                     {% csrf_token %}
                     {{ form.text.errors }}
                     <textarea name="text" placeholder="Your answer goes here..." rows="10" cols="50">{{ form.text.value }}</textarea>

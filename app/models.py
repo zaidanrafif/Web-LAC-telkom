@@ -169,9 +169,9 @@ class Passage(models.Model):
     text = models.TextField()
 
 
-class Question(models.Model):
-    passage = models.ForeignKey(Passage, on_delete=models.CASCADE)
-    text = models.CharField(max_length=225)
+# class Question(models.Model):
+#     passage = models.ForeignKey(Passage, on_delete=models.CASCADE)
+#     text = models.CharField(max_length=225)
 
 class VoiceNote(models.Model):
     title = models.CharField(max_length=100)

@@ -20,7 +20,6 @@ from .models import Question, Answer
 from django.shortcuts import render
 
 from django.shortcuts import render, redirect
-from .models import QuestionEssay, AnswerEssay
 from django.http import HttpResponse
 
 
@@ -33,7 +32,7 @@ def cocok(request):
     return render(request, 'cocok.html', {'question': question, 'submitted': False})
 
 
-from .forms import AnswerEssayForm
+
 def essay_view(request, question_id):
     question = get_object_or_404(QuestionEssay, pk=question_id)
 
@@ -107,8 +106,8 @@ def register1 (request):
     return render(request, 'register1.html')
 def essay (request): 
     return render(request, 'essay.html')
-def test (request): 
-    return render(request, 'test.html')
+def testjundi (request): 
+    return render(request, 'testjundi.html')
 def coba (request): 
     return render(request, 'coba.html')
 def about (request): 
@@ -116,7 +115,7 @@ def about (request):
 def aatest (request): 
     return render(request, 'aatest.html')
 def isikata (request): 
-    passage = get_object_or_404(Passage, pk=1)
+    passage = get_object_or_404(Passage)
     question = get_object_or_404(Question, passage=passage)
     context = {
         'passage': passage,
@@ -729,14 +728,14 @@ def kuis1(request):
     instructions = Instruction.objects.get(pk=1)
     image = Image.objects.get(pk=8)
     return render(request, 'kuis1.html', {'instructions': instructions, 'image': image})
-def kuis2(request):
+def kuis2farell(request):
     instructions = Instruction.objects.get(pk=2)
     return render(request, 'kuis2farell.html', {'instructions': instructions})
 def kuis3prepare (request): 
     instructions = Instruction.objects.get(pk=6)
     image = Image.objects.get(pk=9)
     return render(request, 'kuis3prepare.html', {'instructions': instructions, 'image': image})
-def kuis3 (request): 
+def kuis3farell (request): 
     instructions = Instruction.objects.get(pk=3)
     image = Image.objects.get(pk=9)
     return render(request, 'kuis3farell.html', {'instructions': instructions, 'image': image})
@@ -744,7 +743,7 @@ def kuis4prepare (request):
     instructions = Instruction.objects.get(pk=7)
     audio = Audio.objects.get(pk=1)
     return render(request, 'kuis4prepare.html', {'instructions': instructions, 'audio': audio})
-def kuis4 (request): 
+def kuis4farell (request): 
     instructions = Instruction.objects.get(pk=4)
     audio = Audio.objects.get(pk=1)
     return render(request, 'kuis4farell.html', {'instructions': instructions, 'audio': audio})

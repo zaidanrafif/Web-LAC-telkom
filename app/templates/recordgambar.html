@@ -142,7 +142,9 @@
         <div class="buttons">
             <button id="startButton">START RECORDING</button>
             <button id="stopButton" disabled>STOP RECORDING</button>
-            <button class="continue-button" disabled>YOU CAN CONTINUE AFTER 3 MINUTES</button>
+            <form action="{% url 'statement' %}">
+                <button class="continue-button" disabled>YOU CAN CONTINUE AFTER 3 MINUTES</button>
+            </form>
         </div>
         <p id="status">Recording...</p>
         <p id="result"></p>

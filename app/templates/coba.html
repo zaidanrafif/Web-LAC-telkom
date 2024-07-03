@@ -99,8 +99,10 @@
             <p class="description-text">
                 This section will have 15-18 questions. For each question, you will see a word on the screen. You will have 5 seconds to decide if the word is a real word in English.
             </p>
-            <div class="separator"></div>
-            <button class="continue-button">Continue</button>
+            <form class="separator" action="{% url 'isikata' %}">
+                <button class="continue-button">Continue</button>
+            </form>
+            
         </div>
     </div>
 </div><!-- COL-END -->

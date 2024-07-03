@@ -78,10 +78,10 @@
 															<div class="col-md-6 mb-3">
 																<textarea class="form-control mb-4" placeholder="Textarea" rows="15" id="myTextarea" oninput="checkInput()"></textarea>
 															</div>
-															<div class="btn-list text-end mt-3">
+															<form class="btn-list text-end mt-3" action="{% url 'kuis3farell' %}">
 																<hr>
 																<button type="button" class="btn btn-info mx-2" id="myButton" disabled>NEXT</button>
-															</div>
+															</form>
 															<script>
 																document.getElementById("myButton").addEventListener("click", function() {
 																	window.location.href = "kuis3prepare";

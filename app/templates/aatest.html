@@ -84,9 +84,9 @@
             <img src="{% static 'assets/images/brand/logo-2.png' %}" class="images" alt="">
             <p>Only $65</p>
         </div>
-        <div>
-            <button class="button">CONTINUE</button>
-        </div>
+        <form action="{% url 'kuis1' %}">
+            <button class="button" >CONTINUE</button>
+        </form>
     </div>
 
     <script>

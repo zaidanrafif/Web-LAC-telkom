@@ -48,7 +48,6 @@ from.models import User
 
 
 admin.site.register(Answer)
-admin.site.register(Question)
 
 from django.contrib import admin
 
