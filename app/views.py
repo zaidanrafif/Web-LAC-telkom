@@ -273,8 +273,8 @@ def registration(request):
 
     return render(request, 'register1.html', {'form': form})
 
-def practice(request): 
-    return render(request, 'practice.html')
+def testenglis(request): 
+    return render(request, 'testenglis.html')
 # Fungsi lain tetap sama
 def accordion(request): 
     return render(request, 'accordion.html')

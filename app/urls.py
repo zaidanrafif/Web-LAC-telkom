@@ -50,7 +50,7 @@ urlpatterns = [
     path('login', views.login, name='login'),
     path('register', views.register, name='register'),
     path('logout', views.logout, name='logout'),
-    path('practice', views.practice, name='practice'),
+    path('testenglis', views.testenglis, name='testenglis'),
     
     path('accordion', views.accordion, name='accordion'),
     path('alerts', views.alerts, name='alerts'),
