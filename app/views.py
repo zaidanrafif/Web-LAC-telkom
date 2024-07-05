@@ -1,16 +1,22 @@
+from .models import User
+from .forms import RegistrationForm
+from django.urls import reverse
+from .forms import LoginForm
+from django.contrib import messages
+from django.contrib.auth import authenticate, login
 from django.shortcuts import get_object_or_404, render
 from . models import Passage, Question, VoiceNote
 from .forms import VoiceNoteForm
 from django.shortcuts import render, get_object_or_404
 from .models import Passage, Question, Question2, Kuis
- 
+
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from .models import Instruction, Image, Audio, User
 from .forms import CustomUserCreationForm, CustomUserChangeForm
 from django.shortcuts import render
 from django.shortcuts import render, get_object_or_404
-#from .models import QuizSession, Question, UserAnswer
+# from .models import QuizSession, Question, UserAnswer
 from django.utils import timezone
 
 
@@ -27,10 +33,10 @@ def cocok(request):
     question = Question.objects.get(id=1)  # Fetch the first question
     if request.method == 'POST':
         answer_text = request.POST.get('answer')
-        answer = Answer.objects.create(question=question, text=answer_text, is_correct=(answer_text.lower() == 'yes'))
+        answer = Answer.objects.create(
+            question=question, text=answer_text, is_correct=(answer_text.lower() == 'yes'))
         return render(request, 'cocok.html', {'question': question, 'submitted': True, 'answer': answer})
     return render(request, 'cocok.html', {'question': question, 'submitted': False})
-
 
 
 def essay_view(request, question_id):
@@ -48,31 +54,23 @@ def essay_view(request, question_id):
 
     return render(request, 'essay1.html', {'question': question, 'form': form})
 
-from .forms import RegistrationForm
 
 def registration(request):
     if request.method == 'POST':
         form = RegistrationForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect('/login1')  
+            return redirect('/login1')
     else:
         form = RegistrationForm()
 
     return render(request, 'register1.html', {'form': form})
 
-from .models import User
 
-def show(request):  
-    userss = User.objects.all()  
-    return render(request, 'show.html', {'users': userss}) 
+def show(request):
+    userss = User.objects.all()
+    return render(request, 'show.html', {'users': userss})
 
-from django.shortcuts import render, redirect
-from django.contrib.auth import authenticate, login
-from django.contrib import messages
-from .models import User
-from .forms import LoginForm
-from django.urls import reverse
 
 def login_view(request):
     if request.method == 'POST':
@@ -84,7 +82,8 @@ def login_view(request):
                 user = User.objects.get(email=email)
                 if user.password == password:  # Simple check, consider hashing passwords
                     request.session['user_id'] = user.id
-                    return redirect(reverse('index'))  # Redirect to the index page or any other page
+                    # Redirect to the index page or any other page
+                    return redirect(reverse('index'))
                 else:
                     messages.error(request, 'Invalid email or password')
             except User.DoesNotExist:
@@ -94,27 +93,47 @@ def login_view(request):
     return render(request, 'login1.html', {'form': form})
 
 
-def recordgambar (request): 
+def recordgambar(request):
     return render(request, 'recordgambar.html')
-def record (request): 
+
+
+def record(request):
     return render(request, 'record.html')
-def essay1 (request): 
+
+
+def essay1(request):
     return render(request, 'essay1.html')
-def login1 (request): 
+
+
+def login1(request):
     return render(request, 'login1.html')
-def register1 (request): 
+
+
+def register1(request):
     return render(request, 'register1.html')
-def essay (request): 
+
+
+def essay(request):
     return render(request, 'essay.html')
-def testjundi (request): 
+
+
+def testjundi(request):
     return render(request, 'testjundi.html')
-def coba (request): 
+
+
+def coba(request):
     return render(request, 'coba.html')
-def about (request): 
+
+
+def about(request):
     return render(request, 'about.html')
-def aatest (request): 
+
+
+def aatest(request):
     return render(request, 'aatest.html')
-def isikata (request): 
+
+
+def isikata(request):
     passage = get_object_or_404(Passage)
     question = get_object_or_404(Question, passage=passage)
     context = {
@@ -123,15 +142,21 @@ def isikata (request):
     }
     print(context)
     return render(request, 'isikata.html', context)
-def summarize(request): 
+
+
+def summarize(request):
     passage = get_object_or_404(Passage, pk=4)
     context = {
         'passage': passage
     }
     print(context)
     return render(request, 'summarize.html', context)
-def score (request): 
+
+
+def score(request):
     return render(request, 'score.html')
+
+
 def statement(request):
     if request.method == 'POST':
         form = VoiceNoteForm(request.POST, request.FILES)
@@ -140,34 +165,40 @@ def statement(request):
             return redirect('statement')
     else:
         form = VoiceNoteForm()
-    
+
     voice_notes = VoiceNote.objects.all()
     return render(request, 'statement.html', {'form': form, 'voice_notes': voice_notes})
-def login (request): 
+
+
+def login(request):
     return render(request, 'login.html')
-def logout (request): 
+
+
+def logout(request):
     return render(request, 'logout.html')
-def register (request): 
+
+
+def register(request):
     return render(request, 'register.html')
+
 
 def EssayQuestion(request):
     # Ambil 'id' atau parameter lain dari request jika diperlukan
-    
-    
+
     # Menggunakan get_object_or_404 dengan kriteria pencarian
     passage = get_object_or_404(Passage)
     question = get_object_or_404(Question, passage=passage)
     question2 = get_object_or_404(Question2, question=question)
-    
+
     context = {
         'passage': passage,
         'question': question,
         'question2': question2
     }
-    
+
     print("TESTTTT")
     print(context)
-    
+
     return render(request, 'EssayQuestion.html', context)
 
 
@@ -184,13 +215,7 @@ def soal(request):
 
 
 def test(request):
-    title = get_object_or_404(Title)
-    duration = get_object_or_404(Duration, title=title)
-    context = {
-        'title': title,
-        'duration': duration
-    }
-    return render(request, 'test.html', context)
+    return render(request, 'test.html')
 
 
 def institutions(request):
@@ -199,7 +224,8 @@ def institutions(request):
 
 def kuis(request):
     task_id = 2  # Manually specified task ID
-    kuis = get_object_or_404(Kuis, task=task_id)  # Fetching quiz based on the task field
+    # Fetching quiz based on the task field
+    kuis = get_object_or_404(Kuis, task=task_id)
 
     if request.method == 'POST':
         selected_option = request.POST.get('option')
@@ -211,6 +237,7 @@ def kuis(request):
 
     return render(request, 'kuis.html', {'kuis': kuis})
 
+
 def kuis2(request):
     kuis = get_object_or_404(Kuis, task=1)  # Mengambil kuis dengan task=1
 
@@ -219,7 +246,8 @@ def kuis2(request):
         # Simpan atau proses jawaban yang dipilih
         # Misalnya simpan ke database atau cek jawaban benar/salah
 
-        return redirect('kuis3')  # Redirect ke halaman berikutnya atau ke halaman yang sama
+        # Redirect ke halaman berikutnya atau ke halaman yang sama
+        return redirect('kuis3')
 
     return render(request, 'kuis2.html', {'kuis': kuis})
 
@@ -228,9 +256,11 @@ def kuis2(request):
 #     kuis = Kuis.objects.filter(task=1)
 #     return render(request, 'kuis3.html', {'kuiss': kuis})
 
+
 def kuis3(request):
     task_id = 3  # Manually specified task ID
-    kuis = get_object_or_404(Kuis, task=task_id)  # Fetching quiz based on the task field
+    # Fetching quiz based on the task field
+    kuis = get_object_or_404(Kuis, task=task_id)
 
     if request.method == 'POST':
         selected_option = request.POST.get('option')
@@ -242,236 +272,313 @@ def kuis3(request):
 
     return render(request, 'kuis.html', {'kuis': kuis})
 
+
 def kuis4(request, task_id):
     if request.method == 'POST':
         audio_file = request.POST.get('audio_file')
         correct_answer = request.POST.get('correct_answer')
         replays_left = request.POST.get('replays_left')
-        
+
         Quiz.objects.create(
             audio_file=audio_file,
             correct_answer=correct_answer,
             replays_left=replays_left
         )
-        
-        return redirect('kuis')  # Redirect to a view that lists quizzes or wherever you want
+
+        # Redirect to a view that lists quizzes or wherever you want
+        return redirect('kuis')
 
     return render(request, 'kuis4.html')
+
 
 def result_view(request):
     answers = Answer.objects.all()
     return render(request, 'result.html', {'answers': answers})
+
 
 def registration(request):
     if request.method == 'POST':
         form = RegistrationForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect('login')  # Ganti 'login' dengan nama URL untuk halaman login
+            # Ganti 'login' dengan nama URL untuk halaman login
+            return redirect('login')
     else:
         form = RegistrationForm()
 
     return render(request, 'register1.html', {'form': form})
+
+
+def practice(request):
+    return render(request, 'practice.html')
 # Fungsi lain tetap sama
-def accordion(request): 
+
+
+def accordion(request):
     return render(request, 'accordion.html')
 
-def alerts(request): 
+
+def alerts(request):
     return render(request, 'alerts.html')
 
-def avatar(request): 
+
+def avatar(request):
     return render(request, 'avatar.html')
 
-def background(request): 
+
+def background(request):
     return render(request, 'background.html')
 
-def badge(request): 
+
+def badge(request):
     return render(request, 'badge.html')
 
-def blog_details(request): 
+
+def blog_details(request):
     return render(request, 'blog-details.html')
 
-def ListenQuestion(request): 
+
+def ListenQuestion(request):
     return render(request, 'ListenQuestion.html')
 
-def blog_edit(request): 
+
+def blog_edit(request):
     return render(request, 'blog-edit.html')
 
-def blog(request): 
+
+def blog(request):
     return render(request, 'blog.html')
 
-def border(request): 
+
+def border(request):
     return render(request, 'border.html')
 
-def breadcrumbs(request): 
+
+def breadcrumbs(request):
     return render(request, 'breadcrumbs.html')
 
-def buttons(request): 
+
+def buttons(request):
     return render(request, 'buttons.html')
 
-def calendar2(request): 
+
+def calendar2(request):
     return render(request, 'calendar2.html')
 
-def cards(request): 
+
+def cards(request):
     return render(request, 'cards.html')
 
-def carousel(request): 
+
+def carousel(request):
     return render(request, 'carousel.html')
 
-def cart(request): 
+
+def cart(request):
     return render(request, 'cart.html')
 
-def chart_chartjs(request): 
+
+def chart_chartjs(request):
     return render(request, 'chart-chartjs.html')
 
-def chart_echart(request): 
+
+def chart_echart(request):
     return render(request, 'chart-echart.html')
 
-def chart_flot(request): 
+
+def chart_flot(request):
     return render(request, 'chart-flot.html')
 
-def chart_morris(request): 
+
+def chart_morris(request):
     return render(request, 'chart-morris.html')
 
-def chart_nvd3(request): 
+
+def chart_nvd3(request):
     return render(request, 'chart-nvd3.html')
 
-def chat(request): 
+
+def chat(request):
     return render(request, 'chat.html')
 
-def checkout(request): 
+
+def checkout(request):
     return render(request, 'checkout.html')
 
-def client_create(request): 
+
+def client_create(request):
     return render(request, 'client-create.html')
 
-def clients(request): 
+
+def clients(request):
     return render(request, 'clients.html')
 
-def colors(request): 
+
+def colors(request):
     return render(request, 'colors.html')
 
-def construction(request): 
+
+def construction(request):
     return render(request, 'construction.html')
 
-def counters(request): 
+
+def counters(request):
     return render(request, 'counters.html')
 
-def datatable(request): 
+
+def datatable(request):
     return render(request, 'datatable.html')
 
-def display(request): 
+
+def display(request):
     return render(request, 'display.html')
 
-def dropdown(request): 
+
+def dropdown(request):
     return render(request, 'dropdown.html')
 
-def empty(request): 
+
+def empty(request):
     return render(request, 'empty.html')
 
-def error404(request): 
+
+def error404(request):
     return render(request, 'error404.html')
 
-def error500(request): 
+
+def error500(request):
     return render(request, 'error500.html')
 
-def error501(request): 
+
+def error501(request):
     return render(request, 'error501.html')
 
-def faq(request): 
+
+def faq(request):
     return render(request, 'faq.html')
 
-def file_attachments(request): 
+
+def file_attachments(request):
     return render(request, 'file-attachments.html')
 
-def file_manager_1(request): 
+
+def file_manager_1(request):
     return render(request, 'file-manager-1.html')
 
-def file_manager_2(request): 
+
+def file_manager_2(request):
     return render(request, 'file-manager-2.html')
 
-def file_manager(request): 
+
+def file_manager(request):
     return render(request, 'file-manager.html')
 
-def flex(request): 
+
+def flex(request):
     return render(request, 'flex.html')
 
-def footers(request): 
+
+def footers(request):
     return render(request, 'footers.html')
 
-def forgot_password(request): 
+
+def forgot_password(request):
     return render(request, 'forgot-password.html')
 
-def form_advanced(request): 
+
+def form_advanced(request):
     return render(request, 'form-advanced.html')
 
-def form_editable(request): 
+
+def form_editable(request):
     return render(request, 'form-editable.html')
 
-def form_elements(request): 
+
+def form_elements(request):
     return render(request, 'form-elements.html')
 
-def form_layouts(request): 
+
+def form_layouts(request):
     return render(request, 'form-layouts.html')
 
-def form_validation(request): 
+
+def form_validation(request):
     return render(request, 'form-validation.html')
 
-def form_wizard(request): 
+
+def form_wizard(request):
     return render(request, 'form-wizard.html')
 
-def gallery(request): 
+
+def gallery(request):
     return render(request, 'gallery.html')
 
-def height(request): 
+
+def height(request):
     return render(request, 'height.html')
 
-def icons(request): 
+
+def icons(request):
     return render(request, 'icons.html')
 
-def icons2(request): 
+
+def icons2(request):
     return render(request, 'icons2.html')
 
-def icons3(request): 
+
+def icons3(request):
     return render(request, 'icons3.html')
 
-def icons4(request): 
+
+def icons4(request):
     return render(request, 'icons4.html')
 
-def icons5(request): 
+
+def icons5(request):
     return render(request, 'icons5.html')
 
-def icons6(request): 
+
+def icons6(request):
     return render(request, 'icons6.html')
 
-def icons7(request): 
+
+def icons7(request):
     return render(request, 'icons7.html')
 
-def icons8(request): 
+
+def icons8(request):
     return render(request, 'icons8.html')
 
-def icons9(request): 
+
+def icons9(request):
     return render(request, 'icons9.html')
 
-def icons10(request): 
+
+def icons10(request):
     return render(request, 'icons10.html')
 
-def index(request): 
+
+def index(request):
     return render(request, 'index.html')
 
-def invoice_create(request): 
+
+def invoice_create(request):
     return render(request, 'invoice-create.html')
 
-def invoice_details(request): 
+
+def invoice_details(request):
     return render(request, 'invoice-details.html')
 
-def invoice_edit(request): 
+
+def invoice_edit(request):
     return render(request, 'invoice-edit.html')
 
-def invoice_list(request): 
+
+def invoice_list(request):
     return render(request, 'invoice-list.html')
 
-def invoice_timelog(request): 
+
+def invoice_timelog(request):
     return render(request, 'invoice-timelog.html')
 
 
@@ -484,7 +591,8 @@ def loaders(request):
 
 
 def lockscreen(request):
-    return render(request, 'lockscreen.html') 
+    return render(request, 'lockscreen.html')
+
 
 def login(request):
     return render(request, 'login.html')
@@ -638,6 +746,7 @@ def scroll(request):
         form = CustomUserCreationForm()
     return render(request, 'register.html', {'form': form})
 
+
 def services(request):
     return render(request, 'services.html')
 
@@ -717,39 +826,59 @@ def users_list(request):
 def width(request):
     return render(request, 'width.html')
 
-def wysiwyag(request): 
+
+def wysiwyag(request):
     return render(request, 'wysiwyag.html')
 
-def wishlist(request): 
+
+def wishlist(request):
     return render(request, 'wishlist.html')
-def wysiwyag (request): 
+
+
+def wysiwyag(request):
     return render(request, 'wysiwyag.html')
+
+
 def kuis1(request):
     instructions = Instruction.objects.get(pk=1)
     image = Image.objects.get(pk=8)
     return render(request, 'kuis1.html', {'instructions': instructions, 'image': image})
+
+
 def kuis2farell(request):
     instructions = Instruction.objects.get(pk=2)
     return render(request, 'kuis2farell.html', {'instructions': instructions})
-def kuis3prepare (request): 
+
+
+def kuis3prepare(request):
     instructions = Instruction.objects.get(pk=6)
     image = Image.objects.get(pk=9)
     return render(request, 'kuis3prepare.html', {'instructions': instructions, 'image': image})
-def kuis3farell (request): 
+
+
+def kuis3farell(request):
     instructions = Instruction.objects.get(pk=3)
     image = Image.objects.get(pk=9)
     return render(request, 'kuis3farell.html', {'instructions': instructions, 'image': image})
-def kuis4prepare (request): 
+
+
+def kuis4prepare(request):
     instructions = Instruction.objects.get(pk=7)
     audio = Audio.objects.get(pk=1)
     return render(request, 'kuis4prepare.html', {'instructions': instructions, 'audio': audio})
-def kuis4farell (request): 
+
+
+def kuis4farell(request):
     instructions = Instruction.objects.get(pk=4)
     audio = Audio.objects.get(pk=1)
     return render(request, 'kuis4farell.html', {'instructions': instructions, 'audio': audio})
-def kuis5prepare (request):
+
+
+def kuis5prepare(request):
     instructions = Instruction.objects.get(pk=7)
     return render(request, 'kuis5prepare.html', {'instructions': instructions})
-def kuis5 (request):
+
+
+def kuis5(request):
     instructions = Instruction.objects.get(pk=5)
     return render(request, 'kuis5.html', {'instructions': instructions})
