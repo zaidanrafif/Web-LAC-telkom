@@ -5,7 +5,7 @@ from .import views
 urlpatterns = [
     path('', views.login, name='index'),
     path('about', views.about, name='about'),
-    path('test', views.test, name='test'),
+    path('testinfo', views.testinfo, name='testinfo'),
     path('soal', views.soal, name='soal'),
     path('institutions', views.institutions, name='institutions'),
     path('register1', views.registration, name='register1'),
@@ -50,7 +50,8 @@ urlpatterns = [
     path('login', views.login, name='login'),
     path('register', views.register, name='register'),
     path('logout', views.logout, name='logout'),
-
+    path('practice', views.practice, name='practice'),
+    
     path('accordion', views.accordion, name='accordion'),
     path('alerts', views.alerts, name='alerts'),
     path('avatar', views.avatar, name='avatar'),

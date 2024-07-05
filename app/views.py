@@ -183,14 +183,14 @@ def soal(request):
     return render(request, 'soal.html', context)
 
 
-def test(request):
-    title = get_object_or_404(Title)
-    duration = get_object_or_404(Duration, title=title)
-    context = {
-        'title': title,
-        'duration': duration
-    }
-    return render(request, 'test.html', context)
+def testinfo(request):
+    # title = get_object_or_404(Title)
+    # duration = get_object_or_404(Duration, title=title)
+    # context = {
+    #     'title': title,
+    #     'duration': duration
+    # }
+    return render(request, 'test.html')
 
 
 def institutions(request):
@@ -272,6 +272,9 @@ def registration(request):
         form = RegistrationForm()
 
     return render(request, 'register1.html', {'form': form})
+
+def practice(request): 
+    return render(request, 'practice.html')
 # Fungsi lain tetap sama
 def accordion(request): 
     return render(request, 'accordion.html')
