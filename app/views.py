@@ -1,5 +1,6 @@
-from django.shortcuts import render, redirect
-from .models import Instruction, Image, Audio, SpeakAboutThePhoto
+from django.shortcuts import render, get_object_or_404, redirect
+from .models import Instruction, Image, Audio, WriteAboutThePhoto ,ReadAndSelect, SpeakAboutThePhoto, SpeakAboutThePhoto, ListenThenSpeak, ReadThenSpeak, SpeakingSample
+from django.contrib import messages
 
 def about (request): 
     return render(request, 'about.html')
@@ -252,31 +253,61 @@ def wishlist (request):
 def wysiwyag (request): 
     return render(request, 'wysiwyag.html')
 def kuis1(request):
-    instructions = Instruction.objects.get(pk=1)
-    image = Image.objects.get(pk=8)
-    return render(request, 'kuis1.html', {'instructions': instructions, 'image': image})
+    image = WriteAboutThePhoto.objects.get(pk=1)
+    return render(request, 'kuis1.html', {'image': image})
 def kuis2(request):
     instructions = Instruction.objects.get(pk=2)
     return render(request, 'kuis2.html', {'instructions': instructions})
 def kuis3prepare (request): 
-    instructions = Instruction.objects.get(pk=6)
-    image = SpeakAboutThePhoto.objects.get(pk=1)
-    return render(request, 'kuis3prepare.html', {'instructions': instructions, 'image': image})
-def kuis3 (request): 
-    instructions = Instruction.objects.get(pk=3)
-    image = SpeakAboutThePhoto.objects.get(pk=1)
-    return render(request, 'kuis3.html', {'instructions': instructions, 'image': image})
+    satp = SpeakAboutThePhoto.objects.get(pk=1)
+    return render(request, 'kuis3prepare.html', {'image': satp})
+def kuis3 (request):
+    satp = SpeakAboutThePhoto.objects.get(pk=1)
+    return render(request, 'kuis3.html', {'image': satp, 'sample': satp})
 def kuis4prepare (request): 
-    instructions = Instruction.objects.get(pk=7)
-    audio = Audio.objects.get(pk=1)
-    return render(request, 'kuis4prepare.html', {'instructions': instructions, 'audio': audio})
+    lts = ListenThenSpeak.objects.get(pk=11)
+    return render(request, 'kuis4prepare.html', {'audio': lts})
 def kuis4 (request): 
-    instructions = Instruction.objects.get(pk=4)
-    audio = Audio.objects.get(pk=1)
-    return render(request, 'kuis4.html', {'instructions': instructions, 'audio': audio})
+    lts = ListenThenSpeak.objects.get(pk=11)
+    return render(request, 'kuis4.html', {'sample': lts})
 def kuis5prepare (request):
-    instructions = Instruction.objects.get(pk=7)
-    return render(request, 'kuis5prepare.html', {'instructions': instructions})
+    rts = ReadThenSpeak.objects.get(pk=1)
+    return render(request, 'kuis5prepare.html', {'topics': rts, 'list': rts})
 def kuis5 (request):
-    instructions = Instruction.objects.get(pk=5)
-    return render(request, 'kuis5.html', {'instructions': instructions})
+    rts = ReadThenSpeak.objects.get(pk=1)
+    return render(request, 'kuis5.html', {'topics': rts, 'list': rts, 'sample': rts})
+def kuis6prepare (request):
+    ss = SpeakingSample.objects.get(pk=1)
+    return render(request, 'kuis6prepare.html', {'topics': ss})
+def kuis6 (request):
+    ss = SpeakingSample.objects.get(pk=1)
+    return render(request, 'kuis6.html', {'topics': ss, 'sample': ss})
+def kuis7(request):
+    # Ambil semua objek ReadAndSelect
+    read_and_select_objects = ReadAndSelect.objects.get(pk=1)
+
+    # Buat kamus untuk menyimpan kata dan statusnya (True/False)
+    word_status_dict = {obj.word: obj.true for obj in read_and_select_objects}
+
+    # Inisialisasi hasil dengan pesan default
+    result = "Masukkan jawaban Anda"
+
+    # Periksa jawaban pengguna jika form telah disubmit
+    if request.method == 'POST':
+        user_answer = request.POST.get('user_answer')
+        user_choice = request.POST.get('user_choice')
+
+        # Periksa apakah kata ada dalam kamus
+        if user_answer in word_status_dict:
+            # Jika pengguna memilih 'benar' dan kata tersebut adalah True, atau 'salah' dan kata tersebut adalah False, maka jawaban benar
+            if (user_choice == 'benar' and word_status_dict[user_answer]) or (user_choice == 'salah' and not word_status_dict[user_answer]):
+                result = "BENAR"
+            else:
+                result = "SALAH"
+
+    # Kirim kata dan hasil ke template tanpa menampilkan status boolean
+    context = {
+        'words': list(word_status_dict.keys()),
+        'result': result,
+    }
+    return render(request, 'kuis7.html', context)

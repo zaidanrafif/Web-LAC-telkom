@@ -138,4 +138,7 @@ urlpatterns = [
     path('kuis4', views.kuis4, name='kuis4'),
     path('kuis5prepare', views.kuis5prepare, name='kuis5prepare'),
     path('kuis5', views.kuis5, name='kuis5'),
+    path('kuis6prepare', views.kuis6prepare, name='kuis6prepare'),
+    path('kuis6', views.kuis6, name='kuis6'),
+    path('kuis7', views.kuis7, name='kuis7'),
 ]
