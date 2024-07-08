@@ -252,20 +252,132 @@ def wishlist (request):
 def wysiwyag (request): 
     return render(request, 'wysiwyag.html')
 def kuis1(request):
-    instructions = Instruction.objects.get(pk=1)
-    image = Image.objects.get(pk=8)
-    return render(request, 'kuis1.html', {'instructions': instructions, 'image': image})
+    return render(request, 'kuis1.html')
+
+from django.shortcuts import render, get_object_or_404
+from .models import InteractiveReading
+
+def interactive_reading_view(request):
+    task_id = 1
+    interactive_reading = get_object_or_404(InteractiveReading, task=task_id)
+    context = {
+        'interactive_reading': interactive_reading,
+    }
+    return render(request, 'interactive_reading.html', context)
+
+    # instructions = Instruction.objects.get(pk=1)
+    # image = Image.objects.get(pk=8)
+    # return render(request, 'kuis1.html', {'instructions': instructions, 'image': image})
+    
+def complete_passage_view(request):
+    task_id = 2  # Ganti dengan ID tugas yang sesuai
+    interactive_reading = get_object_or_404(InteractiveReading, task=task_id)
+    paragraf_parts = interactive_reading.paragraf.split("[GAP]")
+    
+    context = {
+        'interactive_reading': interactive_reading,
+        'paragraf_parts': paragraf_parts,
+    }
+    return render(request, 'completepassage.html', context)
+
+from django.http import JsonResponse
+
+# def check_answer(request):
+#     if request.method == 'POST':
+#         selected_option = request.POST.get('selected_option')
+#         task_id = request.POST.get('task_id')
+#         interactive_reading = get_object_or_404(InteractiveReading, task=task_id)
+
+#         correct_option = interactive_reading.sentence_options.filter(is_correct=True).first()
+        
+#         if correct_option and selected_option == correct_option.option_text:
+#             return JsonResponse({'result': 'correct'})
+#         else:
+#             return JsonResponse({'result': 'incorrect'})
+#     return JsonResponse({'result': 'error'})
+
+from .models import InteractiveReading
+
+def title_passage_view(request):
+    task_id = 3  # Ganti dengan ID tugas yang sesuai
+    interactive_reading = get_object_or_404(InteractiveReading, task=task_id)
+    paragraf_parts = interactive_reading.paragraf.split("[GAP]")
+    
+    context = {
+        'interactive_reading': interactive_reading,
+        'paragraf_parts': paragraf_parts,
+    }
+    return render(request, 'titlepassage.html', context)
+
+from .models import IdentifyIdea
+
+def identify_idea_view(request):
+    task_id = 4  # Ganti dengan ID tugas yang sesuai
+    interactive_reading = get_object_or_404(InteractiveReading, task=task_id)
+    paragraf_parts = interactive_reading.paragraf.split("[GAP]")
+    ideas = IdentifyIdea.objects.filter(interactive_reading=interactive_reading)
+    
+    context = {
+        'interactive_reading': interactive_reading,
+        'paragraf_parts': paragraf_parts,
+        'ideas': ideas,
+    }
+    return render(request, 'identifyidea.html', context)
+
+from django.http import JsonResponse
+from .models import InteractiveReading, HighlightAnswer
+
+def highlight_reading_view(request):
+    task_id = 5  # Ganti dengan logika untuk mendapatkan ID tugas yang sesuai
+    interactive_reading = get_object_or_404(InteractiveReading, task=task_id)
+    
+    paragraphs = interactive_reading.paragraf.split('\n')
+
+    if request.method == 'POST':
+        highlighted_text = request.POST.get('highlighted_text')
+        correct_answer = HighlightAnswer.objects.filter(highlight_reading=interactive_reading, is_correct=True).first()
+        
+        if correct_answer and highlighted_text.strip() == correct_answer.highlighted_text.strip():
+            return JsonResponse({'correct': True})
+        else:
+            return JsonResponse({'correct': False})
+    
+    context = {
+        'interactive_reading': interactive_reading,
+        'paragraphs': paragraphs,
+    }
+    return render(request, 'highlightreading.html', context)
+
+from .models import FillInTheBlankQuestion
+
+def fill_in_the_blank_view(request):
+    task_id = 1
+    question = get_object_or_404(FillInTheBlankQuestion, task=task_id)
+    correct = None
+
+    if request.method == 'POST':
+        answer = request.POST.get('answer', '').strip().lower()
+        correct = (answer == question.correct_word.lower())
+    
+    context = {
+        'question': question,
+        'correct': correct,
+    }
+    return render(request, 'fillintheblank.html', context)
+
 def kuis2(request):
-    instructions = Instruction.objects.get(pk=2)
-    return render(request, 'kuis2.html', {'instructions': instructions})
+    return render(request, 'kuis2.html')
+    # instructions = Instruction.objects.get(pk=2)
+    # return render(request, 'kuis2.html', {'instructions': instructions})
 def kuis3prepare (request): 
     instructions = Instruction.objects.get(pk=6)
     image = SpeakAboutThePhoto.objects.get(pk=1)
     return render(request, 'kuis3prepare.html', {'instructions': instructions, 'image': image})
 def kuis3 (request): 
-    instructions = Instruction.objects.get(pk=3)
-    image = SpeakAboutThePhoto.objects.get(pk=1)
-    return render(request, 'kuis3.html', {'instructions': instructions, 'image': image})
+    return render(request, 'kuis3.html')
+    # instructions = Instruction.objects.get(pk=3)
+    # image = SpeakAboutThePhoto.objects.get(pk=1)
+    # return render(request, 'kuis3.html', {'instructions': instructions, 'image': image})
 def kuis4prepare (request): 
     instructions = Instruction.objects.get(pk=7)
     audio = Audio.objects.get(pk=1)

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fill In The Blank</title>
+</head>
+<body>
+    <h1>Fill In The Blank</h1>
+    <p>{{ question.sentence|safe }}</p>
+    <form method="post">
+        {% csrf_token %}
+        <label for="answer">Your Answer:</label>
+        <input type="text" id="answer" name="answer" maxlength="50">
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if correct is not None %}
+        {% if correct %}
+            <p>Correct!</p>
+        {% else %}
+            <p>Incorrect. Try again.</p>
+        {% endif %}
+    {% endif %}
+</body>
+</html>

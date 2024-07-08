@@ -1,0 +1,238 @@
+{% extends 'components/base.html' %}
+{% load static %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Highlight Interactive Reading</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 95%;
+            max-width: 1200px;
+            padding: 30px;
+            position: relative; /* Menggunakan posisi relatif untuk kontainer agar dapat menggunakan posisi absolut untuk tombol */
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .timer {
+            font-size: 1.2em;
+            color: #333;
+        }
+        .quit-button {
+            background-color: #ffffff;
+            color: #6c757d;
+            border: 2px solid #6c757d;
+            padding: 10px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        .quit-button:hover {
+            background-color: #f8d7da;
+            border-color: #c82333;
+            color: #c82333;
+        }
+        .progress-bar-container {
+            background-color: #e9ecef;
+            height: 5px;
+            border-radius: 5px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            width: 100%;
+            position: relative;
+        }
+        .progress-bar {
+            background-color: #ffc107;
+            height: 100%;
+            border-radius: 5px;
+            width: 80%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        .content {
+            display: flex;
+            justify-content: space-between;
+        }
+        .passage {
+            background-color: #f7f7f7;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            flex: 1;
+            margin-right: 20px;
+            position: relative;
+        }
+        .passage-label {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .highlight-box {
+            background-color: yellow;
+            display: inline-block;
+            padding: 5px;
+            border-radius: 3px;
+        }
+        .question-container {
+            flex: 1;
+            position: relative; /* Menggunakan posisi relatif untuk kontainer pertanyaan agar dapat menggunakan posisi absolut untuk tombol */
+        }
+        .question {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+        }
+        .option {
+            background-color: #f7f7f7;
+            border-radius: 5px;
+            padding: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        .option input[type="radio"] {
+            margin-right: 10px;
+        }
+        .button-container {
+            position: absolute;
+            bottom: 20px; /* Jarak dari bawah kontainer */
+            right: 20px; /* Jarak dari kanan kontainer */
+        }
+        .next-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .next-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var paragraph = document.getElementById('paragraph');
+            paragraph.addEventListener('mouseup', function() {
+                var selection = window.getSelection();
+                var selectedText = selection.toString();
+                if (selectedText) {
+                    document.getElementById('highlighted_text').value = selectedText;
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="timer" id="timer">7:58 <span>For the next 6 questions</span></div>
+            <button class="quit-button">QUIT TEST</button>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar" style="width: 80%;"></div>
+        </div>
+        <div class="content">
+            <div class="passage" id="paragraph">
+                <div class="passage-label">PASSAGE</div>
+                {% for part in paragraphs %}
+                    {% if part %}
+                        {% if part == highlighted_text %}
+                            <span class="highlight-box">{{ part }}</span>
+                        {% else %}
+                            {{ part }}
+                        {% endif %}
+                    {% endif %}
+                    <br>
+                {% endfor %}
+            </div>
+            <div class="question-container">
+                <div class="question">{{ interactive_reading.soal }}</div>
+                <form method="post" id="highlight-form">
+                    {% csrf_token %}
+                    <input type="hidden" id="highlighted_text" name="highlighted_text">
+                    <div class="button-container">
+                        <button type="submit" class="next-button">NEXT</button>
+                    </div>
+                </form>
+                <div id="result"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Countdown timer logic
+        let timerElement = document.getElementById('timer');
+        let progressBarElement = document.getElementById('progress-bar');
+        let totalTime = 7 * 60 + 58; // Total time in seconds (7 minutes 58 seconds)
+        let remainingTime = totalTime;
+
+        function updateTimer() {
+            let minutes = Math.floor(remainingTime / 60);
+            let seconds = remainingTime % 60;
+            timerElement.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds} For the next 6 questions`;
+
+            // Update progress bar
+            let progressPercentage = (remainingTime / totalTime) * 100;
+            progressBarElement.style.width = `${progressPercentage}%`;
+
+            if (remainingTime > 0) {
+                remainingTime--;
+                setTimeout(updateTimer, 1000);
+            } else {
+                // Handle the end of the timer if necessary
+                alert("Time is up!");
+            }
+        }
+
+        updateTimer();
+
+        document.getElementById('highlight-form').onsubmit = function(event) {
+            event.preventDefault();
+            var formData = new FormData(this);
+    
+            fetch("{% url 'app:highlight_reading_view' %}", {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRFToken': formData.get('csrfmiddlewaretoken'),
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+            })
+            .then(response => response.json())
+            .then(data => {
+                var resultDiv = document.getElementById('result');
+                if (data.correct) {
+                    resultDiv.innerHTML = '<p>Correct!</p>';
+                } else {
+                    resultDiv.innerHTML = '<p>Incorrect. Try again.</p>';
+                }
+            });
+        };
+    </script>
+</body>
+</html>
+{% endblock %}

@@ -1,5 +1,8 @@
 from . import views
 from django.urls import path
+from django.urls import include
+from .views import interactive_reading_view
+# from .views import complete_passage_view, check_answer
 
 app_name = 'app'
 
@@ -133,6 +136,14 @@ urlpatterns = [
     path('kuis1', views.kuis1, name='kuis1'),
     path('kuis2', views.kuis2, name='kuis2'),
     path('kuis3prepare', views.kuis3prepare, name='kuis3prepare'),
+    path('interactive_reading/', views.interactive_reading_view, name='interactive_reading_view'),
+    path('complete_passage/', views.complete_passage_view, name='complete_passage_view'),
+    path('highlight_reading/', views.highlight_reading_view, name='highlight_reading_view'),
+    
+    # path('check-answer/', views.check_answer, name='check_answer'),
+    path('title_passage/', views.title_passage_view, name='title_passage_view'),
+    path('identify_idea/', views.identify_idea_view, name='identify_idea_view'),
+    path('fill_in_the_blank/', views.fill_in_the_blank_view, name='fill_in_the_blank_view'),
     path('kuis3', views.kuis3, name='kuis3'),
     path('kuis4prepare', views.kuis4prepare, name='kuis4prepare'),
     path('kuis4', views.kuis4, name='kuis4'),
