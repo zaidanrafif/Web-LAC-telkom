@@ -257,13 +257,48 @@ def kuis1(request):
 from django.shortcuts import render, get_object_or_404
 from .models import InteractiveReading
 
-def interactive_reading_view(request):
+def interactive_session(request):
+    return render(request, 'interactivesession.html')
+
+def interactive_listening(request):
+    return render(request, 'interactive_listening.html')
+
+def complete_the_sentence_view(request):
+    # Ambil data dari database
     task_id = 1
-    interactive_reading = get_object_or_404(InteractiveReading, task=task_id)
+    interactive_reading = InteractiveReading.objects.get(task=task_id)  # Sesuaikan dengan ID yang benar
+
+    # Proses paragraf menjadi daftar kata
+    paragraf = interactive_reading.paragraf.split()
+    processed_words = []
+    gap_number = 1
+
+    for word in paragraf:
+        if word.startswith("[") and word.endswith("]"):
+            processed_words.append({
+                "is_gap": True,
+                "gap_number": gap_number
+            })
+            gap_number += 1
+        else:
+            processed_words.append({
+                "is_gap": False,
+                "word": word
+            })
+
     context = {
-        'interactive_reading': interactive_reading,
+        "interactive_reading": interactive_reading,
+        "processed_words": processed_words
     }
     return render(request, 'interactive_reading.html', context)
+
+# def interactive_reading_view(request):
+#     task_id = 1
+#     interactive_reading = get_object_or_404(InteractiveReading, task=task_id)
+#     context = {
+#         'interactive_reading': interactive_reading,
+#     }
+#     return render(request, 'interactive_reading.html', context)
 
     # instructions = Instruction.objects.get(pk=1)
     # image = Image.objects.get(pk=8)
@@ -279,6 +314,20 @@ def complete_passage_view(request):
         'paragraf_parts': paragraf_parts,
     }
     return render(request, 'completepassage.html', context)
+
+from .models import CompleteThePassage
+def complete_the_passage_view(request):
+    complete_passage = get_object_or_404(CompleteThePassage, interactive_reading__task=6)  # Mengambil kuis dengan task=1
+
+    if request.method == 'POST':
+        selected_option = request.POST.get('option')
+        # Simpan atau proses jawaban yang dipilih
+        # Misalnya simpan ke database atau cek jawaban benar/salah
+
+        return redirect('highlightreading')  # Redirect ke halaman berikutnya atau ke halaman yang sama
+
+    return render(request, 'completethepassage.html', {'complete_passage': complete_passage})
+
 
 from django.http import JsonResponse
 
@@ -299,28 +348,32 @@ from django.http import JsonResponse
 from .models import InteractiveReading
 
 def title_passage_view(request):
-    task_id = 3  # Ganti dengan ID tugas yang sesuai
+    task_id = 5  # Ganti dengan ID tugas yang sesuai
     interactive_reading = get_object_or_404(InteractiveReading, task=task_id)
-    paragraf_parts = interactive_reading.paragraf.split("[GAP]")
+    passages = CompleteThePassage.objects.filter(interactive_reading=interactive_reading)
     
+    paragraf_parts = interactive_reading.paragraf.split('\n')
+
     context = {
         'interactive_reading': interactive_reading,
+        'passages': passages,
         'paragraf_parts': paragraf_parts,
     }
     return render(request, 'titlepassage.html', context)
 
-from .models import IdentifyIdea
+# from .models import IdentifyIdea
 
 def identify_idea_view(request):
     task_id = 4  # Ganti dengan ID tugas yang sesuai
     interactive_reading = get_object_or_404(InteractiveReading, task=task_id)
-    paragraf_parts = interactive_reading.paragraf.split("[GAP]")
-    ideas = IdentifyIdea.objects.filter(interactive_reading=interactive_reading)
+    passages = CompleteThePassage.objects.filter(interactive_reading=interactive_reading)
     
+    paragraf_parts = interactive_reading.paragraf.split('\n')
+
     context = {
         'interactive_reading': interactive_reading,
+        'passages': passages,
         'paragraf_parts': paragraf_parts,
-        'ideas': ideas,
     }
     return render(request, 'identifyidea.html', context)
 

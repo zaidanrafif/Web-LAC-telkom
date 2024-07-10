@@ -1,4 +1,4 @@
-{% extends 'components/base.html' %}
+{% include 'components/layouts/styles.html' %}
 {% load static %}
 
 {% block content %}
@@ -143,15 +143,27 @@
             <div class="question-container">
                 <div class="question">{{ interactive_reading.soal }}</div>
                 <div class="options">
-                    {% for idea in ideas %}
+                    {% for passage in passages %}
                         <label class="option">
-                            <input type="radio" name="option" value="{{ idea.id }}">
-                            {{ idea.option_title }}
+                            <input type="radio" name="option" value="{{ passage.id }}">
+                            {{ passage.a1 }}
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="option" value="{{ passage.id }}">
+                            {{ passage.a2 }}
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="option" value="{{ passage.id }}">
+                            {{ passage.a3 }}
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="option" value="{{ passage.id }}">
+                            {{ passage.a4 }}
                         </label>
                     {% endfor %}
                 </div>
                 <div class="button-container">
-                    <button class="next-button">NEXT</button>
+                    <a href="{% url 'app:title_passage_view' %}" class="next-button">NEXT</a>
                 </div>
             </div>
         </div>

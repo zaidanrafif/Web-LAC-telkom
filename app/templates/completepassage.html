@@ -1,4 +1,5 @@
-{% extends 'components/base.html' %}
+{% comment %} {% extends 'components/base.html' %} {% endcomment %}
+{% include 'components/layouts/styles.html' %}
 {% load static %}
 
 {% block content %}
@@ -192,11 +193,15 @@
         }
 
         function updateGap(text) {
+            console.log("Selected option text:", text);
+          
             let gapElements = document.getElementsByClassName('gap-box');
             for (let i = 0; i < gapElements.length; i++) {
-                gapElements[i].textContent = text;
+              console.log("Filling gap element:", gapElements[i]);
+              gapElements[i].textContent = text;
             }
-        }
+          }
+          
 
         updateTimer();
     </script>

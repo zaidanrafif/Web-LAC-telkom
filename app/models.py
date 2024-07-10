@@ -81,13 +81,6 @@ class FillInTheBlankQuestion(models.Model):
 
     def __str__(self):
         return f"Task {self.task}: {self.sentence[:50]}..."
-    
-# class FillInTheBlankOption(models.Model):
-#     question = models.ForeignKey(FillInTheBlankQuestion, related_name='options', on_delete=models.CASCADE)
-#     option_text = models.CharField(max_length=100, verbose_name="Option Text", help_text="Option text to fill the blank")
-
-#     def __str__(self):
-        return f"Option for Question {self.question_id}"
 
 class ListenAndType(models.Model):
     listen_and_type_id = models.AutoField(primary_key=True)
@@ -140,21 +133,35 @@ class GapOptionSentence(models.Model):
     def __str__(self):
         return f'Option for InteractiveReading {self.interactive_reading_id}'
     
-class TitlePassage(models.Model):
-    interactive_reading = models.ForeignKey(InteractiveReading, related_name='title_options', on_delete=models.CASCADE)
-    option_title = models.CharField(max_length=255)
-    is_correct = models.BooleanField(default=False)
+class CompleteThePassage(models.Model):
+    interactive_reading = models.ForeignKey(InteractiveReading, related_name='complete_passages', on_delete=models.CASCADE)
+    text_before_blank = models.TextField(verbose_name="Text Before Blank", help_text="Text before the blank")
+    text_after_blank = models.TextField(verbose_name="Text After Blank", help_text="Text after the blank")
+    # question = models.TextField(verbose_name="Pertanyaan", help_text="Pertanyaan")
+    a1 = models.TextField(verbose_name="A1", help_text="Jawaban 1")
+    a2 = models.TextField(verbose_name="A2", help_text="Jawaban 2")
+    a3 = models.TextField(verbose_name="A3", help_text="Jawaban 3")
+    a4 = models.TextField(verbose_name="A4", help_text="Jawaban 4")
+    correct_option = models.TextField(verbose_name="Correct Option", help_text="Jawaban yang benar")
 
     def __str__(self):
-        return f'Option for InteractiveReading {self.interactive_reading_id}'
+        return f"CompleteThePassage {self.interactive_reading.task}"
     
-class IdentifyIdea(models.Model):
-    interactive_reading = models.ForeignKey(InteractiveReading, related_name='idea_options', on_delete=models.CASCADE)
-    option_title = models.CharField(max_length=255)
-    is_correct = models.BooleanField(default=False)
+# class TitlePassage(models.Model):
+#     interactive_reading = models.ForeignKey(InteractiveReading, related_name='title_options', on_delete=models.CASCADE)
+#     option_title = models.CharField(max_length=255)
+#     is_correct = models.BooleanField(default=False)
 
-    def __str__(self):
-        return f'Option for InteractiveReading {self.interactive_reading_id}'
+#     def __str__(self):
+#         return f'Option for InteractiveReading {self.interactive_reading_id}'
+    
+# class IdentifyIdea(models.Model):
+#     interactive_reading = models.ForeignKey(InteractiveReading, related_name='idea_options', on_delete=models.CASCADE)
+#     option_title = models.CharField(max_length=255)
+#     is_correct = models.BooleanField(default=False)
+
+#     def __str__(self):
+#         return f'Option for InteractiveReading {self.interactive_reading_id}'
     
 class HighlightAnswer(models.Model):
     highlight_reading = models.ForeignKey(InteractiveReading, related_name='answers', on_delete=models.CASCADE)

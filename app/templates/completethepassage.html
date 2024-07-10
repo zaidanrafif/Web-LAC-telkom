@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+{% include 'components/layouts/styles.html' %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete the Passage</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 95%;
+            max-width: 1200px;
+            padding: 20px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .timer {
+            font-size: 1.2em;
+            color: #333;
+        }
+        .quit-button {
+            background-color: #ffffff;
+            color: #6c757d;
+            border: 2px solid #6c757d;
+            padding: 10px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        .quit-button:hover {
+            background-color: #f8d7da;
+            border-color: #c82333;
+            color: #c82333;
+        }
+        .progress-bar-container {
+            background-color: #e9ecef;
+            height: 5px;
+            border-radius: 5px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            width: 100%;
+            position: relative;
+        }
+        .progress-bar {
+            background-color: #ffc107;
+            height: 100%;
+            border-radius: 5px;
+            width: 80%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        .content {
+            display: flex;
+            justify-content: space-between;
+        }
+        .passage {
+            background-color: #f7f7f7;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            flex: 1;
+            margin-right: 20px;
+            position: relative;
+        }
+        .passage-label {
+            margin-bottom: 10px;
+        }
+        .fill-blank {
+            border: 1px dashed #ccc;
+            padding: 5px;
+            margin-top: 10px;
+            display: inline-block;
+            min-width: 200px;
+            background-color: #ffffff;
+        }
+        .question-container {
+            flex: 1;
+        }
+        .question {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+        }
+        .option {
+            background-color: #f7f7f7;
+            border-radius: 5px;
+            padding: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        .option input[type="radio"] {
+            margin-right: 10px;
+        }
+        .button-container {
+            text-align: right;
+        }
+        .next-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .next-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="timer" id="timer">7:30 <span>for the next 5 questions</span></div>
+            <button class="quit-button">QUIT TEST</button>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="content">
+            <div class="passage">
+                <div class="passage-label">PASSAGE</div>
+                <p>{{ complete_passage.text_before_blank }}</p>
+                <div class="fill-blank" id="fill-blank">[Click an option to fill the blank]</div>
+                <p>{{ complete_passage.text_after_blank }}</p>
+            </div>
+            <div class="question-container">
+                <div class="question">Select the best sentence to fill in the blank in the passage.</div>
+                <form method="POST" action="{% url 'app:highlight_reading_view' %}">
+                    {% csrf_token %}
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="option" value="{{ complete_passage.a1 }}" onclick="fillBlank(this)">
+                            {{ complete_passage.a1 }}
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="option" value="{{ complete_passage.a2 }}" onclick="fillBlank(this)">
+                            {{ complete_passage.a2 }}
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="option" value="{{ complete_passage.a3 }}" onclick="fillBlank(this)">
+                            {{ complete_passage.a3 }}
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="option" value="{{ complete_passage.a4 }}" onclick="fillBlank(this)">
+                            {{ complete_passage.a4 }}
+                        </label>
+                    </div>
+                    <br>
+                    <div class="button-container">
+                        <a href="{% url 'app:highlight_reading_view' %}" type="submit" class="next-button">NEXT</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function fillBlank(element) {
+            document.getElementById('fill-blank').textContent = element.value;
+        }
+
+        // Countdown timer logic
+        let timerElement = document.getElementById('timer');
+        let progressBarElement = document.getElementById('progress-bar');
+        let totalTime = 7 * 60 + 30; // Total time in seconds (7 minutes 30 seconds)
+        let remainingTime = totalTime;
+
+        function updateTimer() {
+            let minutes = Math.floor(remainingTime / 60);
+            let seconds = remainingTime % 60;
+            timerElement.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds} for the next 5 questions`;
+
+            // Update progress bar
+            let progressPercentage = (remainingTime / totalTime) * 100;
+            progressBarElement.style.width = `${progressPercentage}%`;
+
+            if (remainingTime > 0) {
+                remainingTime--;
+                setTimeout(updateTimer, 1000);
+            } else {
+                // Handle the end of the timer if necessary
+                alert("Time is up!");
+            }
+        }
+
+        updateTimer();
+    </script>
+</body>
+</html>

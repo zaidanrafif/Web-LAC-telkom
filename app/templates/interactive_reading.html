@@ -1,6 +1,6 @@
-{% extends 'components/base.html' %}
-{% load static %}
-
+{% comment %} {% extends 'components/base.html' %}
+{% load static %} {% endcomment %}
+{% include 'components/layouts/styles.html' %}
 {% block content %}
 <!DOCTYPE html>
 <html lang="en">
@@ -9,6 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quiz Interface</title>
     <style>
+        /* CSS styles */
         body {
             font-family: Arial, sans-serif;
             background-color: #f7f7f7;
@@ -17,15 +18,16 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
         }
         .container {
             background-color: #ffffff;
             border-radius: 8px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
             width: 95%;
-            max-width: 1800px;
+            max-width: 1200px;
             padding: 30px;
+            margin-top: 20px;
         }
         .header {
             display: flex;
@@ -40,10 +42,10 @@
             background-color: #ffffff;
             color: #6c757d;
             border: 2px solid #6c757d;
-            padding: 10px 10px;
+            padding: 5px 10px; /* Diperkecil paddingnya */
             border-radius: 5px;
             cursor: pointer;
-            font-size: 1em;
+            font-size: 0.8em; /* Diperkecil ukurannya */
         }
         .quit-button:hover {
             background-color: #f8d7da;
@@ -82,45 +84,20 @@
             position: relative;
         }
         .passage-label {
-            font-weight: bold;
             margin-bottom: 10px;
+            opacity: 0.7;
         }
         .question-container {
             flex: 1;
         }
         .question {
+            font-size 1em;
             font-weight: bold;
             margin-bottom: 10px;
         }
         .options {
             display: flex;
             flex-direction: column;
-        }
-        .option {
-            background-color: #f7f7f7;
-            border-radius: 5px;
-            padding: 10px;
-            margin-bottom: 10px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-        }
-        .option input[type="radio"] {
-            margin-right: 10px;
-        }
-        .button-container {
-            text-align: right;
-        }
-        .next-button {
-            background-color: #007bff;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-        .next-button:hover {
-            background-color: #0056b3;
         }
         .select-a-word {
             background-color: #f7f7f7;
@@ -136,9 +113,28 @@
         .select-a-word:hover {
             background-color: #e9ecef;
         }
-        .select-a-word i {
+        .gap-number {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            line-height: 20px;
+            text-align: center;
+            background-color: #007bff;
+            color: white;
+            border-radius: 50%;
             margin-right: 10px;
-            color: #888;
+        }
+        .selected-word {
+            opacity: 0.6;
+        }
+        .dropdown-arrow {
+            position: absolute;
+            right: 10px;
+            width: 10;
+            height: 10;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 5px solid #007bff;
         }
         .dropdown {
             position: absolute;
@@ -159,6 +155,29 @@
         .dropdown .option:hover {
             background-color: #e9ecef;
         }
+        .fill-blank-container {
+            display: inline-block;
+            border: 1px solid #007bff;
+            border-radius: 3px;
+            padding: 2px 5px;
+            margin: 0 2px;
+            cursor: pointer;
+        }
+        .button-container {
+            text-align: right;
+            margin-top: 20px; /* Margin atas untuk menjauhkan dari konten di atasnya */
+        }
+        .next-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .next-button:hover {
+            background-color: #0056b3;
+        }
     </style>
 </head>
 <body>
@@ -174,11 +193,13 @@
             <div class="passage">
                 <div class="passage-label">PASSAGE</div>
                 <p>
-                    {% for word in interactive_reading.paragraf.split %}
-                        {% if word|add:"" == "___" %}
-                            <span class="fill-blank">{{ forloop.counter }}</span>
+                    {% for word in processed_words %}
+                        {% if word.is_gap %}
+                            <span class="fill-blank-container" id="fill-blank-{{ word.gap_number }}" onclick="showDropdown({{ word.gap_number }})">
+                                <span>{{ word.gap_number }}</span>
+                            </span>
                         {% else %}
-                            {{ word }}
+                            {{ word.word }}
                         {% endif %}
                     {% endfor %}
                 </p>
@@ -188,7 +209,9 @@
                 <div class="options">
                     {% for gap in interactive_reading.gaps.all %}
                         <div class="select-a-word" id="select-word-{{ gap.gap_number }}" onclick="showDropdown({{ gap.gap_number }})">
-                            <i>{{ gap.gap_number }}</i> <span>Select a word</span>
+                            <div class="dropdown-arrow"></div>
+                            <span class="gap-number">{{ gap.gap_number }}</span>
+                            <span class="selected-word">Select a word</span>
                             <div class="dropdown" id="dropdown-{{ gap.gap_number }}">
                                 {% for option in gap.options.all %}
                                     <div class="option" onclick="selectOption({{ gap.gap_number }}, '{{ option.option_text }}')">
@@ -200,50 +223,52 @@
                     {% endfor %}
                 </div>
                 <div class="button-container">
-                    <button class="next-button">NEXT</button>
+                    <a href="{% url 'app:complete_the_passage_view' %}" class="next-button">NEXT</a>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
+        document.addEventListener('click', function(event) {
+            const openDropdowns = document.querySelectorAll('.dropdown');
+            openDropdowns.forEach(dropdown => {
+                if (!dropdown.parentElement.contains(event.target)) {
+                    dropdown.style.display = 'none';
+                }
+            });
+        });
+
         function showDropdown(gapNumber) {
             const dropdown = document.getElementById(`dropdown-${gapNumber}`);
+            const allDropdowns = document.querySelectorAll('.dropdown');
+            allDropdowns.forEach(drop => {
+                if (drop !== dropdown) {
+                    drop.style.display = 'none';
+                }
+            });
             dropdown.style.display = dropdown.style.display === 'none' || dropdown.style.display === '' ? 'block' : 'none';
         }
 
         function selectOption(gapNumber, optionText) {
+            const fillBlank = document.getElementById(`fill-blank-${gapNumber}`);
+            fillBlank.querySelector('span').innerText = optionText;
             const selectWord = document.getElementById(`select-word-${gapNumber}`);
-            selectWord.querySelector('span').innerText = optionText;
+            selectWord.querySelector('.selected-word').innerText = optionText;
             const dropdown = document.getElementById(`dropdown-${gapNumber}`);
             dropdown.style.display = 'none';
         }
 
         // Countdown timer logic
         let timerElement = document.getElementById('timer');
-        let progressBarElement = document.getElementById('progress-bar');
-        let totalTime = 7 * 60 + 58; // Total time in seconds (7 minutes 58 seconds)
-        let remainingTime = totalTime;
+        let time = 7 * 60 + 58; // 7 minutes 58 seconds
 
-        function updateTimer() {
-            let minutes = Math.floor(remainingTime / 60);
-            let seconds = remainingTime % 60;
-            timerElement.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds} For the next 6 questions`;
-
-            // Update progress bar
-            let progressPercentage = (remainingTime / totalTime) * 100;
-            progressBarElement.style.width = `${progressPercentage}%`;
-
-            if (remainingTime > 0) {
-                remainingTime--;
-                setTimeout(updateTimer, 1000);
-            } else {
-                // Handle the end of the timer if necessary
-                alert("Time is up!");
-            }
-        }
-
-        updateTimer();
+        setInterval(() => {
+            let minutes = Math.floor(time / 60);
+            let seconds = time % 60;
+            timerElement.innerText = `${minutes}:${seconds < 10 ? '0' + seconds : seconds} For the next 6 questions`;
+            if (time > 0) time--;
+        }, 1000);
     </script>
 </body>
 </html>

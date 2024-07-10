@@ -1,6 +1,6 @@
-{% extends 'components/base.html' %}
-{% load static %}
-
+{% comment %} {% extends 'components/base.html' %}
+{% load static %} {% endcomment %}
+{% include 'components/layouts/styles.html' %}
 {% block content %}
 <!DOCTYPE html>
 <html lang="en">
@@ -9,6 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Highlight Interactive Reading</title>
     <style>
+        /* CSS yang telah diperbarui */
         body {
             font-family: Arial, sans-serif;
             background-color: #f7f7f7;
@@ -26,7 +27,7 @@
             width: 95%;
             max-width: 1200px;
             padding: 30px;
-            position: relative; /* Menggunakan posisi relatif untuk kontainer agar dapat menggunakan posisi absolut untuk tombol */
+            position: relative;
         }
         .header {
             display: flex;
@@ -83,7 +84,7 @@
             position: relative;
         }
         .passage-label {
-            font-weight: bold;
+            opacity: 0.7;
             margin-bottom: 10px;
         }
         .highlight-box {
@@ -94,32 +95,31 @@
         }
         .question-container {
             flex: 1;
-            position: relative; /* Menggunakan posisi relatif untuk kontainer pertanyaan agar dapat menggunakan posisi absolut untuk tombol */
+            position: relative;
         }
         .question {
             font-weight: bold;
             margin-bottom: 10px;
+            font-size: 1.2em;
         }
-        .options {
-            display: flex;
-            flex-direction: column;
-        }
-        .option {
-            background-color: #f7f7f7;
-            border-radius: 5px;
+        .highlight-answer {
+            background-color: rgba(0, 0, 0, 0.05);
             padding: 10px;
+            border-radius: 5px;
             margin-bottom: 10px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
         }
-        .option input[type="radio"] {
-            margin-right: 10px;
+        .highlight-answer input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            background-color: transparent;
+            font-size: 1em;
+            color: rgba(0, 0, 0, 0.7);
         }
         .button-container {
             position: absolute;
-            bottom: 20px; /* Jarak dari bawah kontainer */
-            right: 20px; /* Jarak dari kanan kontainer */
+            bottom: 20px;
+            right: 20px;
         }
         .next-button {
             background-color: #007bff;
@@ -132,6 +132,18 @@
         .next-button:hover {
             background-color: #0056b3;
         }
+        .highlight-instructions {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 5px;
+            font-weight: bold;
+            {% comment %} position: absolute;
+            top: -30px;
+            left: 0;
+            font-size: 1.5em;
+            color: #999;
+            margin-bottom: 10px; {% endcomment %}
+        }
     </style>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
@@ -141,49 +153,10 @@
                 var selectedText = selection.toString();
                 if (selectedText) {
                     document.getElementById('highlighted_text').value = selectedText;
+                    document.getElementById('highlighted_text_hidden').value = selectedText;
                 }
             });
         });
-    </script>
-</head>
-<body>
-    <div class="container">
-        <div class="header">
-            <div class="timer" id="timer">7:58 <span>For the next 6 questions</span></div>
-            <button class="quit-button">QUIT TEST</button>
-        </div>
-        <div class="progress-bar-container">
-            <div class="progress-bar" id="progress-bar" style="width: 80%;"></div>
-        </div>
-        <div class="content">
-            <div class="passage" id="paragraph">
-                <div class="passage-label">PASSAGE</div>
-                {% for part in paragraphs %}
-                    {% if part %}
-                        {% if part == highlighted_text %}
-                            <span class="highlight-box">{{ part }}</span>
-                        {% else %}
-                            {{ part }}
-                        {% endif %}
-                    {% endif %}
-                    <br>
-                {% endfor %}
-            </div>
-            <div class="question-container">
-                <div class="question">{{ interactive_reading.soal }}</div>
-                <form method="post" id="highlight-form">
-                    {% csrf_token %}
-                    <input type="hidden" id="highlighted_text" name="highlighted_text">
-                    <div class="button-container">
-                        <button type="submit" class="next-button">NEXT</button>
-                    </div>
-                </form>
-                <div id="result"></div>
-            </div>
-        </div>
-    </div>
-
-    <script>
         // Countdown timer logic
         let timerElement = document.getElementById('timer');
         let progressBarElement = document.getElementById('progress-bar');
@@ -233,6 +206,47 @@
             });
         };
     </script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="timer" id="timer">7:58 <span>For the next 6 questions</span></div>
+            <button class="quit-button">QUIT TEST</button>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar" style="width: 80%;"></div>
+        </div>
+        <div class="content">
+            <div class="passage" id="paragraph">
+                <div class="passage-label">PASSAGE</div>
+                {% for part in paragraphs %}
+                    {% if part %}
+                        {% if part == highlighted_text %}
+                            <span class="highlight-box">{{ part }}</span>
+                        {% else %}
+                            {{ part }}
+                        {% endif %}
+                    {% endif %}
+                    <br>
+                {% endfor %}
+            </div>
+            <div class="question-container">
+                <div class="highlight-instructions">Click and drag to highlight the answer to the question below.</div>
+                <div class="question">{{ interactive_reading.soal }}</div>
+                <div class="highlight-answer">
+                    <input type="text" id="highlighted_text" name="highlighted_text" readonly placeholder="Highlight text in the passage to set an answer">
+                </div>
+                <form method="post" id="highlight-form">
+                    {% csrf_token %}
+                    <input type="hidden" id="highlighted_text_hidden" name="highlighted_text">
+                    <div class="button-container">
+                        <a href="{% url 'app:identify_idea_view' %}" type="submit" class="next-button">NEXT</a>
+                    </div>
+                </form>
+                <div id="result"></div>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
 {% endblock %}
