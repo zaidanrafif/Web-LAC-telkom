@@ -137,7 +137,6 @@ class CompleteThePassage(models.Model):
     interactive_reading = models.ForeignKey(InteractiveReading, related_name='complete_passages', on_delete=models.CASCADE)
     text_before_blank = models.TextField(verbose_name="Text Before Blank", help_text="Text before the blank")
     text_after_blank = models.TextField(verbose_name="Text After Blank", help_text="Text after the blank")
-    # question = models.TextField(verbose_name="Pertanyaan", help_text="Pertanyaan")
     a1 = models.TextField(verbose_name="A1", help_text="Jawaban 1")
     a2 = models.TextField(verbose_name="A2", help_text="Jawaban 2")
     a3 = models.TextField(verbose_name="A3", help_text="Jawaban 3")
@@ -147,21 +146,6 @@ class CompleteThePassage(models.Model):
     def __str__(self):
         return f"CompleteThePassage {self.interactive_reading.task}"
     
-# class TitlePassage(models.Model):
-#     interactive_reading = models.ForeignKey(InteractiveReading, related_name='title_options', on_delete=models.CASCADE)
-#     option_title = models.CharField(max_length=255)
-#     is_correct = models.BooleanField(default=False)
-
-#     def __str__(self):
-#         return f'Option for InteractiveReading {self.interactive_reading_id}'
-    
-# class IdentifyIdea(models.Model):
-#     interactive_reading = models.ForeignKey(InteractiveReading, related_name='idea_options', on_delete=models.CASCADE)
-#     option_title = models.CharField(max_length=255)
-#     is_correct = models.BooleanField(default=False)
-
-#     def __str__(self):
-#         return f'Option for InteractiveReading {self.interactive_reading_id}'
     
 class HighlightAnswer(models.Model):
     highlight_reading = models.ForeignKey(InteractiveReading, related_name='answers', on_delete=models.CASCADE)
@@ -170,15 +154,6 @@ class HighlightAnswer(models.Model):
 
     def __str__(self):
         return f'Answer for HighlightInteractiveReading {self.highlight_reading_id}'
-    
-# class HighlightQuestion(models.Model):
-#     interactive_reading = models.ForeignKey(InteractiveReading, related_name='highlight_questions', on_delete=models.CASCADE)
-#     question_text = models.CharField(max_length=255)
-#     correct_answer_start = models.IntegerField()  # start index of the correct answer in the paragraph
-#     correct_answer_end = models.IntegerField()    # end index of the correct answer in the paragraph
-
-#     def __str__(self):
-#         return f'HighlightQuestion {self.id} for InteractiveReading {self.interactive_reading_id}'
 
 class ReadAloud(models.Model):
     read_aloud_id = models.AutoField(primary_key=True)
