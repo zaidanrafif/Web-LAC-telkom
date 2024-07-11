@@ -28,6 +28,7 @@ urlpatterns = [
     path('chart-nvd3', views.chart_nvd3, name='chart-nvd3'),
     path('chat', views.chat, name='chat'),
     path('checkout', views.checkout, name='checkout'),
+    path('checkoutbaru', views.checkoutbaru, name='checkoutbaru'),
     path('client-create', views.client_create, name='client-create'),
     path('clients', views.clients, name='clients'),
     path('colors', views.colors, name='colors'),
@@ -141,4 +142,7 @@ urlpatterns = [
     path('kuis6prepare', views.kuis6prepare, name='kuis6prepare'),
     path('kuis6', views.kuis6, name='kuis6'),
     path('kuis7', views.kuis7, name='kuis7'),
+    path('kuis8', views.kuis8, name='kuis8'),
+    path('kuis9', views.kuis9, name='kuis9'),
+    path('kuis10', views.kuis10, name='kuis10'),
 ]

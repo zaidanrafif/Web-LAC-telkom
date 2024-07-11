@@ -1,5 +1,5 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from .models import Instruction, Image, Audio, WriteAboutThePhoto ,ReadAndSelect, SpeakAboutThePhoto, SpeakAboutThePhoto, ListenThenSpeak, ReadThenSpeak, SpeakingSample
+from .models import Instruction, Image, Audio, WriteAboutThePhoto ,ReadAndSelect, SpeakAboutThePhoto, SpeakAboutThePhoto, ListenThenSpeak, ReadThenSpeak, SpeakingSample, ListenAndType, WritingSample, ReadAloud
 from django.contrib import messages
 
 def about (request): 
@@ -48,6 +48,8 @@ def chat (request):
     return render(request, 'chat.html')
 def checkout (request): 
     return render(request, 'checkout.html')
+def checkoutbaru (request): 
+    return render(request, 'checkoutbaru.html')
 def client_create (request): 
     return render(request, 'client-create.html')
 def clients (request): 
@@ -311,3 +313,12 @@ def kuis7(request):
         'result': result,
     }
     return render(request, 'kuis7.html', context)
+def kuis8 (request): 
+    lat = ListenAndType.objects.get(pk=11)
+    return render(request, 'kuis8.html', {'audio': lat, 'answer': lat})
+def kuis9 (request): 
+    ws = WritingSample.objects.get(pk=1)
+    return render(request, 'kuis9.html', {'topics': ws})
+def kuis10 (request): 
+    ra = ReadAloud.objects.get(pk=11)
+    return render(request, 'kuis10.html', {'statement': ra, 'sample': ra})

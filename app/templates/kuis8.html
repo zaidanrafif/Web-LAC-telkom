@@ -1,0 +1,226 @@
+{% extends 'components/base.html' %}
+
+        {% block content %}
+        
+							<!-- PAGE-HEADER -->
+							<div class="page-header">
+								<div>
+									<h1 class="page-title"></h1>
+								</div>
+							</div>
+							<!-- PAGE-HEADER END -->
+
+							<!-- row -->
+							<div class="row">
+								<div class="col-xl-12">
+									<div class="card">
+										<div class="card-body">
+											<div class="row">
+														<div class="container">
+															<div class="row">
+																<div class="col-md-6">
+																	<div class="float-start">
+																		<h2 id="timer" class="card-title mb-1" style="font-size: 2rem;"><strong>1:00</strong></h2>
+																	</div>
+																</div>
+																<div class="col-md-6">
+																	<div class="btn-list text-end">
+																		<a href='index' class="btn btn-outline-default">QUIT TEST</a>
+																	</div>
+																</div>
+															</div>
+														</div>
+														<div class="container mt-5">
+															<div class="progress mb-5">
+																<div id="progressBar" class="progress-bar bg-warning" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+															</div>
+														</div>
+														<script>
+															// Countdown timer logic
+															let timerElement = document.getElementById('timer');
+															let progressBarElement = document.getElementById('progressBar');
+															let totalTime = 1 * 60 + 0; // Total time in seconds (1 minutes)
+															let remainingTime = totalTime;
+														
+															function updateTimer() {
+																let minutes = Math.floor(remainingTime / 60);
+																let seconds = remainingTime % 60;
+																timerElement.textContent = minutes + ":" + (seconds < 10 ? '0' : '') + seconds;
+														
+																// Update progress bar
+																let progressPercentage = (remainingTime / totalTime) * 100;
+																progressBarElement.style.width = progressPercentage + '%';
+																progressBarElement.setAttribute('aria-valuenow', progressPercentage);
+														
+																if (remainingTime > 0) {
+        															remainingTime--;
+    															} else {
+        															window.location.href = 'http://127.0.0.1:8000/kuis4'; // Ganti dengan URL tujuan Anda
+        															return; // Menghentikan eksekusi fungsi setelah pengalihan
+    															}
+																setTimeout(updateTimer, 1000);
+															}
+														
+															updateTimer();
+														</script>
+														<div>
+															<h3 class="font-weight-normal text-dark-light mt-4 mb-7"><center><strong>Type the statement that you hear.</strong></center></h3>
+														</div>
+														<br>
+													</div>
+													<div class="container">
+														<div class="row justify-content-center">
+															<audio id="myAudio">
+																<source src="{{ audio.audiofile.url }}" type="audio/mpeg">
+															  </audio>
+																<button id="topic" class="round-button mb-5">
+																	<i class="ion-volume-high large-icon"></i>
+																</button>
+																<div class="col-md-6 mb-3">
+																	<div class="textarea-wrapper"></div>
+																	<textarea class="form-control mb-1" placeholder="Textarea" rows="8" id="myTextarea" oninput="checkInput()"></textarea>
+																	<div id="replays" class="replays-left">Number of replays left: <span id="replayCount">2</span></div>
+																</div>
+																<style>
+																	
+																	.round-button {
+																		display: flex;
+																		align-items: center;
+																		justify-content: center;
+																		width: 150px;
+																		height: 150px;
+																		border-radius: 50%;
+																		background-color: #007bff;
+																		color: white;
+																		border: none;
+																		cursor: pointer;
+																		margin-right:5%;
+																	}
+																	
+																	.round-button i {
+																		font-size: 80px;
+																	}
+
+																	.round-button:active {
+																		transform: scale(0.95);
+																	}
+
+																	#replays {
+																		margin-top: 10px;
+																		margin-bottom: 80px;
+																		text-align: left;
+																	}
+																	.textarea-wrapper {
+																		display: flex; /* make the wrapper a flex container */
+																		flex-direction: column; /* stack the elements vertically */
+																		align-items: flex-start; /* align the elements to the left */
+																	}
+																	</style>
+																
+														
+                                                            <hr>
+                                                                <div class="btn-list text-end mt-3">
+                                                                    <button type="button" class="btn btn-info mx-2" id="myButton" disabled>NEXT</button>
+                                                                </div>
+															<script>
+																var replayCount = 2;
+
+																document.getElementById('topic').addEventListener('click', function() {
+																	if (replayCount > 0) {
+																		// Play the audio
+																		var audio = document.getElementById('myAudio');
+																		audio.play();
+
+																		// Decrease the replay count
+																		replayCount--;
+																		document.getElementById('replayCount').innerText = replayCount;
+																		
+																		// If no replays left, disable the button and change its color
+																		if (replayCount === 0) {
+																			this.style.backgroundColor = '#ccc'; // change color
+																			this.disabled = true; // disable button
+																		}
+																	}
+																});
+															</script>
+															<script>
+																function checkInput() {
+																  var textarea = document.getElementById('myTextarea');
+																  var button = document.getElementById('myButton');
+																  
+																  if (textarea.value.trim() !== '') {
+																	button.style.backgroundColor = 'blue';
+																	button.disabled = false;
+																  } else {
+																	button.style.backgroundColor = '';
+																	button.disabled = true;
+																  }
+																}
+																</script>
+															<div class="hidden-content" id="contentToShowCorrect">
+																<div class="card card-aside" style="background-color:lime">
+																	<div class="card-body d-flex flex-column">
+																		<h4 class="text-primary">Correct</h4>
+																		</div>
+																		<div class="btn-list text-end">
+																			<a href='kuis5prepare' class="btn btn-primary">NEXT</a>
+																		</div>
+																	</div>
+																	<style>
+																		.hidden-content {
+																			display: none;
+																		}
+																	</style>
+																</div>
+															</div>
+
+															<div class="hidden-content" id="contentToShowIncorrect">
+																<div class="card card-aside" style="background-color:red">
+																	<div class="card-body d-flex flex-column">
+																		<h4 class="text-primary">Incorrect</h4>
+																		</div>
+																		<div class="btn-list text-end">
+																			<a href='kuis5prepare' class="btn btn-primary">NEXT</a>
+																		</div>
+																	</div>
+																	<style>
+																		.hidden-content {
+																			display: none;
+																		}
+																	</style>
+																</div>
+															</div>
+															<script>
+																const textarea = document.getElementById('myTextarea');
+																const myButton = document.getElementById('myButton');
+																const answer = "{{ answer.answer }}";
+																const contentToShowCorrect = document.getElementById("contentToShowCorrect");
+																const contentToShowIncorrect = document.getElementById("contentToShowIncorrect");
+															  
+																myButton.addEventListener('click', () => {
+																clearInterval(timerInterval);
+																myButton.style.display = "none"; // Sembunyikan tombol "NEXT"
+
+																const userInput = textarea.value.trim();
+																if (userInput === answer) {
+																	contentToShowCorrect.classList.remove('hidden-content'); // Remove the hidden-content class
+																} else {
+																	contentToShowIncorrect.classList.remove('hidden-content'); // Remove the hidden-content class
+																}
+																});
+															  </script>
+
+                                                            
+                                                            
+														</div>
+													</div>																																		
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<!-- /row -->
+
+        {% endblock %}
+

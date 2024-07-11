@@ -82,7 +82,7 @@ class ListenAndType(models.Model):
     listen_and_type_id = models.AutoField(primary_key=True)
     question = models.ForeignKey(Question, on_delete=models.CASCADE)
     audiofile = models.FileField(upload_to='audio/')
-    jawaban = models.TextField()
+    answer = models.TextField()
 
     def _str_(self):
         return f'ListenAndType {self.listen_and_type_id}'
@@ -99,7 +99,8 @@ class InteractiveReading(models.Model):
 class ReadAloud(models.Model):
     read_aloud_id = models.AutoField(primary_key=True)
     question = models.ForeignKey(Question, on_delete=models.CASCADE)
-    pertanyaan = models.TextField()
+    statement = models.TextField()
+    sample = models.FileField(upload_to='sampleaudio/')
 
     def _str_(self):
         return f'ReadAloud {self.read_aloud_id}'
@@ -157,3 +158,18 @@ class WriteAboutThePhoto(models.Model):
 
     def _str_(self):
         return f'WriteAboutThePhoto {self.write_about_the_photo_id}'
+
+class SummarizeTheConversation(models.Model):
+    summarize_the_conversation_id = models.AutoField(primary_key=True)
+    question = models.ForeignKey(Question, on_delete=models.CASCADE)
+
+    def _str_(self):
+        return f'SummarizeTheConversation {self.summarize_the_conversation_id}'
+    
+class WritingSample(models.Model):
+    write_sample_id = models.AutoField(primary_key=True)
+    question = models.ForeignKey(Question, on_delete=models.CASCADE)
+    topic = models.TextField()
+
+    def _str_(self):
+        return f'WritingSample {self.write_sample_id}'

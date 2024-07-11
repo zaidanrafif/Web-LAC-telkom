@@ -195,7 +195,6 @@
 																	navigator.mediaDevices.getUserMedia({ audio: true })
 																	  .then(function(stream) {
 																		mediaRecorder = new MediaRecorder(stream);
-																		mediaRecorder.start();
 															  
 																		mediaRecorder.ondataavailable = function(event) {
 																		  if (event.data && event.data.size > 0) {
@@ -237,8 +236,8 @@
 															  
 																  audio.play();
 																}
-															  
-																document.getElementById('myButton').addEventListener('click', stopRecording);
+																document.getElementById('myButton').addEventListener('click', startRecording);
+																document.getElementById('myButton2').addEventListener('click', stopRecording);
 																document.getElementById('yourButton').addEventListener('click', playRecording);
 															  </script>
                                                             
