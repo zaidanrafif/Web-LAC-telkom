@@ -1,0 +1,187 @@
+{% extends 'components/base.html' %}
+{% load static %}
+
+{% block styles %}
+    <!-- Any additional stylesheets can be included here -->
+    <style>
+        .card-body-soal {
+            background-color: #ffffff; /* Warna abu yang diinginkan */
+            padding: 10px; /* Padding untuk memisahkan konten dari tepi */
+            border-radius: 5px; /* Membuat sudut card membulat */
+            margin-right: 10px; /* Jarak antara card-body-soal dan card-body-soal2 */
+            width: 75%;
+        }
+
+        .card-body-soal2 {
+            padding: 15px; /* Padding untuk memisahkan konten dari tepi */
+        }
+
+        .progress .progress-bar {
+            background-color: #ff8c00; 
+        }
+
+        .input-jawab {
+            background-color: #ffffff;
+            padding: 5px;
+            border: 1px solid #cdcdcd; /* Garis pinggiran abu-abu untuk input */
+            border-radius: 4px;
+            width: 100%; /* Menyesuaikan dengan lebar container */
+            box-sizing: border-box; /* Agar padding tidak mempengaruhi lebar input */
+        }
+        
+        .card-body-soal2 .label {
+            border: 1px solid #ccc;
+        }
+
+        .passage-container {
+    border: 1px solid #000000; /* Border untuk container passage */
+    padding: 15px; /* Padding untuk memisahkan konten dari tepi */
+    margin-top: 20px; /* Jarak antara passage dengan elemen di atasnya */
+    border-radius: 5px; /* Membuat sudut container membulat */
+    background-color: #f9f9f9; /* Warna latar belakang untuk container passage */
+    line-height: 1.6; /* Tinggi baris untuk memperbaiki keterbacaan */
+    position: relative; /* Menjadikan kontainer sebagai posisi relatif */
+}
+
+.passage-container::after {
+    content: ''; /* Konten kosong untuk pseudoelemen */
+    position: absolute; /* Menjadikan pseudoelemen sebagai posisi absolut */
+    bottom: -1px; /* Mengatur posisi tepat di bawah border */
+    left: 0; /* Mulai dari sisi kiri */
+    right: 0; /* Hingga ke sisi kanan */
+    border-bottom: 1px solid #000000; /* Garis bawah hitam */
+}
+
+
+        .text .input-jawab {
+            width: 100%; /* Memperbaiki lebar input-jawab */
+        }
+
+        .for-the-next {
+    margin-left: 1rem; /* Jarak antara input dan elemen 7.18 */
+}
+
+.btn-quit {
+    background-color: white; /* Warna latar putih */
+    color: gray; /* Warna teks abu-abu */
+    border: 1px solid #ccc; /* Border untuk tombol */
+    padding: 0.1rem 0.3rem; /* Padding untuk tombol */
+    font-size: 0,5rem; /* Ukuran font */
+}
+
+.btn-quit:hover {
+    background-color: #f8f9fa; /* Warna latar saat hover */
+    color: darkgray; /* Warna teks saat hover */
+}
+
+.d-flex.justify-content-between {
+    width: 100%; /* Pastikan flexbox mengambil lebar penuh */
+}
+
+.btn-next {
+    background-color: #f0f0f0; /* Warna latar belakang abu-abu muda */
+    color: #555555; /* Warna teks abu-abu gelap */
+    border: 1px solid #ccc; /* Garis pinggiran abu-abu untuk tombol */
+    padding: 10px 20px; /* Padding tombol */
+    border-radius: 4px; /* Sudut tombol membulat */
+}
+
+.btn-next:hover {
+    background-color: #e0e0e0; /* Warna latar saat hover menjadi sedikit lebih gelap */
+}
+
+.card-body-soal .passage-title {
+    border-bottom: 1px solid black; /* Garis bawah hitam */
+    width: 100%; /* Panjang garis bawah menyesuaikan dengan lebar konten */
+    display: block; /* Membuat garis bawah sebagai elemen block */
+    margin-bottom: 10px; /* Jarak antara garis bawah dengan konten di bawahnya */
+}
+
+    </style>
+{% endblock %}
+
+{% block content %}
+    <!-- PAGE-HEADER -->
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Soal</h1>
+        </div>
+        <div class="ms-auto pageheader-btn">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:void(0);">Apps</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Test</li>
+            </ol>
+        </div>
+    </div>
+    <!-- PAGE-HEADER END -->
+
+    <!-- MAIN-CONTENT -->
+    <div class="main-content">
+        <!-- CARD -->
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between">
+                    <h5 class="mb-2 time"><strong>7.18</strong></h5>
+                    <div class="for-the-next ms-3">
+                        <input type="text" id="dynamicInput" class="form-control mb-2" value="For the next 4 questions" placeholder="Input box (readonly)" readonly>
+                    </div>
+                    <div class="col-md-2 ms-auto">
+                        <button class="btn btn-block btn-quit">Quit Test</button>
+                    </div>
+                </div>
+                <div class="storage-percent">
+                    <div class="progress fileprogress h-auto ps-0 shadow1">
+                        <span class="progress-bar progress-bar-xs wd-75p received" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 75%;"></span>
+                    </div>
+                </div>
+                
+                    <br>
+                    <div class="d-flex flex-row"> <!-- Menggunakan flexbox untuk mengatur row -->
+                        <div class="card-body-soal passage-container">
+                            <strong class="passage-title">PASSAGE</strong><br><br>
+                           <p>{{passage.text}}</p>
+                        </div>
+                        <div class="card-body-soal2">
+                            <p><strong>{{question.text}}</strong></p>
+                            <div class="options">
+                                <p>{{question2.text}}</p>
+                            </div>
+                            <div class="form-group">
+                                <input type="jawaban" class="form-control" id="inputjawaban" placeholder="Higlight text in the passage to set an answer">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="next-button-container d-flex justify-content-end mt-3">
+                        <form action="{{% url 'ListenQuestion' %}}">
+                            <button class="btn btn-next">Next</button>
+                        </form>
+                    </div>
+            </div>
+        </div>
+    </div>
+    
+
+            
+                
+               
+                    
+                
+                
+            
+        
+        <!-- END CARD EXAMPLE -->
+    </div>
+    <!-- MAIN-CONTENT END -->
+{% endblock %}
+
+{% block scripts %}
+    <!--- TABS JS -->
+    <script src="{% static 'assets/plugins/tabs/jquery.multipurpose_tabcontent.js' %}"></script>
+    <script src="{% static 'assets/plugins/tabs/tab-content.js' %}"></script>
+
+    <!-- Internal Chat js-->
+    <script src="{% static 'assets/js/chat.js' %}"></script>
+
+    <!-- THEMECOLORS JS -->
+    <script src="{% static 'assets/js/themeColors.js' %}"></script>
+{% endblock %}

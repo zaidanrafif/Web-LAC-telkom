@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centered Text</title>
+    {% load static %}
+    <style>
+        .card-header {
+          align-items: center;
+        }
+      </style>
+</head>
+<body>
+    <!-- MAIN-CONTENT -->
+<div class="col-lg-11 col-xl-11 col-md-12 col-sm-12">
+    <div class="card box-shadow-0">
+      <div class="card-header">
+        <h3 class="card-title">
+          <strong>Ambil tes latihan gratis dan perkiraan skor Anda</strong>
+        </h3>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col">
+            <img
+              alt="Buku"
+              class="gambar-buku"
+              src="{% static 'assets/images/photos/buku.png' %}"
+              style="width: 60%; height: auto"
+            />
+          </div>
+          <div class="col">
+            <div class="row align-items-center">
+              <div class="col-auto">
+                <li class="icons-list-item">
+                  <i
+                    class="fa fa-check"
+                    data-bs-toggle="tooltip"
+                    title="fa fa-check"
+                  ></i>
+                </li>
+              </div>
+              <div class="col">
+                <p class="mb-0">Latihan seperti apa tesnya *</p>
+              </div>
+            </div>
+            <div class="row align-items-center">
+              <div class="col-auto">
+                <li class="icons-list-item">
+                  <i
+                    class="fa fa-check"
+                    data-bs-toggle="tooltip"
+                    title="fa fa-check"
+                  ></i>
+                </li>
+              </div>
+              <div class="col">
+                <p class="mb-0">Latihan membutuhkan sekitar 45 menit</p>
+              </div>
+            </div>
+            <div class="row align-items-center">
+              <div class="col-auto">
+                <li class="icons-list-item">
+                  <i
+                    class="fa fa-check"
+                    data-bs-toggle="tooltip"
+                    title="fa fa-check"
+                  ></i>
+                </li>
+              </div>
+              <div class="col">
+                <p class="mb-0">Dapatkan perkiraan skor tidak resmi</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <br />
+        <br />
+        <p>
+          * Tes latihan ini dapat meliputi jenis pertanyaan dan informasi aturan
+          tes yang tidak muncul dalam tes bersertifikat
+        </p>
+        <br />
+  
+        <hr />
+  
+        <div class="d-flex justify-content-between">
+          <a href="javascript:void(0)" class="btn btn-info-light"
+            ><strong>BATALKAN</strong></a
+          >
+  
+          <a href="javascript:void(0)" class="btn btn-info"
+            ><strong>TEST LATIHAN</strong></a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- MAIN-CONTENT END -->
+</body>
+</html>

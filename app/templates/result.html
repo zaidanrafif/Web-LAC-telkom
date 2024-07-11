@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results</title>
+</head>
+<body>
+    <h1>Quiz Results</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Task</th>
+                <th>Question</th>
+                <th>Selected Option</th>
+                <th>Correct Option</th>
+                <th>Is Correct</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for answer in answers %}
+            <tr>
+                <td>{{ answer.kuis.task }}</td>
+                <td>{{ answer.kuis.question }}</td>
+                <td>{{ answer.selected_option }}</td>
+                <td>{{ answer.kuis.correct_option }}</td>
+                <td>{{ answer.is_correct }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

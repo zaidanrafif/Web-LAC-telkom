@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interface</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 900px;
+            padding: 40px;
+            text-align: center;
+            box-sizing: border-box;
+            position: relative;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .timer {
+            font-size: 2em;
+            color: #333;
+        }
+        .quit-button {
+            background-color: #ffffff;
+            color: #6c757d;
+            border: 2px solid #6c757d;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        .quit-button:hover {
+            background-color: #f8d7da;
+            border-color: #c82333;
+            color: #c82333;
+        }
+        .progress-bar-container {
+            background-color: #e9ecef;
+            height: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            width: 100%;
+            position: relative;
+        }
+        .progress-bar {
+            background-color: #ffc107;
+            height: 100%;
+            border-radius: 5px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+        }
+        .question-title {
+            color: #000080; /* Dark Blue */
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .small-text {
+            color: gray;
+            font-size: 1em;
+            margin-bottom: 20px;
+        }
+        .example-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin: 20px 0;
+        }
+        .example {
+            background-color: #f7f7f7;
+            border: none;
+            padding: 20px;
+            border-radius: 8px;
+            width: 45%;
+            box-sizing: border-box;
+            text-align: left;
+        }
+        .text-muted {
+            font-size: 1em;
+            color: #333;
+            padding: 20px;
+            border-radius: 8px;
+            width: 45%;
+            box-sizing: border-box;
+            text-align: left;
+        }
+        .separator {
+            border-top: 1px solid #ccc;
+            margin: 20px 0;
+        }
+        .continue-button {
+            position: absolute;
+            bottom: 10px;
+            right: 30px;
+            background-color: blue;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            z-index: 1;
+        }
+        .continue-button:disabled {
+            background-color: #d6d8db;
+        }
+        .response {
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            width: 45%;
+            box-sizing: border-box;
+            text-align: left;
+        }
+        .response textarea {
+            width: 100%;
+            height: 100px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="timer" id="timer">05:00</div>
+            <button class="quit-button" onclick="window.location.href='{% url 'index' %}'">QUIT TEST</button>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar" style="width: 100%;"></div>
+        </div>
+        <div class="question-title">Write about the topic below for 5 minutes.</div>
+        <div class="example-container">
+            <div class="text-muted">
+                {{ question.text }}
+            </div>
+            <div class="response">
+                <form method="post" action="{% url 'record' %}">
+                    {% csrf_token %}
+                    {{ form.text.errors }}
+                    <textarea name="text" placeholder="Your answer goes here..." rows="10" cols="50">{{ form.text.value }}</textarea>
+                    <button type="submit" class="continue-button">SUBMIT ANSWER</button>
+                </form>
+            </div>
+        </div>
+        <div class="separator"></div>
+        <button class="continue-button" disabled>YOU CAN CONTINUE AFTER 3 MINUTES</button>
+    </div>
+    <script>
+        function startTimer(duration, display, progressBar) {
+            var timer = duration, minutes, seconds;
+            setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                display.textContent = minutes + ":" + seconds;
+
+                var percent = (timer / duration) * 100;
+                progressBar.style.width = percent + "%";
+
+                if (--timer < 0) {
+                    timer = duration;
+                }
+            }, 1000);
+        }
+
+        window.onload = function () {
+            var timeLimit = 60 * 5; // 5 minutes
+            var display = document.querySelector('#timer');
+            var progressBar = document.querySelector('#progress-bar');
+            startTimer(timeLimit, display, progressBar);
+        };
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interface</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 900px;
+            padding: 40px;
+            text-align: center;
+            box-sizing: border-box;
+            position: relative;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .timer {
+            font-size: 2em;
+            color: #333;
+        }
+        .quit-button {
+            background-color: #ffffff;
+            color: #6c757d;
+            border: 2px solid #6c757d;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        .quit-button:hover {
+            background-color: #f8d7da;
+            border-color: #c82333;
+            color: #c82333;
+        }
+        .progress-bar-container {
+            background-color: #e9ecef;
+            height: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            width: 100%;
+            position: relative;
+        }
+        .progress-bar {
+            background-color: #ffc107;
+            height: 100%;
+            border-radius: 5px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+        }
+        .question-title {
+            color: #000080; /* Dark Blue */
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .small-text {
+            color: gray;
+            font-size: 1em;
+            margin-bottom: 20px;
+        }
+        .example-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin: 20px 0;
+        }
+        .example {
+            background-color: #f7f7f7;
+            border: none;
+            padding: 20px;
+            border-radius: 8px;
+            width: 45%;
+            box-sizing: border-box;
+            text-align: left;
+        }
+        .text-muted {
+            font-size: 1em;
+            color: #333;
+            padding: 20px;
+            border-radius: 8px;
+            width: 45%;
+            box-sizing: border-box;
+            text-align: left;
+        }
+        .separator {
+            border-top: 1px solid #ccc;
+            margin: 20px 0;
+        }
+        .continue-button {
+            position: absolute;
+            bottom: 10px;
+            right: 30px;
+            background-color: blue;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            z-index: 1;
+        }
+        .continue-button:disabled {
+            background-color: #d6d8db;
+        }
+        .response {
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            width: 45%;
+            box-sizing: border-box;
+            text-align: left;
+        }
+        .response textarea {
+            width: 100%;
+            height: 100px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="timer" id="timer">05:00</div>
+            <button class="quit-button" onclick="window.location.href='{% url 'index' %}'">QUIT TEST</button>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar" style="width: 100%;"></div>
+        </div>
+        <div class="question-title">Write about the topic below for 5 minutes.</div>
+        <div class="example-container">
+            <div class="text-muted">
+                {{ question.text }}
+            </div>
+            <div class="response">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.text.errors }}
+                    <textarea name="text" placeholder="Your answer goes here..." rows="10" cols="50">{{ form.text.value }}</textarea>
+                    <button type="submit" class="continue-button">SUBMIT ANSWER</button>
+                </form>
+            </div>
+        </div>
+        <div class="separator"></div>
+        <button class="continue-button" disabled>YOU CAN CONTINUE AFTER 3 MINUTES</button>
+    </div>
+    <script>
+        function startTimer(duration, display, progressBar) {
+            var timer = duration, minutes, seconds;
+            setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                display.textContent = minutes + ":" + seconds;
+
+                var percent = (timer / duration) * 100;
+                progressBar.style.width = percent + "%";
+
+                if (--timer < 0) {
+                    timer = duration;
+                }
+            }, 1000);
+        }
+
+        window.onload = function () {
+            var timeLimit = 60 * 5; // 5 minutes
+            var display = document.querySelector('#timer');
+            var progressBar = document.querySelector('#progress-bar');
+            startTimer(timeLimit, display, progressBar);
+        };
+    </script>
+</body>
+</html>

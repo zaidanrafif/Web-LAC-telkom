@@ -1,0 +1,164 @@
+{% extends 'components/base.html' %}
+{% load static %}
+{% block content %}
+<!-- PAGE-HEADER -->
+<div class="page-header">
+  <div>
+    <h1 class="page-title"><strong>Test</strong></h1>
+  </div>
+  <div class="ms-auto pageheader-btn">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="javascript:void(0);">Apps</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Test Info</li>
+    </ol>
+  </div>
+</div>
+<!-- PAGE-HEADER END -->
+
+<!-- MAIN-CONTENT -->
+<div class="main-content">
+  <!-- CARD 1 -->
+  <div class="card">
+    
+    <div class="card-body d-flex justify-content-between align-items-center">
+      <div class="col">
+        <h4 class="mb-5 time"><strong>Start your testing journey today!</strong></h4>
+        <p class="learn-text">
+          Acces over 5,000 institutions worldwide with the LAC-LET Englis test
+        </p>
+        <br/>
+        <a href="{% url 'kuis2' %}" class="btn btn-outline-primary">Take a test</a>
+      </div>
+      <div class="col-auto text-end">
+        <img
+          alt="human"
+          class="gambar-human"
+          src="{% static 'assets/images/faces/select2/p-2.jpg' %}"
+        />
+      </div>
+    </div>
+    <hr>
+    <!-- second main  -->
+    <div class="card-body d-flex justify-content-between align-items-center">
+      <div class="col">
+        <h5 class="mb-5 time"><strong>Not quite ready?</strong></h5>
+        <p class="learn-text">
+          No problem! Prepare with our collection of reference materials and practice excercise.
+        </p>
+        <br/>
+        <!-- card 2 -->
+        <div class="row">
+          <div class="col-md-6">
+            <div class="card card-custom">
+              <div class="card-body d-flex align-items-center">
+                <div class="icon-container">
+                  <img
+                    alt="icon"
+                    src="{% static 'assets/images/icons/dumbbell.png' %}"
+                    class="icon-image"
+                  />
+                </div>
+                <div class="text-container">
+                  <p class="card-title"><strong>Take a practice test</strong></p>
+                  <br>
+                  <a href="javascript:void(0)" class="card-link">PRACTICE FREE ></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card card-custom">
+              <div class="card-body d-flex align-items-center">
+                <div class="icon-container">
+                  <img
+                    alt="icon"
+                    src="{% static 'assets/images/icons/magnifying-glass.png' %}"
+                    class="icon-image"
+                  />
+                </div>
+                <div class="text-container">
+                  <p class="card-title"><strong>Learn about test</strong></p>
+                  <br>
+                  <a href="javascript:void(0)" class="card-link">LEARN MORE ></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- card 2 end -->
+      </div>
+    </div>
+  </div>
+</div>
+<!-- MAIN-CONTENT END -->
+{% endblock %}
+{% block styles %}
+<!-- Any additional stylesheets can be included here -->
+<style>
+  .card-body {
+    display: flex;
+    justify-content: space-between; /* Agar konten di dalamnya berada di samping kanan atau kiri */
+    align-items: center; /* Memastikan konten di tengah secara vertikal */
+  }
+
+  .card-border{
+    border: 1px solid #dbdbdb;
+  }
+
+  .learn-text {
+    margin-bottom: 0; /* Menghapus margin bawah dari paragraf */
+  }
+
+  .gambar-human {
+    width: 100%; /* Atur ukuran gambar sesuai kebutuhan */
+    max-width: 200px; /* Atur ukuran maksimal gambar jika diperlukan */
+  }
+
+  .card-custom {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 8px 0;
+  }
+
+  .card-body {
+    display: flex;
+    align-items: center;
+    justify-content: start; /* Ensure items are aligned to the start */
+  }
+
+  .icon-container {
+    flex: 0 0 50px;
+    margin-right: 8px; /* Reduce the margin-right to bring text closer to the icon */
+  }
+
+  .icon-image {
+    width: 50px;
+    height: 50px;
+  }
+
+  .text-container {
+    flex: 1;
+  }
+
+  .text-container p {
+    font-size: 17px;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 1.25rem;
+    color: #333;
+  }
+
+  .card-link {
+    font-size: 0.875rem;
+    
+    text-decoration: none;
+  }
+
+  .card-link:hover {
+    text-decoration: underline;
+  }
+</style>
+{% endblock %}

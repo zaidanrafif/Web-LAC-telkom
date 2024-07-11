@@ -1,14 +1,60 @@
-from . import views
+from django.contrib import admin
 from django.urls import path
-from django.urls import include
-# from .views import interactive_reading_view
-# from .views import complete_passage_view, check_answer
+from .import views
 
 app_name = 'app'
 
 urlpatterns = [
-    path('', views.index, name='index'),
+    path('', views.login, name='index'),
     path('about', views.about, name='about'),
+    path('testinfo', views.testinfo, name='testinfo'),
+    path('soal', views.soal, name='soal'),
+    path('institutions', views.institutions, name='institutions'),
+    path('register1', views.registration, name='register1'),
+    path('aatest', views.aatest, name='aatest'),
+
+    # KUIS
+    # path('kuis/', views.kuis, name='kuis'),
+    path('kuis', views.kuis, name='kuis'),
+    # path('kuis/<int:quiz_id>/', kuis_view, name='kuis'),
+    # path('kuis', views.kuis, name='kuis'),
+    path('kuis2', views.kuis2, name='kuis2'),
+    path('kuis3', views.kuis3, name='kuis3'),
+    path('kuis4', views.kuis4, name='kuis4'),
+    # path('kuis4', views.kuis4, name='kuis4'),
+    path('testjundi', views.testjundi, name='testjundi'),
+    path('coba', views.coba, name='coba'),
+    path('kuis1', views.kuis1, name='kuis1'),
+    path('kuis2farell', views.kuis2farell, name='kuis2farell'),
+    path('kuis3prepare', views.kuis3prepare, name='kuis3prepare'),
+    path('kuis3farell', views.kuis3farell, name='kuis3farell'),
+    path('kuis4prepare', views.kuis4prepare, name='kuis4prepare'),
+    path('kuis4farell', views.kuis4farell, name='kuis4farell'),
+    path('kuis5prepare', views.kuis5prepare, name='kuis5prepare'),
+    path('kuis5', views.kuis5, name='kuis5'),
+    path('isikata', views.isikata, name='isikata'),
+    path('summarize', views.summarize, name='summarize'),
+    path('essay', views.essay, name='essay'),
+    path('essay1/', views.essay_view, name='essay1'),
+    path('record', views.record, name='record'),
+    path('recordgambar', views.recordgambar, name='recordgambar'),
+    path('result_view', views.result_view, name='result_view'),
+    path('statement', views.statement, name='statement'),
+    path('EssayQuestion', views.EssayQuestion, name='EssayQuestion'),
+    path('ListenQuestion', views.ListenQuestion, name='ListenQuestion'),
+    path('practice', views.practice, name='practice'),
+
+    path('login1', views.login_view, name='login1'),
+    path('show', views.show, name='show'),
+    path('register1', views.registration, name='register1'),
+    # path('register/', views.registration_view, name='register'),
+    path('cocok/', views.cocok, name='cocok'),
+    path('score', views.score, name='score'),
+    path('login', views.login, name='login'),
+    path('register', views.register, name='register'),
+    path('logout', views.logout, name='logout'),
+    path('testenglis', views.testenglis, name='testenglis'),
+    
     path('accordion', views.accordion, name='accordion'),
     path('alerts', views.alerts, name='alerts'),
     path('avatar', views.avatar, name='avatar'),
@@ -78,7 +124,6 @@ urlpatterns = [
     path('landing', views.landing, name='landing'),
     path('loaders', views.loaders, name='loaders'),
     path('lockscreen', views.lockscreen, name='lockscreen'),
-    path('login', views.login, name='login'),
     path('mail-compose', views.mail_compose, name='mail-compose'),
     path('mail-inbox', views.mail_inbox, name='mail-inbox'),
     path('mail-read', views.mail_read, name='mail-read'),
@@ -109,7 +154,6 @@ urlpatterns = [
     path('projects', views.projects, name='projects'),
     path('rangeslider', views.rangeslider, name='rangeslider'),
     path('rating', views.rating, name='rating'),
-    path('register', views.register, name='register'),
     path('scroll', views.scroll, name='scroll'),
     path('services', views.services, name='services'),
     path('settings', views.settings, name='settings'),

@@ -1,188 +1,67 @@
-{% extends 'components/base.html' %}
-
-        {% block content %}
-        
-							<!-- PAGE-HEADER -->
-							<div class="page-header">
-								<div>
-									<h1 class="page-title"></h1>
-								</div>
-							</div>
-							<!-- PAGE-HEADER END -->
-
-							<!-- row -->
-							<div class="row">
-								<div class="col-xl-12">
-									<div class="card">
-										<div class="card-body">
-											<div class="row">
-														<div class="container">
-															<div class="row">
-																<div class="col-md-6">
-																	<div class="float-start">
-																		<h2 id="timer" class="card-title mb-1" style="font-size: 2rem;"><strong>1:00</strong></h2>
-																	</div>
-																</div>
-																<div class="col-md-6">
-																	<div class="btn-list text-end">
-																		<a href='index' class="btn btn-outline-default">QUIT TEST</a>
-																	</div>
-																</div>
-															</div>
-														</div>
-														<div class="container mt-5">
-															<div class="progress mb-5">
-																<div id="progressBar" class="progress-bar bg-warning" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-															</div>
-															<script>
-																document.getElementById("myButton").addEventListener("click", function() {
-																	window.location.href = "kuis5prepare";
-																});
-															</script>
-															<script>
-																// Countdown timer logic
-																let timerElement = document.getElementById('timer');
-																let progressBarElement = document.getElementById('progressBar');
-																let totalTime = 1 * 60 + 30; // Total time in seconds (90 seconds)
-																let remainingTime = totalTime;
-															
-																function updateTimer() {
-																	let minutes = Math.floor(remainingTime / 60);
-																	let seconds = remainingTime % 60;
-																	timerElement.textContent = minutes + ":" + (seconds < 10 ? '0' : '') + seconds;
-															
-																	// Update progress bar
-																	let progressPercentage = (remainingTime / totalTime) * 100;
-																	progressBarElement.style.width = progressPercentage + '%';
-																	progressBarElement.setAttribute('aria-valuenow', progressPercentage);
-															
-																	if (remainingTime > 0) {
-																		remainingTime--;
-																	} else {
-																		window.location.href = 'http://127.0.0.1:8000/kuis5prepare'; // Ganti dengan URL tujuan Anda
-																		return; // Menghentikan eksekusi fungsi setelah pengalihan
-																	}
-																	setTimeout(updateTimer, 1000);
-																}
-															
-																updateTimer();
-															</script>
-														</div>
-														<div>
-															<h3 class="font-weight-normal text-dark-light mt-4 mb-8"><center><strong>{{ instructions.instruction }}</strong></center></h3>
-														</div>
-														<br>
-													</div>
-													<div class="container">
-														<div class="row justify-content-center">
-																<button id="topic" class="round-button mb-5">
-																	<i class="ion-volume-high large-icon"></i>
-																</button>
-																<div id="replays">Number of replays left: <span id="replayCount">0</span></div>
-																<style>
-																	.round-button {
-																		display: flex;
-																		align-items: center;
-																		justify-content: center;
-																		width: 150px;
-																		height: 150px;
-																		border-radius: 50%;
-																		background-color: #ccc;
-																		color: white;
-																		border: none;
-																		cursor: pointer;
-																	}
-																	
-																	.round-button i {
-																		font-size: 80px;
-																	}
-
-																	#replays {
-																		margin-top: 10px;
-																		margin-bottom: 80px;
-																		text-align: center;
-																	}
-																	</style>
-														
-                                                            <hr>
-															<div class="recording-bar">
-                                                                <span id="recording-text">RECORDING...</span>
-                                                                <div class="btn-list text-end mt-3">
-                                                                    <button type="button" class="btn btn-info mx-2" id="myButton" disabled>YOU CAN CONTINUE AFTER 30 SECONDS</button>
-                                                                </div>
-                                                            </div>
-                                                            <style>
-                                                                .recording-bar {
-                                                                    display: flex;
-                                                                    align-items: center;
-                                                                    justify-content: space-between;
-                                                                }
-                                                            </style>
-                                                            
-                                                            <script>
-                                                                var button = document.getElementById('myButton');
-                                                                var timeLeft = 30;
-                                                            
-                                                                var countdownTimer = setInterval(function() {
-                                                                    if(timeLeft <= 0) {
-                                                                        clearInterval(countdownTimer);
-                                                                        button.innerHTML = 'NEXT';
-                                                                        button.disabled = false;
-                                                                    } else {
-                                                                        button.innerHTML = 'YOU CAN CONTINUE AFTER ' + timeLeft + ' SECONDS';
-                                                                    }
-                                                                    timeLeft -= 1;
-                                                                }, 1000);
-                                                            </script>
-															<script>
-																document.getElementById("myButton").addEventListener("click", function() {
-																	window.location.href = "kuis5prepare";
-																});
-															</script>
-															<script>
-																var mediaRecorder;
-																document.addEventListener('DOMContentLoaded', (event) => {
-																  startRecording();
-																});
-
-																window.addEventListener('pagehide', stopRecording);
-																window.addEventListener('unload', stopRecording);
-																
-																function startRecording() {
-																  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-																	navigator.mediaDevices.getUserMedia({ audio: true })
-																	.then(function(stream) {
-																	  var mediaRecorder = new MediaRecorder(stream);
-																	  mediaRecorder.start();
-																
-																	  window.onbeforeunload = function() {
-																		mediaRecorder.stop();
-																	  };
-																	})
-																	.catch(function(err) {
-																	  console.log('Failed to gain access to microphone: ', err);
-																	});
-																  } else {
-																	console.log('Browser does not support getUserMedia.');
-																  }
-																}
-																function stopRecording() {
-																	if (mediaRecorder && mediaRecorder.state === 'recording') {
-																		mediaRecorder.stop();
-																	}
-																}
-																</script>
-                                                            
-                                                            
-														</div>
-													</div>																																		
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-							<!-- /row -->
-
-        {% endblock %}
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 50%;
+            padding: 20px;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input[type="url"], input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Add Quiz</h1>
+        <form method="post" action="{% url 'kuis5' %}">
+            {% csrf_token %}
+            <label for="audio_file">Audio file:</label>
+            <input type="url" name="audio_file" required>
+            <label for="correct_answer">Correct answer:</label>
+            <input type="text" name="correct_answer" required>
+            <label for="replays_left">Replays left:</label>
+            <input type="number" name="replays_left" required>
+            <button type="submit">Add Quiz</button>
+        </form>
+    </div>
+</body>
+</html>

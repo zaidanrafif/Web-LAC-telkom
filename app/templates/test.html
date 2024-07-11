@@ -1,0 +1,219 @@
+{% extends 'components/base.html' %} {% load static %} {% block content %}
+<!-- PAGE-HEADER -->
+<div class="page-header">
+  <div>
+    <h1 class="page-title"><strong>Test Info</strong></h1>
+  </div>
+  <div class="ms-auto pageheader-btn">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="javascript:void(0);">Apps</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Test Info</li>
+    </ol>
+  </div>
+</div>
+<!-- PAGE-HEADER END -->
+
+<!-- MAIN-CONTENT -->
+<div class="main-content">
+  <!-- CARD 1 -->
+  <div class="card">
+    <div class="card-header border-bottom d-block">
+      <h5 class="mb-5 time"><strong>Test question types</strong></h5>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col">
+          <p class="learn-text">
+            Learn about all question types on the exam and get tips on how to
+            respond. You can also find tips and strategies for the exam as a
+            whole.
+          </p>
+          <br />
+          <a href="javascript:void(0)" class="btn btn-outline-primary"
+            >Primary</a
+          >
+        </div>
+        <div class="col text-end">
+          <img
+            alt="Buku"
+            class="gambar-buku"
+            src="{% static 'assets/images/photos/buku.png' %}"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 2 -->
+  <div class="card">
+    <div class="card-header border-bottom d-block">
+      <h5 class="mb-5 time"><strong>Explore our videos</strong></h5>
+      <a href=""><strong>See more on Youtube ></strong></a>
+    </div>
+    <div class="card-body">
+      <div class="text-wrap">
+        <div class="card-body-gambar-2">
+          <div class="gambar-belajar-item">
+            <iframe
+              width="260"
+              
+              frameborder="0"
+              allowfullscreen
+            ></iframe>
+
+            <p class="gambar-belajar-caption">adfa</p>
+            <p class="gambar-belajar-caption">adf</p>
+          </div>
+          <div class="gambar-belajar-item">
+            <iframe
+              width="260"
+              
+              frameborder="0"
+              allowfullscreen
+            ></iframe>
+
+            <p class="gambar-belajar-caption">adfa</p>
+            <p class="gambar-belajar-caption">adfa</p>
+          </div>
+          <div class="gambar-belajar-item">
+            <iframe
+              width="260"
+              
+              frameborder="0"
+              allowfullscreen
+            ></iframe>
+
+            <p class="gambar-belajar-caption">adfa</p>
+            <p class="gambar-belajar-caption">adsf</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 3 -->
+  <div class="card">
+    <div class="card-header border-bottom d-block">
+      <h5 class="mb-5 time"><strong>Preparation materials</strong></h5>
+    </div>
+
+    <div class="card-body">
+      <div class="text-wrap">
+        <div class="rows">
+          <div>
+            <i class="fe fe-file"></i>
+          </div>
+          <div class="preparation-materials">
+            <p><strong>How to test works</strong></p>
+            <p>
+              Learn about the different components of the test and how we use
+              adaptive tetsing.
+            </p>
+            <a href=""><strong>READ MORE ></strong></a>
+          </div>
+        </div>
+        <br />
+        <div class="rows">
+          <div>
+            <i class="fe fe-file"></i>
+          </div>
+          <div class="preparation-materials">
+            <p><strong>How scores works</strong></p>
+            <p>
+              Understand your test scores and how they relate to other test and
+              standards.
+            </p>
+            <a href=""><strong>READ MORE ></strong></a>
+          </div>
+        </div>
+        <br />
+        <div class="rows">
+          <div>
+            <i class="fe fe-file"></i>
+          </div>
+          <div class="preparation-materials">
+            <p><strong>Test rules</strong></p>
+            <p>
+              Makesure you understand the rules of the test and prepare
+              accordingly.
+            </p>
+            <a href=""><strong>READ MORE ></strong></a>
+          </div>
+        </div>
+        <br />
+        <div class="rows">
+          <div>
+            <i class="fe fe-file"></i>
+          </div>
+          <div class="preparation-materials">
+            <p><strong>Official test guide</strong></p>
+            <p>Everything you need to know about the Lac-let in one place.</p>
+            <a href=""><strong>DOWNLOAD PDF ></strong></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- MAIN-CONTENT END -->
+{% endblock %} {% block styles %}
+<!-- Any additional stylesheets can be included here -->
+<style>
+  .card-body {
+    display: flex;
+    justify-content: space-between; /* Agar konten di dalamnya berada di samping kanan atau kiri */
+    align-items: center; /* Memastikan konten di tengah secara vertikal */
+  }
+
+  .text-wrap {
+    display: flex;
+    flex-direction: column;
+    width: 90%; /* Lebar konten teks (menggunakan 70% dari lebar parent) */
+  }
+
+  .learn-text {
+    margin-bottom: 0; /* Menghapus margin bawah dari paragraf */
+  }
+
+  .card-body-gambar {
+    margin-left: auto;
+    border-radius: 5px;
+  }
+  .rows {
+    display: flex;
+  }
+
+  .rows i {
+    margin-right: 10px;
+  }
+
+  .gambar-buku {
+    width: 50%;
+  }
+
+  .card-body-gambar-2 {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .gambar-belajar-item {
+    text-align: center;
+    margin: 20px;
+    border-radius: 10px;
+  }
+
+  .gambar-belajar-caption {
+    margin-top: 10px;
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .type {
+    margin-bottom: 20px; /* Margin bawah untuk jarak dengan konten di bawahnya */
+  }
+
+  .card .card-body .d-flex {
+    justify-content: space-between; /* Agar item sejajar di card */
+  }
+</style>
+{% endblock %}

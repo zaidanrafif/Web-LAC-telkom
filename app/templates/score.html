@@ -1,0 +1,109 @@
+{% extends 'components/base.html' %}
+{% load static %}
+
+{% block styles %}
+    <!-- Any additional stylesheets can be included here -->
+    <style>
+        .title{
+            text-align: center;
+        }
+        
+        .rows{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .rows div{
+            /* padding: 50px; */
+        }
+
+        .rows img{
+            margin-right: 100px;
+            width: 200px;
+            height: 200px;
+        }
+
+        .score{
+            text-align: center;
+            font-weight: 700;
+        }
+        
+        .biru{
+            color: #001836;
+        }
+
+        .birumuda{
+            color: #2185D0;
+        }
+
+        .done a{
+            width: 168px;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <!-- PAGE-HEADER -->
+    <div class="page-header">
+        
+    </div>
+    <!-- PAGE-HEADER END -->
+
+    <!-- MAIN-CONTENT -->
+    <div class="main-content">
+        <!-- CARD -->
+        <div class="card">
+            <div class="card-body">
+                <div class="title">
+                    <h3>
+                        <strong>Practice complete</strong>
+                    </h3>
+                </div>
+                <div class="storage-percent">
+                    <div class="rows">
+                        <div>
+                            <img src="{% static 'assets/images/brand/logo-2.png' %}" alt="">
+                        </div>
+                        <div class="score">
+                            <span class="biru">Estimate score</span>
+                            <br>
+                            <span class="biru" style="font-size: 25px;">
+                                65 - 75
+                            </span>
+                            <br>
+                            <span class="birumuda">understand your score</span>
+                        </div>
+                    </div>                    
+                    <hr>
+                </div>
+                <div class="d-flex flex-row justify-content-between mb-2 ">
+                    <div class="done">
+                        <a href="javascript:void(0)" class="btn btn-outline-default">Practice again</a>
+                    </div>
+                    <div class="done">                       
+                        <a href="javascript:void(0)" class="btn btn-blue">Done</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- END CARD EXAMPLE -->
+    </div>
+    <!-- MAIN-CONTENT END -->
+{% endblock %}
+
+{% block scripts %}
+    <!--- TABS JS -->
+    <script src="{% static 'assets/plugins/tabs/jquery.multipurpose_tabcontent.js' %}"></script>
+    <script src="{% static 'assets/plugins/tabs/tab-content.js' %}"></script>
+
+    <!-- Internal Chat js-->
+    <script src="{% static 'assets/js/chat.js' %}"></script>
+
+    <!-- THEMECOLORS JS -->
+    <script src="{% static 'assets/js/themeColors.js' %}"></script>
+
+    <script>
+
+    </script>
+{% endblock %}

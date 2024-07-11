@@ -1,0 +1,169 @@
+
+
+{% block styles %}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f7f7f7;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        box-sizing: border-box;
+    }
+    .container {
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        width: 85%;
+        max-width: 900px;
+        padding: 20px;
+        text-align: center;
+        box-sizing: border-box;
+    }
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .timer {
+        font-size: 1.2em;
+        color: #333;
+    }
+    .quit-button {
+        background-color: #ffffff;
+        color: #6c757d;
+        border: 2px solid #6c757d;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1em;
+    }
+    .quit-button:hover {
+        background-color: #f8d7da;
+        border-color: #c82333;
+        color: #c82333;
+    }
+    .progress-bar-container {
+        background-color: #e9ecef;
+        height: 5px;
+        border-radius: 5px;
+        margin-top: 10px;
+        margin-bottom: 20px;
+        width: 100%;
+        position: relative;
+    }
+    .progress-bar {
+        background-color: #ffc107;
+        height: 100%;
+        border-radius: 5px;
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+    .question-title {
+        color: #000080; /* Dark Blue */
+        font-size: 1.5em;
+        margin-bottom: 20px;
+    }
+    .question-text {
+        font-size: 1.5em;
+        margin-bottom: 20px;
+    }
+    .options {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+    .option-button {
+        background-color: #f7f7f7;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        padding: 15px 30px;
+        cursor: pointer;
+        font-size: 1.2em;
+    }
+    .option-button:hover {
+        background-color: #e0e0e0;
+    }
+    .button-container {
+        text-align: right;
+    }
+    .next-button {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .next-button:hover {
+        background-color: #0056b3;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="header">
+        <div class="timer" id="timer">0:04</div>
+        <button class="quit-button">QUIT TEST</button>
+    </div>
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="progress-bar" style="width: 100%;"></div>
+    </div>
+    <div class="content">
+        <div class="question-title">Is this a real English word?</div>
+        <div class="question-text">{{ question.text }}</div>
+        <form method="post">
+            {% csrf_token %}
+            <div class="options">
+                <button type="submit" class="option-button" name="answer" value="yes">
+                    <i class="fa fa-check"></i> Yes
+                </button>
+                <button type="submit" class="option-button" name="answer" value="no">
+                    <i class="fa fa-times"></i> No
+                </button>
+            </div>
+        </form>
+        {% if submitted %}
+            <div class="result">
+                Your answer: {{ answer.text }} ({{ answer.is_correct|yesno:"Correct,Incorrect" }})
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    function startTimer(duration, display, progressBar) {
+        var timer = duration, minutes, seconds;
+        setInterval(function () {
+            minutes = parseInt(timer / 60, 10);
+            seconds = parseInt(timer % 60, 10);
+
+            minutes = minutes < 10 ? "0" + minutes : minutes;
+            seconds = seconds < 10 ? "0" + seconds : seconds;
+
+            display.textContent = minutes + ":" + seconds;
+
+            var percent = (timer / duration) * 100;
+            progressBar.style.width = percent + "%";
+
+            if (--timer < 0) {
+                timer = duration;
+            }
+        }, 1000);
+    }
+
+    window.onload = function () {
+        var timeLimit = 60 * 6 + 47; // 6 minutes 47 seconds
+        var display = document.querySelector('#timer');
+        var progressBar = document.querySelector('#progress-bar');
+        startTimer(timeLimit, display, progressBar);
+    };
+</script>
+{% endblock %}
+
+

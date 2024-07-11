@@ -1,0 +1,153 @@
+{% extends 'components/base.html' %}
+{% load static %}
+
+{% block styles %}
+    <!-- Any additional stylesheets can be included here -->
+    <style>
+        .timer {
+            padding-bottom: 20px;
+            flex: item -3;
+        }
+
+        .timer a {
+            float: right;
+            padding-inline: 20px;
+        }
+
+        .progress .progress-bar {
+            background-color: #ff8c00; 
+        }
+
+        .text {
+            text-align: center;
+        }
+
+        .perintah {
+            color: #093156;
+            font-size: 20px;
+            margin: 30px;   
+        }
+
+        .word-puzzle {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1px;      
+        }
+
+        .letter-box {
+            width: 20px;
+            height: 20px; 
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            text-align: center;
+            line-height: 20px;
+            font-size: 10px;
+        }
+
+        /* .input-jawab {
+            padding: 5px;
+            border: 1px solid #ccc; 
+            border-radius: 4px;
+            width: 100%;
+            box-sizing: border-box; 
+        } */
+    </style>
+{% endblock %}
+
+{% block content %}
+    <!-- PAGE-HEADER -->
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Soal</h1>
+        </div>
+        <div class="ms-auto pageheader-btn">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:void(0);">Apps</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Test</li>
+            </ol>
+        </div>
+    </div>
+    <!-- PAGE-HEADER END -->
+
+    <!-- MAIN-CONTENT -->
+    <div class="main-content">
+        <!-- CARD -->
+        <div class="card">
+            <div class="card-body">
+                <div class="timer">
+                    <h5>
+                        <strong>7.30</strong>
+                        <a href="javascript:void(0)" class="btn btn-outline-light"><strong>Quit Test</strong></a>
+                    </h5>
+                </div>
+                <div class="storage-percent">
+                    <div class="progress fileprogress h-auto ps-0 shadow1">
+                        <span class="progress-bar progress-bar-xs wd-15p received" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></span>
+                    </div>
+                    <br>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="text">
+                                <p class="perintah">
+                                    <strong>{{ passage.text }}</strong>
+                                </p>
+                                <span class="word-puzzle">
+                                    <p>{{ question.text }}</p>
+                                    <span class="letter-box" id="box1" contenteditable="true"></span>
+                                    <span class="letter-box" id="box2" contenteditable="true"></span>
+                                    <span class="letter-box" id="box3" contenteditable="true"></span>
+                                    <span class="letter-box" id="box4" contenteditable="true"></span>
+                                    <span class="letter-box" id="box5" contenteditable="true"></span>
+                                    <span class="letter-box" id="box6" contenteditable="true"></span>
+                                    <span class="letter-box" id="box7" contenteditable="true"></span>
+                                    <p>{{ question2.text }}</p>
+                                </span>
+                                <hr>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <form class="timer" action="{% url 'summarize' %}">
+                    <a href="javascript:void(0)" class="btn btn-default"><strong>Next</strong></a>    
+                </form>
+            </div>
+        </div>
+        <!-- END CARD EXAMPLE -->
+    </div>
+    <!-- MAIN-CONTENT END -->
+{% endblock %}
+
+{% block scripts %}
+    <!--- TABS JS -->
+    <script src="{% static 'assets/plugins/tabs/jquery.multipurpose_tabcontent.js' %}"></script>
+    <script src="{% static 'assets/plugins/tabs/tab-content.js' %}"></script>
+
+    <!-- Internal Chat js-->
+    <script src="{% static 'assets/js/chat.js' %}"></script>
+
+    <!-- THEMECOLORS JS -->
+    <script src="{% static 'assets/js/themeColors.js' %}"></script>
+
+    <script>
+        // Memastikan hanya satu huruf yang bisa diisi di dalam .letter-box dan berpindah fokus ke kotak berikutnya
+        document.querySelectorAll('.letter-box').forEach((box, index, boxes) => {
+            box.addEventListener('input', function() {
+                // Hanya ambil karakter pertama
+                this.textContent = this.textContent.slice(0, 1);
+
+                // Pindah fokus ke kotak berikutnya jika ada
+                if (this.textContent.length === 1 && index < boxes.length - 1) {
+                    boxes[index + 1].focus();
+                }
+            });
+
+            // Mencegah input dari karakter selain huruf
+            box.addEventListener('keypress', function(e) {
+                if (e.key.length > 1 || !e.key.match(/[a-zA-Z]/)) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+{% endblock %}
