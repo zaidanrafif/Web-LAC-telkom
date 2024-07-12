@@ -1,0 +1,595 @@
+{% include 'components/layouts/styles.html' %} {% load static %}
+<!-- Any additional stylesheets can be included here -->
+<style>
+  .timer {
+    padding-bottom: 20px;
+    flex: item -3;
+  }
+
+  .timer a {
+    float: right;
+    padding-inline: 20px;
+  }
+
+  .progress .progress-bar {
+    background-color: #ff8c00;
+  }
+
+  .text {
+    text-align: center;
+  }
+
+  .perintah {
+    color: #093156;
+    font-size: 20px;
+    margin: 30px;
+  }
+
+  .word-puzzle {
+    display: flex;
+    flex-wrap: wrap; /* Membuat kotak huruf berpindah ke baris berikutnya jika tidak muat */
+    justify-content: center;
+    align-items: center;
+    gap: 1px;
+  }
+
+  .letter-box {
+    width: 20px;
+    height: 20px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    text-align: center;
+    line-height: 20px;
+    font-size: 10px;
+  }
+</style>
+{% block content %}
+
+<!-- MAIN-CONTENT -->
+<div class="main-content d-flex justify-content-center align-items-center">
+  {% for soal in soals %}
+  <!-- CARD -->
+  <div class="card" style="width: 80%; margin-top: 1%">
+    <div class="card-body">
+      <div class="timer" id="timer">
+        <strong>0:04</strong>
+        <a href="javascript:void(0)" class="btn btn-outline-light"
+          ><strong>Quit Test</strong></a
+        >
+      </div>
+      <div class="storage-percent">
+        <div class="progress fileprogress h-auto ps-0 shadow1">
+          <span
+            class="progress-bar progress-bar-xs wd-15p received"
+            role="progressbar"
+            aria-valuenow="25"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          ></span>
+        </div>
+        <br />
+        <div class="card">
+          <div class="card-body">
+            <div class="text">
+              <p class="perintah">
+                <strong
+                  >Type the missing letters to complete the text below.</strong
+                >
+                <!-- Pastikan ini benar -->
+              </p>
+              <span class="word-puzzle">
+                <p>{{ soal.soal_p1 }}</p>
+                <!-- Pastikan ini benar -->
+                <span class="letter-box" id="box1" contenteditable="false"
+                  >a</span
+                >
+                <span class="letter-box" id="box2" contenteditable="false"
+                  >r</span
+                >
+                <span class="letter-box" id="box3" contenteditable="false"
+                  >t</span
+                >
+                <span class="letter-box" id="box4" contenteditable="false"
+                  >i</span
+                >
+                <span
+                  class="letter-box"
+                  id="box5"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box6"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box7"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box8"
+                  contenteditable="true"
+                ></span>
+                <p>{{ soal.soal_p2 }}</p>
+                <span class="letter-box" id="box1" contenteditable="false"
+                  >i</span
+                >
+                <span class="letter-box" id="box2" contenteditable="false"
+                  >n</span
+                >
+                <span class="letter-box" id="box3" contenteditable="false"
+                  >c</span
+                >
+                <span class="letter-box" id="box4" contenteditable="false"
+                  >o</span
+                >
+                <span class="letter-box" id="box5" contenteditable="false"
+                  >r</span
+                >
+                <span class="letter-box" id="box6" contenteditable="false"
+                  >p</span
+                >
+                <span
+                  class="letter-box"
+                  id="box7"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box8"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box9"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box10"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box11"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box12"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box13"
+                  contenteditable="true"
+                ></span>
+                <p>{{ soal.soal_p3 }}</p>
+                <span class="letter-box" id="box1" contenteditable="false"
+                  >a</span
+                >
+                <span
+                  class="letter-box"
+                  id="box2"
+                  contenteditable="true"
+                ></span>
+                <p>{{ soal.soal_p4 }}</p>
+                <span class="letter-box" id="box1" contenteditable="false"
+                  >d</span
+                >
+                <span class="letter-box" id="box2" contenteditable="false"
+                  >o</span
+                >
+                <span class="letter-box" id="box3" contenteditable="false"
+                  >c</span
+                >
+                <span class="letter-box" id="box4" contenteditable="false"
+                  >u</span
+                >
+                <span
+                  class="letter-box"
+                  id="box5"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box6"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box7"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box8"
+                  contenteditable="true"
+                ></span>
+                <p>{{ soal.soal_p5 }}</p>
+                <span class="letter-box" id="box1" contenteditable="false"
+                  >e</span
+                >
+                <span class="letter-box" id="box2" contenteditable="false"
+                  >s</span
+                >
+                <span class="letter-box" id="box3" contenteditable="false"
+                  >t</span
+                >
+                <span class="letter-box" id="box4" contenteditable="false"
+                  >a</span
+                >
+                <span class="letter-box" id="box5" contenteditable="false"
+                  >b</span
+                >
+                <span
+                  class="letter-box"
+                  id="box6"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box7"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box8"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box9"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box10"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box11"
+                  contenteditable="true"
+                ></span>
+                <p>{{ soal.soal_p6 }}</p>
+                <span class="letter-box" id="box1" contenteditable="false"
+                  >n</span
+                >
+                <span class="letter-box" id="box2" contenteditable="false"
+                  >a</span
+                >
+                <span
+                  class="letter-box"
+                  id="box3"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box4"
+                  contenteditable="true"
+                ></span>
+                <p>{{ soal.soal_p7 }}</p>
+                <span class="letter-box" id="box1" contenteditable="false"
+                  >y</span
+                >
+                <span class="letter-box" id="box2" contenteditable="false"
+                  >o</span
+                >
+                <span
+                  class="letter-box"
+                  id="box3"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box4"
+                  contenteditable="true"
+                ></span>
+                <p>{{ soal.soal_p8 }}</p>
+                <span class="letter-box" id="box1" contenteditable="false"
+                  >l</span
+                >
+                <span
+                  class="letter-box"
+                  id="box2"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box3"
+                  contenteditable="true"
+                ></span>
+                <p>{{ soal.soal_p9 }}</p>
+                <span class="letter-box" id="box1" contenteditable="false"
+                  >a</span
+                >
+                <span
+                  class="letter-box"
+                  id="box2"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box3"
+                  contenteditable="true"
+                ></span>
+                <p>{{ soal.soal_p10 }}</p>
+                <span class="letter-box" id="box1" contenteditable="false"
+                  >n</span
+                >
+                <span class="letter-box" id="box2" contenteditable="false"
+                  >u</span
+                >
+                <span class="letter-box" id="box3" contenteditable="false"
+                  >m</span
+                >
+                <span
+                  class="letter-box"
+                  id="box4"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box5"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box6"
+                  contenteditable="true"
+                ></span>
+                <p>{{ soal.soal_p11 }}</p>
+                <span class="letter-box" id="box1" contenteditable="false"
+                  >d</span
+                >
+                <span class="letter-box" id="box2" contenteditable="false"
+                  >l</span
+                >
+                <span class="letter-box" id="box3" contenteditable="false"
+                  >r</span
+                >
+                <span class="letter-box" id="box4" contenteditable="false"
+                  >e</span
+                >
+                <span
+                  class="letter-box"
+                  id="box5"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box6"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box7"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box8"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box9"
+                  contenteditable="true"
+                ></span>
+                <p>{{ soal.soal_p12 }}</p>
+                <span class="letter-box" id="box1" contenteditable="false"
+                  >o</span
+                >
+                <span class="letter-box" id="box2" contenteditable="false"
+                  >f</span
+                >
+                <span class="letter-box" id="box3" contenteditable="false"
+                  >f</span
+                >
+                <span class="letter-box" id="box4" contenteditable="false"
+                  >i</span
+                >
+                <span
+                  class="letter-box"
+                  id="box5"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box6"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box7"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box8"
+                  contenteditable="true"
+                ></span>
+                <p>{{ soal.soal_p13 }}</p>
+                <span class="letter-box" id="box1" contenteditable="true"
+                  >w</span
+                >
+                <span class="letter-box" id="box2" contenteditable="true"
+                  >i</span
+                >
+                <span
+                  class="letter-box"
+                  id="box3"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box4"
+                  contenteditable="true"
+                ></span>
+                <p>{{ soal.soal_p14 }}</p>
+                <span class="letter-box" id="box1" contenteditable="false"
+                  >i</span
+                >
+                <span
+                  class="letter-box"
+                  id="box2"
+                  contenteditable="true"
+                ></span>
+                <p>{{ soal.soal_p15 }}</p>
+                <span class="letter-box" id="box1" contenteditable="false"
+                  >f</span
+                >
+                <span
+                  class="letter-box"
+                  id="box2"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box3"
+                  contenteditable="true"
+                ></span>
+                <p>{{ soal.soal_p16 }}</p>
+                <span class="letter-box" id="box1" contenteditable="false"
+                  >i</span
+                >
+                <span
+                  class="letter-box"
+                  id="box2"
+                  contenteditable="true"
+                ></span>
+                <p>{{ soal.soal_p17 }}</p>
+                <span class="letter-box" id="box1" contenteditable="false"
+                  >t</span
+                >
+                <span class="letter-box" id="box2" contenteditable="false"
+                  >y</span
+                >
+                <span class="letter-box" id="box3" contenteditable="false"
+                  >p</span
+                >
+                <span class="letter-box" id="box4" contenteditable="false"
+                  >i</span
+                >
+                <span
+                  class="letter-box"
+                  id="box5"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box6"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box7"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box8"
+                  contenteditable="true"
+                ></span>
+                <span
+                  class="letter-box"
+                  id="box9"
+                  contenteditable="true"
+                ></span>
+                <p>{{ soal.soal_p18 }}</p>
+              </span>
+
+              <hr />
+            </div>
+          </div>
+        </div>
+      </div>
+      <form class="timer" action="{% url 'summarize' %}">
+        <a href="javascript:void(0)" class="btn btn-default"
+          ><strong>Next</strong></a
+        >
+      </form>
+    </div>
+  </div>
+  <!-- END CARD EXAMPLE -->
+  {% endfor %}
+</div>
+<!-- MAIN-CONTENT END -->
+{% endblock %} {% block scripts %}
+<!--- TABS JS -->
+<script src="{% static 'assets/plugins/tabs/jquery.multipurpose_tabcontent.js' %}"></script>
+<script src="{% static 'assets/plugins/tabs/tab-content.js' %}"></script>
+
+<!-- Internal Chat js-->
+<script src="{% static 'assets/js/chat.js' %}"></script>
+
+<!-- THEMECOLORS JS -->
+<script src="{% static 'assets/js/themeColors.js' %}"></script>
+
+<script>
+  // Memastikan hanya satu huruf yang bisa diisi di dalam .letter-box dan berpindah fokus ke kotak berikutnya
+  document.querySelectorAll(".letter-box").forEach((box, index, boxes) => {
+    box.addEventListener("input", function () {
+      // Hanya ambil karakter pertama
+      this.textContent = this.textContent.slice(0, 1);
+
+      // Pindah fokus ke kotak berikutnya jika ada
+      if (this.textContent.length === 1 && index < boxes.length - 1) {
+        boxes[index + 1].focus();
+      }
+    });
+
+    // Mencegah input dari karakter selain huruf
+    box.addEventListener("keypress", function (e) {
+      if (e.key.length > 1 || !e.key.match(/[a-zA-Z]/)) {
+        e.preventDefault();
+      }
+    });
+
+    // Pindah fokus ke kotak sebelumnya jika delete
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "Backspace" && this.textContent.length === 0 && index > 0) {
+        const previousBox = boxes[index - 1];
+        previousBox.focus();
+
+        // Memastikan kursor berada di posisi kanan teks
+        const range = document.createRange();
+        const sel = window.getSelection();
+        range.setStart(previousBox, 1);
+        range.collapse(true);
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+    });
+    function startTimer(duration, display) {
+      var timer = duration,
+        minutes,
+        seconds;
+      setInterval(function () {
+        minutes = parseInt(timer / 60, 10);
+        seconds = parseInt(timer % 60, 10);
+        minutes = minutes < 10 ? "0" + minutes : minutes;
+        seconds = seconds < 10 ? "0" + seconds : seconds;
+        display.textContent = minutes + ":" + seconds;
+        if (--timer < 0) {
+          timer = duration;
+        }
+        var progressBar = document.getElementById("progress-bar");
+        if (progressBar) {
+          var progress = ((duration - timer) / duration) * 100;
+          progressBar.style.width = progress + "%";
+        }
+      }, 1000);
+    }
+
+    window.onload = function () {
+      var timeDuration = 450; // 7 minutes 30 seconds
+      var display = document.querySelector("#time");
+      startTimer(timeDuration, display);
+    };
+  });
+</script>
+{% endblock %}

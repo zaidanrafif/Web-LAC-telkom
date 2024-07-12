@@ -52,7 +52,11 @@ urlpatterns = [
     path('register', views.register, name='register'),
     path('logout', views.logout, name='logout'),
     path('testenglis', views.testenglis, name='testenglis'),
-    
+    path('jumlahtest', views.jumlahtest, name='jumlahtest'),
+    path('durasihasil', views.durasihasil, name='durasihasil'),
+    path('isikata2', views.isikata2, name='isikata2'),
+    path('isikata3', views.isikata3, name='isikata3'),
+
     path('accordion', views.accordion, name='accordion'),
     path('alerts', views.alerts, name='alerts'),
     path('avatar', views.avatar, name='avatar'),

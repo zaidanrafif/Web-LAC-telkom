@@ -27,6 +27,8 @@ from django.shortcuts import render
 
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
+from .models import Soal
+from .models import Soalisikata
 
 
 def cocok(request):
@@ -145,7 +147,7 @@ def isikata(request):
 
 
 def summarize(request):
-    passage = get_object_or_404(Passage, pk=4)
+    passage = get_object_or_404(Passage, pk=1)
     context = {
         'passage': passage
     }
@@ -314,11 +316,32 @@ def registration(request):
 
     return render(request, 'register1.html', {'form': form})
 
-def testenglis(request): 
+
+def testenglis(request):
     return render(request, 'testenglis.html')
+
 
 def practice(request):
     return render(request, 'practice.html')
+
+
+def jumlahtest(request):
+    return render(request, 'jumlahtest.html')
+
+
+def durasihasil(request):
+    return render(request, 'durasihasil.html')
+
+
+def isikata2(request):
+    soals = Soal.objects.all()
+    return render(request, 'isikata2.html', {'soals': soals})
+
+
+def isikata3(request):
+    soals = Soalisikata.objects.all()
+    return render(request, 'isikata3.html', {'soals': soals})
+
 # Fungsi lain tetap sama
 
 

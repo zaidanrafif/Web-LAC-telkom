@@ -53,9 +53,10 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'app',
+    'django_seed'
 ]
 
-APPEND_SLASH=False 
+APPEND_SLASH = False
 
 MIDDLEWARE = [
 
@@ -74,7 +75,6 @@ MIDDLEWARE = [
     # 'htmlmin.middleware.HtmlMinifyMiddleware',
     # 'htmlmin.middleware.MarkRequestMiddleware',
 ]
-
 
 
 ROOT_URLCONF = 'noa.urls'
@@ -148,7 +148,7 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [STATIC_DIR]
 print(STATIC_DIR)
 MEDIA_URL = '/media/'
-MEDIA_ROOT = os.path.join(BASE_DIR,'media')
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 # Media files (Uploaded files)
 MEDIA_URL = '/media/'

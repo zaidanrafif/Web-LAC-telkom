@@ -1,0 +1,155 @@
+{% include 'components/layouts/styles.html' %} {% load static %}
+<!-- MAIN-CONTENT -->
+<div
+  class="col-lg-9 col-xl-9 col-md-11 col-sm-11 mx-auto"
+  style="margin-top: 2%"
+>
+  <div class="align-items-center">
+    <div class="row justify-content-center">
+      <div class="col-md-2">
+        <img
+          alt="Buku"
+          class="gambar-buku"
+          src="{% static 'assets/images/brand/logo-2.png' %}"
+          style="width: 100%; max-width: 75px; height: auto"
+        />
+      </div>
+      <div class="col-md-2" style="margin-top: 3%">
+        <strong style="text-align: center">LAC</strong> language test
+      </div>
+    </div>
+    <br />
+    <div class="card-header-1" style="text-align: center">
+      <h3 class="card-title">
+        <strong>Pilih jumlah test</strong>
+      </h3>
+    </div>
+    <br />
+    <div class="card-header-2" style="text-align: center">
+      <p>Beli sekarang dan kerjakan apa saja dalam 21 hari ke depan!</p>
+    </div>
+    <br />
+    <div
+      class="card satu selected-card"
+      style="
+        width: 60%;
+        margin: auto;
+        cursor: pointer;
+        border: 1px solid #ddd;
+        padding: 10px;
+      "
+    >
+      <div class="row align-items-center">
+        <div class="col-md-2">
+          <img
+            alt="Buku"
+            class="gambar-buku"
+            src="{% static 'assets/images/photos/buku.png' %}"
+            style="width: 100%; max-width: 75px; height: auto; margin: 20%"
+          />
+        </div>
+        <div class="col-md-2" style="margin-left: 5%">
+          <strong>2 tes</strong>
+        </div>
+        <div class="col">
+          <div
+            class="row align-items-center"
+            style="margin-top: 5%; margin-right: 5%"
+          >
+            <div style="text-align: right">
+              <strong>US$55 PER TEST</strong>
+            </div>
+          </div>
+
+          <div
+            class="row align-items-center"
+            style="margin-top: 5%; margin-right: 5%"
+          >
+            <div style="text-align: right">
+              <p
+                style="
+                  text-decoration: line-through;
+                  display: inline-block;
+                  margin-right: 10px;
+                "
+              >
+                US$130
+              </p>
+              <p style="display: inline-block">total US$110</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br />
+    <div
+      class="card dua"
+      style="
+        width: 60%;
+        margin: auto;
+        cursor: pointer;
+        border: 1px solid #ddd;
+        padding: 10px;
+      "
+    >
+      <div class="row align-items-center">
+        <div class="col-md-2">
+          <img
+            alt="Buku"
+            class="gambar-buku"
+            src="{% static 'assets/images/photos/buku.png' %}"
+            style="width: 100%; max-width: 75px; height: auto; margin: 20%"
+          />
+        </div>
+        <div class="col-md-2" style="margin-left: 5%">
+          <strong>1 tes</strong>
+        </div>
+        <div class="col">
+          <div class="row align-items-center" style="margin-right: 5%">
+            <div style="text-align: right">
+              <strong>US$65 PER TEST</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br />
+    <div style="text-align: center; margin-top: 10px">
+      <a href="{% url 'durasihasil'%}" class="btn btn-blue"
+        ><strong>LANJUTKAN</strong></a
+      >
+    </div>
+  </div>
+</div>
+
+<!-- MAIN-CONTENT END -->
+{% block scripts %}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+  $(document).ready(function () {
+    $(".card.satu, .card.dua").click(function () {
+      $(this).toggleClass("selected-card");
+      $(".card.satu, .card.dua").not(this).removeClass("selected-card");
+    });
+  });
+</script>
+
+{% endblock %} {% block style %}
+<style>
+  .icons-list-item {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 10px;
+  }
+
+  .selected-card {
+    border-color: blue !important;
+    background-color: #97ff9a;
+    color: #000;
+  }
+</style>
+{% endblock %}
