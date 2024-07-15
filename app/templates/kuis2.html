@@ -146,7 +146,7 @@
             </div>
             <div class="question-container">
                 <div class="question">{{ kuis.question }}</div>
-                <form method="POST" action="{% url 'kuis3' %}">
+                <form method="POST" action="{% url 'app:kuis3' %}">
                     {% csrf_token %}
                     <div class="options">
                         <label class="option">
@@ -167,7 +167,7 @@
                         </label>
                     </div>
                     <br>
-                    <form class="button-container" action="{% url 'kuis3' %}">
+                    <form class="button-container" action="{% url 'app:kuis3' %}">
                         <button type="submit" class="next-button">NEXT</button>
                     </form>
                 </form>

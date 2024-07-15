@@ -914,7 +914,7 @@ def complete_passage_view(request):
 
 from .models import CompleteThePassage
 def complete_the_passage_view(request):
-    complete_passage = get_object_or_404(CompleteThePassage, interactive_reading__task=6)  # Mengambil kuis dengan task=1
+    complete_passage = get_object_or_404(CompleteThePassage, interactive_reading__task=905)  # Mengambil kuis dengan task=1
 
     if request.method == 'POST':
         selected_option = request.POST.get('option')
@@ -946,22 +946,27 @@ from .models import InteractiveReading
 
 def title_passage_view(request):
     task_id = 5  # Ganti dengan ID tugas yang sesuai
-    interactive_reading = get_object_or_404(InteractiveReading, task=task_id)
-    passages = CompleteThePassage.objects.filter(interactive_reading=interactive_reading)
-    
-    paragraf_parts = interactive_reading.paragraf.split('\n')
+    try:
+        interactive_reading = InteractiveReading.objects.get(task=task_id)
+        passages = CompleteThePassage.objects.filter(interactive_reading=interactive_reading)
+        paragraf_parts = interactive_reading.paragraf.split('\n')
 
-    context = {
-        'interactive_reading': interactive_reading,
-        'passages': passages,
-        'paragraf_parts': paragraf_parts,
-    }
+        context = {
+            'interactive_reading': interactive_reading,
+            'passages': passages,
+            'paragraf_parts': paragraf_parts,
+        }
+    except InteractiveReading.DoesNotExist:
+        context = {
+            'interactive_reading': None
+        }
+
     return render(request, 'titlepassage.html', context)
 
 # from .models import IdentifyIdea
 
 def identify_idea_view(request):
-    task_id = 4  # Ganti dengan ID tugas yang sesuai
+    task_id = -1477  # Ganti dengan ID tugas yang sesuai
     interactive_reading = get_object_or_404(InteractiveReading, task=task_id)
     passages = CompleteThePassage.objects.filter(interactive_reading=interactive_reading)
     
@@ -978,7 +983,7 @@ from django.http import JsonResponse
 from .models import InteractiveReading, HighlightAnswer
 
 def highlight_reading_view(request):
-    task_id = 5  # Ganti dengan logika untuk mendapatkan ID tugas yang sesuai
+    task_id = 6136  # Ganti dengan logika untuk mendapatkan ID tugas yang sesuai
     interactive_reading = get_object_or_404(InteractiveReading, task=task_id)
     
     paragraphs = interactive_reading.paragraf.split('\n')

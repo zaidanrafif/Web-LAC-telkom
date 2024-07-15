@@ -122,52 +122,79 @@
         .next-button:hover {
             background-color: #0056b3;
         }
+        .error-container {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .error-container h1 {
+            font-size: 2em;
+            color: #333;
+        }
+        .error-container p {
+            font-size: 1.2em;
+            color: #666;
+        }
+        .error-container a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .error-container a:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <div class="timer" id="timer">7:58 <span>For the next 6 questions</span></div>
-            <button class="quit-button">QUIT TEST</button>
-        </div>
-        <div class="progress-bar-container">
-            <div class="progress-bar" id="progress-bar" style="width: 80%;"></div>
-        </div>
-        <div class="content">
-            <div class="passage">
-                <div class="passage-label">PASSAGE</div>
-                {% for part in paragraf_parts %}
-                    <p>{{ part }}</p>
-                {% endfor %}
+    {% if interactive_reading %}
+        <div class="container">
+            <div class="header">
+                <div class="timer" id="timer">7:58 <span>For the next 6 questions</span></div>
+                <button class="quit-button">QUIT TEST</button>
             </div>
-            <div class="question-container">
-                <div class="question">{{ interactive_reading.soal }}</div>
-                <div class="options">
-                    {% for passage in passages %}
-                        <label class="option">
-                            <input type="radio" name="option" value="{{ passage.correct_option }}">
-                            {{ passage.a1 }}
-                        </label>
-                        <label class="option">
-                            <input type="radio" name="option" value="{{ passage.correct_option }}">
-                            {{ passage.a2 }}
-                        </label>
-                        <label class="option">
-                            <input type="radio" name="option" value="{{ passage.correct_option }}">
-                            {{ passage.a3 }}
-                        </label>
-                        <label class="option">
-                            <input type="radio" name="option" value="{{ passage.correct_option }}">
-                            {{ passage.a4 }}
-                        </label>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar" style="width: 80%;"></div>
+            </div>
+            <div class="content">
+                <div class="passage">
+                    <div class="passage-label">PASSAGE</div>
+                    {% for part in paragraf_parts %}
+                        <p>{{ part }}</p>
                     {% endfor %}
                 </div>
-                <div class="button-container">
-                    <a href="{% url 'app:interactive_listening' %}" class="next-button">NEXT</a>
+                <div class="question-container">
+                    <div class="question">{{ interactive_reading.soal }}</div>
+                    <div class="options">
+                        {% for passage in passages %}
+                            <label class="option">
+                                <input type="radio" name="option" value="{{ passage.correct_option }}">
+                                {{ passage.a1 }}
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="option" value="{{ passage.correct_option }}">
+                                {{ passage.a2 }}
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="option" value="{{ passage.correct_option }}">
+                                {{ passage.a3 }}
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="option" value="{{ passage.correct_option }}">
+                                {{ passage.a4 }}
+                            </label>
+                        {% endfor %}
+                    </div>
+                    <div class="button-container">
+                        <a href="{% url 'app:interactive_listening' %}" class="next-button">NEXT</a>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
+    {% else %}
+        <div class="error-container">
+            <h1>404 - Page Not Found</h1>
+            <p>The page you are looking for does not exist.</p>
+            <p><a href="{% url 'app:index' %}">Go back to the homepage</a></p>
+        </div>
+    {% endif %}
 
     <script>
         // Countdown timer logic
