@@ -1,3 +1,4 @@
+from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
 from django.db import models
 from django import forms
 from django.core.validators import MinValueValidator, MaxValueValidator
@@ -7,7 +8,7 @@ from django.core.validators import MinValueValidator, MaxValueValidator
 #     text_before_blank = models.TextField()
 #     text_after_blank = models.TextField()
 from django.contrib.auth.models import User
-    
+
 # class Passage(models.Model):
 #     text = models.TextField()
 
@@ -39,10 +40,6 @@ from django.contrib.auth.models import User
 #         return self.title
 
 
-
-
-
-
 # class Answer(models.Model):
 #     question = models.ForeignKey(Question, on_delete=models.CASCADE)
 #     text = models.CharField(max_length=3, choices=[('yes', 'Yes'), ('no', 'No')])
@@ -66,39 +63,44 @@ from django.contrib.auth.models import User
 #         ]
 #     )
 
-    # @property
-    # def status(self):
-    #     if self.progress == 0:
-    #         return "Not in progress"
-    #     elif 1 <= self.progress < 99:
-    #         return "In progress"
-    #     elif self.progress == 100:
-    #         return "Complete"
-    #     else:
-    #         return "Invalid progress"  # This case should theoretically never happen.
+# @property
+# def status(self):
+#     if self.progress == 0:
+#         return "Not in progress"
+#     elif 1 <= self.progress < 99:
+#         return "In progress"
+#     elif self.progress == 100:
+#         return "Complete"
+#     else:
+#         return "Invalid progress"  # This case should theoretically never happen.
 
-    # def _str_(self):
-    #     return f"{self.title} ({self.status})"
+# def _str_(self):
+#     return f"{self.title} ({self.status})"
 
-    # class Meta:
-    #     verbose_name = "Task"
-    #     verbose_name_plural = "Tasks"
-    #     ordering = ['level', 'title']  # Optional: Orders tasks by level then by title
+# class Meta:
+#     verbose_name = "Task"
+#     verbose_name_plural = "Tasks"
+#     ordering = ['level', 'title']  # Optional: Orders tasks by level then by title
 
-    # from django.core.validators import MinValueValidator, MaxValueValidator
+# from django.core.validators import MinValueValidator, MaxValueValidator
 
 # rom django.db import models
 
 class Kuis(models.Model):
-    task = models.IntegerField(verbose_name="Task", help_text="The level of the task")
-    text_before_blank = models.TextField(verbose_name="Text Before Blank", help_text="Text before the blank")
-    text_after_blank = models.TextField(verbose_name="Text After Blank", help_text="Text after the blank")
-    question = models.TextField(verbose_name="Pertanyaan", help_text="Pertanyaan")
+    task = models.IntegerField(
+        verbose_name="Task", help_text="The level of the task")
+    text_before_blank = models.TextField(
+        verbose_name="Text Before Blank", help_text="Text before the blank")
+    text_after_blank = models.TextField(
+        verbose_name="Text After Blank", help_text="Text after the blank")
+    question = models.TextField(
+        verbose_name="Pertanyaan", help_text="Pertanyaan")
     a1 = models.TextField(verbose_name="A1", help_text="Jawaban 1")
     a2 = models.TextField(verbose_name="A2", help_text="Jawaban 2")
     a3 = models.TextField(verbose_name="A3", help_text="Jawaban 3")
     a4 = models.TextField(verbose_name="A4", help_text="Jawaban 4")
-    correct_option = models.TextField(verbose_name="Correct Option", help_text="Jawaban yang benar")
+    correct_option = models.TextField(
+        verbose_name="Correct Option", help_text="Jawaban yang benar")
     progress = models.IntegerField(
         default=0,
         verbose_name="Progress",
@@ -112,14 +114,17 @@ class Kuis(models.Model):
     def __str__(self):
         return f"Kuis {self.task}"
 
+
 class Answer(models.Model):
     kuis = models.ForeignKey(Kuis, on_delete=models.CASCADE)
-    selected_option = models.CharField(max_length=2, verbose_name="Selected Option")
+    selected_option = models.CharField(
+        max_length=2, verbose_name="Selected Option")
     is_correct = models.BooleanField(verbose_name="Is Correct")
 
     def __str__(self):
         return f"Answer for {self.kuis.task}: {self.selected_option} ({'Correct' if self.is_correct else 'Incorrect'})"
-        
+
+
 class Quiz(models.Model):
     audio_file = models.URLField()
     correct_answer = models.CharField(max_length=255)
@@ -128,9 +133,7 @@ class Quiz(models.Model):
 
     def __str__(self):
         return f"Quiz {self.id}"
-    
 
-from django.db import models
 
 class Practice(models.Model):
     practice_id = models.AutoField(primary_key=True)
@@ -159,13 +162,15 @@ class Question(models.Model):
     def _str_(self):
         return f'Question {self.question_id}'
 
-class Answer(models.Model):
-    question = models.ForeignKey(Question, on_delete=models.CASCADE)
-    text = models.CharField(max_length=3, choices=[('yes', 'Yes'), ('no', 'No')])
-    is_correct = models.BooleanField()
 
-    def __str__(self):
-        return f"{self.text} - {self.is_correct}"
+# class Answer(models.Model):
+#     question = models.ForeignKey(Question, on_delete=models.CASCADE)
+#     text = models.CharField(max_length=3, choices=[
+#                             ('yes', 'Yes'), ('no', 'No')])
+#     is_correct = models.BooleanField()
+
+#     def __str__(self):
+#         return f"{self.text} - {self.is_correct}"
 
 
 class User(models.Model):
@@ -178,10 +183,8 @@ class User(models.Model):
         return f'User {self.user_id}'
     
 # Create your models here.
-from django.db import models
 
 # create(register)
-from django.contrib.auth.models import User
 # Create your models here.
 
 # Soal
@@ -198,9 +201,10 @@ class Passage(models.Model):
 class VoiceNote(models.Model):
     title = models.CharField(max_length=100)
     audio_file = models.FileField(upload_to='voice_notes/')
-    
+
     def __str__(self):
         return self.title
+
 
 class Question2(models.Model):
     question = models.ForeignKey(Question, on_delete=models.CASCADE)
@@ -213,6 +217,8 @@ class Option(models.Model):
     is_correct = models.BooleanField(default=False)
 
 # Test
+
+
 class Title(models.Model):
     text = models.CharField(max_length=225)
 
@@ -226,23 +232,19 @@ class Duration(models.Model):
 
 class UserProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
-from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
+
 
 class Instruction(models.Model):
     instruction = models.TextField()
+
 
 class Image(models.Model):
     image_file = models.ImageField(upload_to='image/')
     description = models.TextField()
 
+
 class Audio(models.Model):
     audio_file = models.FileField(upload_to='')
-
-
-
-
-
-
 
 
 class ReadAndSelect(models.Model):
@@ -254,14 +256,6 @@ class ReadAndSelect(models.Model):
     def _str_(self):
         return f'ReadAndSelect {self.read_and_select_id}'
 
-class ReadAndComplete(models.Model):
-    read_and_complete_id = models.AutoField(primary_key=True)
-    question = models.ForeignKey(Question, on_delete=models.CASCADE)
-    pertanyaan = models.TextField()
-    status = models.CharField(max_length=50)
-
-    def _str_(self):
-        return f'ReadAndComplete {self.read_and_complete_id}'
 
 # class FillInTheBlanks(models.Model):
 #     fill_in_the_blanks_id = models.AutoField(primary_key=True)
@@ -272,14 +266,6 @@ class ReadAndComplete(models.Model):
 #     def _str_(self):
 #         return f'FillInTheBlanks {self.fill_in_the_blanks_id}'
 
-class FillInTheBlankQuestion(models.Model):
-    task = models.IntegerField(verbose_name="Task", help_text="The level of the task")
-    sentence = models.TextField(verbose_name="Sentence", help_text="The sentence with a missing word")
-    correct_word = models.CharField(max_length=50, verbose_name="Correct Word", help_text="The correct word to fill the blank")
-    hint = models.CharField(max_length=1, verbose_name="Hint", help_text="First letter of the correct word")
-
-    def __str__(self):
-        return f"Task {self.task}: {self.sentence[:50]}..."
 
 class ListenAndType(models.Model):
     listen_and_type_id = models.AutoField(primary_key=True)
@@ -400,3 +386,56 @@ class SpeakingSample(models.Model):
 
     def str(self):
         return f'SpeakingSample {self.speaking_sample_id}'
+
+class UserManager(BaseUserManager):
+    def create_user(self, email, username, password=None):
+        if not email:
+            raise ValueError('Users must have an email address')
+        if not username:
+            raise ValueError('Users must have a username')
+        user = self.model(email=self.normalize_email(email), username=username)
+        user.set_password(password)
+        user.save(using=self._db)
+        return user
+
+
+# class User(AbstractBaseUser):
+#     email = models.EmailField(unique=True)
+#     username = models.CharField(max_length=255, unique=True)
+#     objects = UserManager()
+#     USERNAME_FIELD = 'email'
+#     REQUIRED_FIELDS = ['username']
+
+
+class FillTheBlanks(models.Model):
+    fillid = models.IntegerField(verbose_name="fill the blanks ID", help_text="The ID of this question")
+    soal_p1 = models.CharField(max_length=255)
+    soal_p2 = models.CharField(max_length=255)
+
+    def __str__(self):
+        return f"{self.soal_p1} / {self.soal_p2}"
+
+
+class ReadandComplete(models.Model):
+    readid = models.IntegerField(verbose_name="read and complete ID", help_text="The ID of this question")
+    soal_p1 = models.CharField(max_length=255)
+    soal_p2 = models.CharField(max_length=255)
+    soal_p3 = models.CharField(max_length=255)
+    soal_p4 = models.CharField(max_length=255)
+    soal_p5 = models.CharField(max_length=255)
+    soal_p6 = models.CharField(max_length=255)
+    soal_p7 = models.CharField(max_length=255)
+    soal_p8 = models.CharField(max_length=255)
+    soal_p9 = models.CharField(max_length=255)
+    soal_p10 = models.CharField(max_length=255)
+    soal_p11 = models.CharField(max_length=255)
+    soal_p12 = models.CharField(max_length=255)
+    soal_p13 = models.CharField(max_length=255)
+    soal_p14 = models.CharField(max_length=255)
+    soal_p15 = models.CharField(max_length=255)
+    soal_p16 = models.CharField(max_length=255)
+    soal_p17 = models.CharField(max_length=255)
+    soal_p18 = models.CharField(max_length=255)
+
+    def __str__(self):
+        return f"{self.soal_p1} / {self.soal_p2} / {self.soal_p3} / {self.soal_p4} / {self.soal_p5} / {self.soal_p6} / {self.soal_p7} / {self.soal_p8} / {self.soal_p9} / {self.soal_p10} / {self.soal_p11} / {self.soal_p12} / {self.soal_p13} / {self.soal_p14} / {self.soal_p15} / {self.soal_p16} / {self.soal_p17} / {self.soal_p18}"

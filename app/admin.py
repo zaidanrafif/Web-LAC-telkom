@@ -1,7 +1,8 @@
+from .models import User
+from .models import Question, Answer
 from django.contrib import admin
-from .models import Instruction, Image, Audio, Test, Practice, Question, ReadAndSelect, ReadAndComplete, ListenAndType, InteractiveReading, ReadAloud, SpeakAboutThePhoto, ReadThenSpeak, ListenThenSpeak, SpeakingSample
+from .models import Instruction, Image, Audio, Test, Practice, Question, ReadAndSelect, ReadandComplete, ListenAndType, InteractiveReading, ReadAloud, SpeakAboutThePhoto, ReadThenSpeak, ListenThenSpeak, SpeakingSample
 from .models import GapWord, GapOptionWord, GapOptionSentence, HighlightAnswer
-from .models import FillInTheBlankQuestion
 from .models import CompleteThePassage
 
 class GapOptionInlineWord(admin.TabularInline):
@@ -47,8 +48,6 @@ class HighlightAnswerInline(admin.TabularInline):
 class HighlightInteractiveReadingAdmin(admin.ModelAdmin):
     inlines = [HighlightAnswerInline]
 
-class FillInTheBlankQuestionAdmin(admin.ModelAdmin):
-    list_display = ('task', 'sentence', 'hint')
     
 
     
@@ -60,18 +59,20 @@ class FillInTheBlankQuestionAdmin(admin.ModelAdmin):
 #     inlines = [HighlightQuestionInline]
 from . import models
 from . models import Question, Passage, VoiceNote, Question2, Option, Title, Duration, UserProfile
-from .models import Kuis, User, Quiz #Answer
-from .models import Instruction, Image, Audio
+from .models import Kuis, User, Quiz  # Answer
+from .models import Instruction, Image, Audio, FillTheBlanks
 # Register your models here.
 
 admin.site.register(Question)
-admin.site.register(Passage)        
+admin.site.register(Passage)
 admin.site.register(VoiceNote)
 admin.site.register(Question2)
 admin.site.register(Option)
 admin.site.register(Title)
 admin.site.register(Duration)
 admin.site.register(UserProfile)
+admin.site.register(FillTheBlanks)
+admin.site.register(ReadandComplete)
 
 # Register your models here.
 # admin.site.register(Passage)
@@ -82,17 +83,21 @@ admin.site.register(UserProfile)
 admin.site.register(Kuis)
 admin.site.register(Quiz)
 
+
 class TaskAdmin(admin.ModelAdmin):
-    list_display = ('id','title', 'level', 'progress', 'status')
+    list_display = ('id', 'title', 'level', 'progress', 'status')
     list_filter = ('level', 'progress')
     search_fields = ('title',)
 
     # Jika Anda ingin mengurutkan berdasarkan 'status', Anda bisa menambahkan metode berikut:
     def status(self, obj):
         return obj.status
-    status.admin_order_field = 'progress'  # Memungkinkan pengurutan berdasarkan 'progress'
+    # Memungkinkan pengurutan berdasarkan 'progress'
+    status.admin_order_field = 'progress'
 
 # @admin.register(User)
+
+
 class UserAdmin(admin.ModelAdmin):
     list_display = ('username', 'email')
     search_fields = ('username', 'email')
@@ -107,8 +112,6 @@ admin.site.register(Test)
 admin.site.register(Practice)
 # admin.site.register(Question)
 admin.site.register(ReadAndSelect)
-admin.site.register(ReadAndComplete)
-admin.site.register(FillInTheBlankQuestion, FillInTheBlankQuestionAdmin)
 admin.site.register(ListenAndType)
 admin.site.register(InteractiveReading)
 admin.site.register(GapWord, GapAdmin)
@@ -130,7 +133,6 @@ from.models import User
 
 admin.site.register(Answer)
 
-from django.contrib import admin
 
 # @admin.register(User)
 class UserAdmin(admin.ModelAdmin):

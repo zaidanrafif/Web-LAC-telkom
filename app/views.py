@@ -28,6 +28,8 @@ from django.shortcuts import render
 
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
+from .models import ReadandComplete
+from .models import FillTheBlanks
 
 
 def cocok(request):
@@ -146,7 +148,7 @@ def isikata(request):
 
 
 def summarize(request):
-    passage = get_object_or_404(Passage, pk=4)
+    passage = get_object_or_404(Passage, pk=1)
     context = {
         'passage': passage
     }
@@ -315,11 +317,39 @@ def registration(request):
 
     return render(request, 'register1.html', {'form': form})
 
-def testenglis(request): 
+
+def testenglis(request):
     return render(request, 'testenglis.html')
+
 
 def practice(request):
     return render(request, 'practice.html')
+
+
+def jumlahtest(request):
+    return render(request, 'jumlahtest.html')
+
+
+def durasihasil(request):
+    return render(request, 'durasihasil.html')
+
+
+def isikata2(request):
+    fill_id = 1
+    soals = FillTheBlanks.objects.get(fillid=fill_id)
+    return render(request, 'isikata2.html', {'soals': soals})
+
+
+# def isikata3(request):
+#     read_id = 1
+#     soals = get_object_or_404(ReadandComplete, readid=read_id)
+#     return render(request, 'isikata3.html', {'soals': soals})
+
+def isikata3(request):
+    soals = ReadandComplete.objects.all()
+    return render(request, 'isikata3.html', {'soals': soals})
+
+
 # Fungsi lain tetap sama
 
 
@@ -1003,22 +1033,7 @@ def highlight_reading_view(request):
     }
     return render(request, 'highlightreading.html', context)
 
-from .models import FillInTheBlankQuestion
 
-def fill_in_the_blank_view(request):
-    task_id = 1
-    question = get_object_or_404(FillInTheBlankQuestion, task=task_id)
-    correct = None
-
-    if request.method == 'POST':
-        answer = request.POST.get('answer', '').strip().lower()
-        correct = (answer == question.correct_word.lower())
-    
-    context = {
-        'question': question,
-        'correct': correct,
-    }
-    return render(request, 'fillintheblank.html', context)
 
 def kuis2(request):
     return render(request, 'kuis2.html')

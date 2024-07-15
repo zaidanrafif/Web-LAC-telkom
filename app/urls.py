@@ -54,7 +54,11 @@ urlpatterns = [
     path('register', views.register, name='register'),
     path('logout', views.logout, name='logout'),
     path('testenglis', views.testenglis, name='testenglis'),
-    
+    path('jumlahtest', views.jumlahtest, name='jumlahtest'),
+    path('durasihasil', views.durasihasil, name='durasihasil'),
+    path('fill_in_the_blanks', views.isikata2, name='fill_in_the_blanks'),
+    path('read_and_complete', views.isikata3, name='read_and_complete'),
+
     path('accordion', views.accordion, name='accordion'),
     path('alerts', views.alerts, name='alerts'),
     path('avatar', views.avatar, name='avatar'),
@@ -190,7 +194,6 @@ urlpatterns = [
     # path('check-answer/', views.check_answer, name='check_answer'),
     path('title_passage/', views.title_passage_view, name='title_passage_view'),
     path('identify_idea/', views.identify_idea_view, name='identify_idea_view'),
-    path('fill_in_the_blank/', views.fill_in_the_blank_view, name='fill_in_the_blank_view'),
     path('kuis3', views.kuis3, name='kuis3'),
     path('kuis4prepare', views.kuis4prepare, name='kuis4prepare'),
     path('kuis4', views.kuis4, name='kuis4'),

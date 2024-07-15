@@ -1,6 +1,4 @@
-{% extends 'components/base.html' %}
-{% load static %}
-{% block content %}
+{% extends 'components/base.html' %} {% load static %} {% block content %}
 <!-- PAGE-HEADER -->
 <div class="page-header">
   <div>
@@ -19,10 +17,11 @@
 <div class="main-content">
   <!-- CARD 1 -->
   <div class="card">
-    
     <div class="card-body d-flex justify-content-between align-items-center">
       <div class="col">
-        <h4 class="mb-5 time"><strong>Start your testing journey today!</strong></h4>
+        <h4 class="mb-5 time">
+          <strong>Start your testing journey today!</strong>
+        </h4>
         <p class="learn-text">
           Acces over 5,000 institutions worldwide with the LAC-LET Englis test
         </p>
@@ -33,19 +32,20 @@
         <img
           alt="human"
           class="gambar-human"
-          src="{% static 'assets/images/faces/select2/p-2.jpg' %}"
+          src="{% static 'assets/images/photos/buku.png' %}"
         />
       </div>
     </div>
-    <hr>
+    <hr />
     <!-- second main  -->
     <div class="card-body d-flex justify-content-between align-items-center">
       <div class="col">
         <h5 class="mb-5 time"><strong>Not quite ready?</strong></h5>
         <p class="learn-text">
-          No problem! Prepare with our collection of reference materials and practice excercise.
+          No problem! Prepare with our collection of reference materials and
+          practice excercise.
         </p>
-        <br/>
+        <br />
         <!-- card 2 -->
         <div class="row">
           <div class="col-md-6">
@@ -54,14 +54,18 @@
                 <div class="icon-container">
                   <img
                     alt="icon"
-                    src="{% static 'assets/images/icons/dumbbell.png' %}"
+                    src="{% static 'assets/images/photos/univv.jpg' %}"
                     class="icon-image"
                   />
                 </div>
                 <div class="text-container">
-                  <p class="card-title"><strong>Take a practice test</strong></p>
-                  <br>
-                  <a href="javascript:void(0)" class="card-link">PRACTICE FREE ></a>
+                  <p class="card-title">
+                    <strong>Take a practice test</strong>
+                  </p>
+                  <br />
+                  <a href="javascript:void(0)" class="card-link"
+                    >PRACTICE FREE ></a
+                  >
                 </div>
               </div>
             </div>
@@ -72,14 +76,16 @@
                 <div class="icon-container">
                   <img
                     alt="icon"
-                    src="{% static 'assets/images/icons/magnifying-glass.png' %}"
+                    src="{% static 'assets/images/photos/univv.jpg' %}"
                     class="icon-image"
                   />
                 </div>
                 <div class="text-container">
                   <p class="card-title"><strong>Learn about test</strong></p>
-                  <br>
-                  <a href="javascript:void(0)" class="card-link">LEARN MORE ></a>
+                  <br />
+                  <a href="javascript:void(0)" class="card-link"
+                    >LEARN MORE ></a
+                  >
                 </div>
               </div>
             </div>
@@ -91,8 +97,7 @@
   </div>
 </div>
 <!-- MAIN-CONTENT END -->
-{% endblock %}
-{% block styles %}
+{% endblock %} {% block styles %}
 <!-- Any additional stylesheets can be included here -->
 <style>
   .card-body {
@@ -101,7 +106,7 @@
     align-items: center; /* Memastikan konten di tengah secara vertikal */
   }
 
-  .card-border{
+  .card-border {
     border: 1px solid #dbdbdb;
   }
 
@@ -153,7 +158,7 @@
 
   .card-link {
     font-size: 0.875rem;
-    
+
     text-decoration: none;
   }
 
