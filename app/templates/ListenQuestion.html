@@ -1,19 +1,26 @@
-{% extends 'components/base.html' %}
+{% include 'components/layouts/styles.html' %}
 {% load static %}
 
 {% block styles %}
     <!-- Any additional stylesheets can be included here -->
     <style>
+        .card {
+            width: 80%;
+            margin: auto; /* Mengatur card ke tengah */
+        }
+
         .card-body-soal {
-            background-color: #ffffff; /* Warna abu yang diinginkan */
+            background-color: #ffffff; /* Warna putih */
             padding: 15px; /* Padding untuk memisahkan konten dari tepi */
             border-radius: 5px; /* Membuat sudut card membulat */
-            margin-right: 10px; /* Jarak antara card-body-soal dan card-body-soal2 */
+            margin-right: 50px; /* Jarak antara card-body-soal dan card-body-soal2 */
+            margin-left: 50px; /* Jarak dari kiri */
         }
 
         .card-body-soal2 {
             background-color: #ffffff; /* Warna putih */
             padding: 15px; /* Padding untuk memisahkan konten dari tepi */
+            margin-left: 50px; /* Jarak dari kiri */
         }
 
         .progress .progress-bar {
@@ -56,28 +63,33 @@
         .mb-5 {
             margin-bottom: 0.5rem !important; /* Mengurangi margin bawah pada h5 */
         }
+
+        /* New class for button alignment */
+        .btn-container {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-container .btn {
+            margin-left: auto; /* This will push the button to the right */
+        }
+
+        /* Adjust margin of flex container */
+        .d-flex.flex-row {
+            padding-left: 10px; /* Menambahkan padding di kiri */
+            padding-right: 10px; /* Menambahkan padding di kanan */
+            justify-content: center; /* Mengatur elemen dalam flex container ke tengah */
+        }
     </style>
 {% endblock %}
 
 {% block content %}
-    <!-- PAGE-HEADER -->
-    <div class="page-header">
-        <div>
-            <h1 class="page-title">Soal</h1>
-        </div>
-        <div class="ms-auto pageheader-btn">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="javascript:void(0);">Apps</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Test</li>
-            </ol>
-        </div>
-    </div>
     <!-- PAGE-HEADER END -->
 
     <!-- MAIN-CONTENT -->
     <div class="main-content">
         <!-- CARD -->
-        <div class="card">
+        <div class="card"style="margin-top:7%">
             <div class="card-body d-flex align-items-center justify-content-between">
                 <h5 class="mb-5 time"><strong>2.54</strong></h5>
                 <button class="btn btn-sm btn-quit ms-auto">Quit Test</button> <!-- Tombol disesuaikan dengan grid Bootstrap -->
@@ -92,20 +104,19 @@
                         <div class="card-body-soal">
                             <strong>Write about the topic below for 5 minutes</strong><br><br>
                             Describe the last time you did something that challenge you. what did you do? What did you learn from the experience?
-                            <br>
-                            <br>
+                            <br><br>
                             <textarea class="input-jawab" placeholder="hello, i really dont know yet about this topic, so i just want to write here"></textarea>
-                            <br>
-                            <br>
+                            <br><br>
                         </div>
                         <div class="card-body-soal2">
                             <h4><strong>Write about the topic below for 5 minutes</strong></h4><br>
-                            Explain how this challenging experience pushed you out of your comfort zone. what changes. if any, did you notice in your comfort zone after this experience?
-                            <br>
-                            <br>
+                            Explain how this challenging experience pushed you out of your comfort zone. what changes, if any, did you notice in your comfort zone after this experience?
+                            <br><br>
                             <textarea class="input-jawab" placeholder="hi"></textarea>
-                            <br>
-                            <br>
+                            <br><br>
+                            <div class="btn-container">
+                                <a href="javascript:void(0)" class="btn btn-default">Next</a>
+                            </div>
                         </div>
                     </div>
                 </div>

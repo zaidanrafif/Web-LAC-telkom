@@ -1,0 +1,102 @@
+{% include 'components/layouts/styles.html' %}
+{% load static %}
+        
+<!-- PAGE-HEADER -->
+<div class="page-header d-flex justify-content-center align-items-center" style="margin-top: 50px;">
+    <div style="text-align: center;">
+        <h1 class="page-title">LAC-LET English Test</h1>
+        <p class="page-title" style="margin-top: 18%; font-size: 30px;"><strong>Enter Your Payment Details</strong></p>
+    </div>
+</div>
+
+<br>
+
+<!-- PAGE-HEADER END -->
+
+<!-- EMPTY BOX -->
+<div class="row justify-content-center" style="margin-left: 23%;">
+    <div class="col-md-8">
+        <div class="card p-3"style="width: 60%;">
+            <h4 class="card-title">Duolingo English Test Bundle</h4>
+            <p>Harga IDR 1,790,000.00</p>
+            <hr>
+            <h4 class="card-title">Faster Result</h4>
+            <p>Harga IDR 650,000.00</p>
+            <hr>
+            <h4 class="card-title">Total</h4>
+            <p>Harga IDR 2,440,000.00</p>
+        </div>
+    </div>
+</div>
+<!-- EMPTY BOX END -->
+
+<!-- ROW-1 OPEN -->
+<div class="row justify-content-center" style="margin-left: 23%;">
+    <div class="col-md-8">
+        <div class="text-start mb-3">
+            <h3 class="card-title">Your Information</h3>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Email address <span class="text-red">*</span></label>
+            <input type="email" class="form-control" style="width: 60%;" placeholder="Email">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Country <span class="text-red">*</span></label>
+            <select class="form-control select2 form-select" style="width: 60%;" data-placeholder="Select">
+                <option label="Select"></option>
+                <option value="1">Germany</option>
+                <option value="2">Canada</option>
+                <option value="3">USA</option>
+                <option value="4">Australia</option>
+            </select>
+        </div>
+    </div>
+</div>
+<!-- ROW-1 CLOSED -->
+
+<!-- ROW-2 OPEN -->
+<div class="row justify-content-center mt-4" style="margin-left: 23%;">
+    <div class="col-md-8">
+        <div class="text-start mb-3">
+            <h3 class="card-title">Payment Method</h3>
+        </div>
+        <div class="text-start mb-3">
+            <div class="card p-3" style="width: 60%;">
+                <ul>
+                    <li><i class="fa fa-credit-card"></i> Card</li>
+                    <li>Card number:</li>
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" placeholder="Enter card number">
+                        <span class="input-group-text btn btn-success shadow-none">
+                            <i class="fa fa-cc-visa"></i> &nbsp; <i class="fa fa-cc-amex"></i> &nbsp;
+                            <i class="fa fa-cc-mastercard"></i>
+                        </span>
+                    </div>
+                    <li>Expiration:</li>
+                    <div class="input-group mb-3">
+                        <input type="number" class="form-control" placeholder="MM" name="Month">
+                        <input type="number" class="form-control" placeholder="YYYY" name="Year">
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="saveCardCheckbox">
+                        <label class="form-check-label" for="saveCardCheckbox">
+                            Save card
+                        </label>
+                    </div>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ROW-2 CLOSED -->
+
+<!-- BUY NOW BUTTON -->
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8 text-center">
+        <a href="javascript:void(0)" class="btn btn-default"><strong>BUY NOW</strong></a>
+    </div>
+</div>
+<!-- BUY NOW BUTTON END -->
+
+{% block scripts %} {% endblock %}
+{% block style %} {% endblock %}
