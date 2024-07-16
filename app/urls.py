@@ -59,6 +59,9 @@ urlpatterns = [
     path('durasihasil', views.durasihasil, name='durasihasil'),
     path('fill_in_the_blanks', views.isikata2, name='fill_in_the_blanks'),
     path('read_and_complete', views.isikata3, name='read_and_complete'),
+    path('isikata2', views.isikata2, name='isikata2'),
+    path('isikata3', views.isikata3, name='isikata3'),
+    path('soalchat', views.soalchat, name='soalchat'),
 
     path('accordion', views.accordion, name='accordion'),
     path('alerts', views.alerts, name='alerts'),

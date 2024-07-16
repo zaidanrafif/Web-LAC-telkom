@@ -496,6 +496,8 @@ def isikata3(request):
     soals = ReadandComplete.objects.all()
     return render(request, 'isikata3.html', {'soals': soals})
 
+def soalchat(request):
+    return render(request, 'soalchat.html')
 
 # Fungsi lain tetap sama
 
