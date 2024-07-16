@@ -75,6 +75,8 @@ def show(request):
     return render(request, 'show.html', {'users': userss})
 
 
+
+
 def login_view(request):
     if request.method == 'POST':
         form = RegistrationForm(request.POST)
@@ -122,6 +124,9 @@ def essay(request):
 
 def testjundi(request):
     return render(request, 'testjundi.html')
+
+def paymentdetails(request):
+    return render(request, 'paymentdetails.html')
 
 
 def coba(request):
