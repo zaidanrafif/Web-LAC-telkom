@@ -2,6 +2,7 @@ from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
 from django.db import models
 from django import forms
 from django.core.validators import MinValueValidator, MaxValueValidator
+from django.core.exceptions import ValidationError
 
 # class Passage(models.Model):
 #     # text = models.TextField()
@@ -158,8 +159,13 @@ class Question(models.Model):
     test = models.ForeignKey(Test, on_delete=models.CASCADE, null=True, blank=True)
     text = models.CharField(max_length=255)
     practice = models.ForeignKey(Practice, on_delete=models.CASCADE, null=True, blank=True)
+    def clean(self):
+        if self.test and self.practice:
+            raise ValidationError('Hanya boleh ada satu foreign key yang diisi, antara test atau practice.')
+        elif not self.test and not self.practice:
+            raise ValidationError('Salah satu dari foreign key test atau practice harus diisi.')
 
-    def _str_(self):
+    def __str__(self):
         return f'Question {self.question_id}'
 
 
@@ -271,7 +277,7 @@ class ListenAndType(models.Model):
     listen_and_type_id = models.AutoField(primary_key=True)
     question = models.ForeignKey(Question, on_delete=models.CASCADE)
     audiofile = models.FileField(upload_to='audio/')
-    jawaban = models.TextField()
+    answer = models.TextField()
 
     def _str_(self):
         return f'ListenAndType {self.listen_and_type_id}'
@@ -347,6 +353,8 @@ class ReadAloud(models.Model):
     kuncijawaban = models.FileField(upload_to='audio/')
     jawaban = models.FileField(upload_to='audio/')
     
+    statement = models.TextField()
+    sample = models.FileField(upload_to='sampleaudio/')
 
     def _str_(self):
         return f'ReadAloud {self.read_aloud_id}'
@@ -364,6 +372,7 @@ class ReadThenSpeak(models.Model):
     read_then_speak_id = models.AutoField(primary_key=True)
     question = models.ForeignKey(Question, on_delete=models.CASCADE)
     topic = models.TextField()
+    question_list = models.JSONField()
     sample = models.FileField(upload_to='sampleaudio/')
 
     def str(self):
@@ -375,7 +384,7 @@ class ListenThenSpeak(models.Model):
     audiofile = models.FileField(upload_to='audio/')
     sample = models.FileField(upload_to='sampleaudio/')
     
-    def str(self):
+    def _str_(self):
         return f'ListenThenSpeak {self.listen_then_speak_id}'
 
 class SpeakingSample(models.Model):
@@ -439,3 +448,37 @@ class ReadandComplete(models.Model):
 
     def __str__(self):
         return f"{self.soal_p1} / {self.soal_p2} / {self.soal_p3} / {self.soal_p4} / {self.soal_p5} / {self.soal_p6} / {self.soal_p7} / {self.soal_p8} / {self.soal_p9} / {self.soal_p10} / {self.soal_p11} / {self.soal_p12} / {self.soal_p13} / {self.soal_p14} / {self.soal_p15} / {self.soal_p16} / {self.soal_p17} / {self.soal_p18}"
+    def _str_(self):
+        return f'SpeakingSample {self.speaking_sample_id}'
+
+class InteractiveWriting(models.Model):
+    interactive_writing_id = models.AutoField(primary_key=True)
+    question = models.ForeignKey(Question, on_delete=models.CASCADE)
+    topic1 = models.TextField()
+    topic2 = models.TextField()
+
+    def _str_(self):
+        return f'InteractiveWriting {self.interactive_writing_id}'
+    
+class WriteAboutThePhoto(models.Model):
+    write_about_the_photo_id = models.AutoField(primary_key=True)
+    question = models.ForeignKey(Question, on_delete=models.CASCADE)
+    image_file = models.ImageField(upload_to='image/')
+
+    def _str_(self):
+        return f'WriteAboutThePhoto {self.write_about_the_photo_id}'
+
+class SummarizeTheConversation(models.Model):
+    summarize_the_conversation_id = models.AutoField(primary_key=True)
+    question = models.ForeignKey(Question, on_delete=models.CASCADE)
+
+    def _str_(self):
+        return f'SummarizeTheConversation {self.summarize_the_conversation_id}'
+    
+class WritingSample(models.Model):
+    write_sample_id = models.AutoField(primary_key=True)
+    question = models.ForeignKey(Question, on_delete=models.CASCADE)
+    topic = models.TextField()
+
+    def _str_(self):
+        return f'WritingSample {self.write_sample_id}'

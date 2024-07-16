@@ -19,6 +19,9 @@ from django.shortcuts import render
 from django.shortcuts import render, get_object_or_404
 # from .models import QuizSession, Question, UserAnswer
 from django.utils import timezone
+from django.shortcuts import render, get_object_or_404, redirect
+from .models import Instruction, Image, Audio, WriteAboutThePhoto ,ReadAndSelect, SpeakAboutThePhoto, SpeakAboutThePhoto, ListenThenSpeak, ReadThenSpeak, SpeakingSample, ListenAndType, WritingSample, ReadAloud
+from django.contrib import messages
 
 
 from django.shortcuts import render, get_object_or_404, redirect
@@ -177,8 +180,147 @@ def statement(request):
     voice_notes = VoiceNote.objects.all()
     return render(request, 'statement.html', {'form': form, 'voice_notes': voice_notes})
 
-
-def login(request):
+def accordion (request): 
+    return render(request, 'accordion.html')
+def alerts (request): 
+    return render(request, 'alerts.html')
+def avatar (request): 
+    return render(request, 'avatar.html')
+def background (request): 
+    return render(request, 'background.html')
+def badge (request): 
+    return render(request, 'badge.html')
+def blog_details (request): 
+    return render(request, 'blog-details.html')
+def blog_edit (request): 
+    return render(request, 'blog-edit.html')
+def blog (request): 
+    return render(request, 'blog.html')
+def border (request): 
+    return render(request, 'border.html')
+def breadcrumbs (request): 
+    return render(request, 'breadcrumbs.html')
+def buttons (request): 
+    return render(request, 'buttons.html')
+def calendar2 (request): 
+    return render(request, 'calendar2.html')
+def cards (request): 
+    return render(request, 'cards.html')
+def carousel (request): 
+    return render(request, 'carousel.html')
+def cart (request): 
+    return render(request, 'cart.html')
+def chart_chartjs (request): 
+    return render(request, 'chart-chartjs.html')
+def chart_echart (request): 
+    return render(request, 'chart-echart.html')
+def chart_flot (request): 
+    return render(request, 'chart-flot.html')
+def chart_morris (request): 
+    return render(request, 'chart-morris.html')
+def chart_nvd3 (request): 
+    return render(request, 'chart-nvd3.html')
+def chat (request): 
+    return render(request, 'chat.html')
+def checkout (request): 
+    return render(request, 'checkout.html')
+def checkoutbaru (request): 
+    return render(request, 'checkoutbaru.html')
+def client_create (request): 
+    return render(request, 'client-create.html')
+def clients (request): 
+    return render(request, 'clients.html')
+def colors (request): 
+    return render(request, 'colors.html')
+def construction (request): 
+    return render(request, 'construction.html')
+def counters (request): 
+    return render(request, 'counters.html')
+def datatable (request): 
+    return render(request, 'datatable.html')
+def display (request): 
+    return render(request, 'display.html')
+def dropdown (request): 
+    return render(request, 'dropdown.html')
+def empty (request): 
+    return render(request, 'empty.html')
+def error404 (request): 
+    return render(request, 'error404.html')
+def error500 (request): 
+    return render(request, 'error500.html')
+def error501 (request): 
+    return render(request, 'error501.html')
+def faq (request): 
+    return render(request, 'faq.html')
+def file_attachments (request): 
+    return render(request, 'file-attachments.html')
+def file_manager_1 (request): 
+    return render(request, 'file-manager-1.html')
+def file_manager_2 (request): 
+    return render(request, 'file-manager-2.html')
+def file_manager (request): 
+    return render(request, 'file-manager.html')
+def flex (request): 
+    return render(request, 'flex.html')
+def footers (request): 
+    return render(request, 'footers.html')
+def forgot_password (request): 
+    return render(request, 'forgot-password.html')
+def form_advanced (request): 
+    return render(request, 'form-advanced.html')
+def form_editable (request): 
+    return render(request, 'form-editable.html')
+def form_elements (request): 
+    return render(request, 'form-elements.html')
+def form_layouts (request): 
+    return render(request, 'form-layouts.html')
+def form_validation (request): 
+    return render(request, 'form-validation.html')
+def form_wizard (request): 
+    return render(request, 'form-wizard.html')
+def gallery (request): 
+    return render(request, 'gallery.html')
+def height (request): 
+    return render(request, 'height.html')
+def icons (request): 
+    return render(request, 'icons.html')
+def icons2 (request): 
+    return render(request, 'icons2.html')
+def icons3 (request): 
+    return render(request, 'icons3.html')
+def icons4 (request): 
+    return render(request, 'icons4.html')
+def icons5 (request): 
+    return render(request, 'icons5.html')
+def icons6 (request): 
+    return render(request, 'icons6.html')
+def icons7 (request): 
+    return render(request, 'icons7.html')
+def icons8 (request): 
+    return render(request, 'icons8.html')
+def icons9 (request): 
+    return render(request, 'icons9.html')
+def icons10 (request): 
+    return render(request, 'icons10.html')
+def index (request): 
+    return render(request, 'index.html')
+def invoice_create (request): 
+    return render(request, 'invoice-create.html')
+def invoice_details (request): 
+    return render(request, 'invoice-details.html')
+def invoice_edit (request): 
+    return render(request, 'invoice-edit.html')
+def invoice_list (request): 
+    return render(request, 'invoice-list.html')
+def invoice_timelog (request): 
+    return render(request, 'invoice-timelog.html')
+def landing (request): 
+    return render(request, 'landing.html')
+def loaders (request): 
+    return render(request, 'loaders.html')
+def lockscreen (request): 
+    return render(request, 'lockscreen.html')
+def login (request): 
     return render(request, 'login.html')
 
 
@@ -1080,7 +1222,7 @@ def kuis4prepare(request):
 
 
 def kuis4farell(request):
-    instructions = Instruction.objects.get(pk=4)
+    instructions = Instruction.objects.get(pk=1)
     audio = Audio.objects.get(pk=1)
     return render(request, 'kuis4farell.html', {'instructions': instructions, 'audio': audio})
 
@@ -1093,3 +1235,44 @@ def kuis5prepare(request):
 def kuis5(request):
     instructions = Instruction.objects.get(pk=5)
     return render(request, 'kuis5.html', {'instructions': instructions})
+    image = WriteAboutThePhoto.objects.get(pk=1)
+    return render(request, 'kuis1.html', {'image': image})
+def kuis2(request):
+    instructions = Instruction.objects.get(pk=1)
+    return render(request, 'kuis2.html', {'instructions': instructions})
+def kuis3prepare (request): 
+    satp = SpeakAboutThePhoto.objects.get(pk=1)
+    return render(request, 'kuis3prepare.html', {'image': satp})
+def kuis3 (request):
+    satp = SpeakAboutThePhoto.objects.get(pk=1)
+    return render(request, 'kuis3.html', {'image': satp, 'sample': satp})
+def kuis4prepare (request): 
+    lts = ListenThenSpeak.objects.get(pk=1)
+    return render(request, 'kuis4prepare.html', {'audio': lts})
+def kuis4 (request): 
+    lts = ListenThenSpeak.objects.get(pk=1)
+    return render(request, 'kuis4.html', {'sample': lts})
+def kuis5prepare (request):
+    rts = ReadThenSpeak.objects.get(pk=1)
+    return render(request, 'kuis5prepare.html', {'topics': rts, 'list': rts})
+def kuis5 (request):
+    rts = ReadThenSpeak.objects.get(pk=1)
+    return render(request, 'kuis5.html', {'topics': rts, 'list': rts, 'sample': rts})
+def kuis6prepare (request):
+    ss = SpeakingSample.objects.get(pk=1)
+    return render(request, 'kuis6prepare.html', {'topics': ss})
+def kuis6 (request):
+    ss = SpeakingSample.objects.get(pk=1)
+    return render(request, 'kuis6.html', {'topics': ss, 'sample': ss})
+def kuis7(request):
+    ras = ReadAndSelect.objects.get(pk=1)
+    return render(request, 'kuis7.html', {'word': ras})
+def kuis8 (request): 
+    lat = ListenAndType.objects.get(pk=1)
+    return render(request, 'kuis8.html', {'audio': lat, 'answer': lat})
+def kuis9 (request): 
+    ws = WritingSample.objects.get(pk=1)
+    return render(request, 'kuis9.html', {'topics': ws})
+def kuis10 (request): 
+    ra = ReadAloud.objects.get(pk=1)
+    return render(request, 'kuis10.html', {'statement': ra, 'sample': ra})

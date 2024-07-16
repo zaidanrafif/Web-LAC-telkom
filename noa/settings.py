@@ -52,8 +52,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'app',
-    'django_seed'
+    'django_seed',
+    'app'
 ]
 
 APPEND_SLASH = False

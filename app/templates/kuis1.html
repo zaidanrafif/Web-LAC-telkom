@@ -1,4 +1,4 @@
-{% extends 'components/base.html' %}
+{% include 'components/layouts/styles.html' %} 
 
         {% block content %}
         
@@ -55,7 +55,7 @@
 																if (remainingTime > 0) {
         															remainingTime--;
     															} else {
-        															window.location.href = 'http://127.0.0.1:8000/kuis2'; // Ganti dengan URL tujuan Anda
+        															window.location.href = 'http://127.0.0.1:8000/summarize_the_conversation'; // Ganti dengan URL tujuan Anda
         															return; // Menghentikan eksekusi fungsi setelah pengalihan
     															}
 																setTimeout(updateTimer, 1000);
@@ -64,7 +64,7 @@
 															updateTimer();
 														</script>
 														<div>
-															<h3 class="font-weight-normal text-dark-light mt-4 mb-6"><center><strong>{{ instructions.instruction }}</strong></center></h3>
+															<h3 class="font-weight-normal text-dark-light mt-4 mb-6"><center><strong>Write a description of the image below for 1 minute.</strong></center></h3>
 														</div>
 														<br>
 													</div>
@@ -74,15 +74,15 @@
 																<img src="{{image.image_file.url}}" class="cover-image br-5 wp-70">
 															</div>
 															<div class="col-md-6 mb-3">
-																<textarea class="form-control mb-4" placeholder="Textarea" rows="15" id="myTextarea" oninput="checkInput()"></textarea>
+																<textarea class="form-control mb-4" placeholder="Your response" rows="15" id="myTextarea" oninput="checkInput()"></textarea>
 															</div>
-															<form class="btn-list text-end mt-3" action="{% url 'kuis2' %}">
+															<form class="btn-list text-end mt-3" action="{% url 'app:summarize_the_conversation' %}">
 																<hr>
 																<button type="button" class="btn btn-info mx-2" id="myButton" disabled>NEXT</button>
 															</form>
 															<script>
 																document.getElementById("myButton").addEventListener("click", function() {
-																	window.location.href = "kuis2";
+																	window.location.href = "summarize_the_conversation";
 																});
 															</script>
 														</div>

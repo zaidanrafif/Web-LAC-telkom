@@ -1,4 +1,4 @@
-{% extends 'components/base.html' %}
+{% include 'components/layouts/styles.html' %} 
 
         {% block content %}
         
@@ -55,7 +55,7 @@
 																if (remainingTime > 0) {
         															remainingTime--;
     															} else {
-        															window.location.href = 'http://127.0.0.1:8000/kuis3'; // Ganti dengan URL tujuan Anda
+        															window.location.href = 'http://127.0.0.1:8000/speak_about_photo'; // Ganti dengan URL tujuan Anda
         															return; // Menghentikan eksekusi fungsi setelah pengalihan
     															}
 																setTimeout(updateTimer, 1000);
@@ -64,7 +64,7 @@
 															updateTimer();
 														</script>
 														<div>
-															<h3 class="font-weight-normal text-dark-light mt-4 mb-3"><center><strong>{{ instructions.instruction }}</strong></center></h3>
+															<h3 class="font-weight-normal text-dark-light mt-4 mb-3"><center><strong>Prepare to speak about the image below.</strong></center></h3>
 															<h6 class="font-weight-normal text-dark-light mt-4 mb-6"><center>You will have 90 seconds to speak.</center></h6>
 														</div>
 														<br>
@@ -75,13 +75,13 @@
 																<img src="{{image.image_file.url}}" class="cover-image br-5 wp-70 mx-auto d-block">
 															</div>
                                                             <hr>
-                                                                <form class="btn-list text-end mt-3" action="{% url 'kuis4farell' %}">
+                                                                <form class="btn-list text-end mt-3" action="{% url 'app:speak_about_photo' %}">
                                                                     <button type="button" class="btn btn-info mx-2" id="myButton">RECORD NOW</button>
                                                                 </form>
                                                             
 															<script>
 																document.getElementById("myButton").addEventListener("click", function() {
-																	window.location.href = "kuis3";
+																	window.location.href = "speak_about_photo";
 																});
 															</script>
                                                             

@@ -102,6 +102,7 @@ class UserAdmin(admin.ModelAdmin):
     list_display = ('username', 'email')
     search_fields = ('username', 'email')
 
+from .models import Instruction, Image, Audio, User, Test, Practice, Question, ReadAndSelect, ReadandComplete, FillTheBlanks, ListenAndType, InteractiveReading, ReadAloud, SpeakAboutThePhoto, ReadThenSpeak, ListenThenSpeak, SpeakingSample, WriteAboutThePhoto, WritingSample
 
 # Register your models here.
 admin.site.register(Instruction)
@@ -138,3 +139,5 @@ admin.site.register(Answer)
 class UserAdmin(admin.ModelAdmin):
     list_display = ('username', 'email')
     search_fields = ('username', 'email')
+admin.site.register(WriteAboutThePhoto)
+admin.site.register(WritingSample)

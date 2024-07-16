@@ -1,4 +1,4 @@
-{% extends 'components/base.html' %}
+{% include 'components/layouts/styles.html' %} 
 
         {% block content %}
         
@@ -36,7 +36,7 @@
 															</div>
 															<script>
 																document.getElementById("myButton").addEventListener("click", function() {
-																	window.location.href = "kuis5prepare";
+																	window.location.href = "read_then_speak_prepare";
 																});
 															</script>
 															<script>
@@ -59,7 +59,7 @@
 																	if (remainingTime > 0) {
 																		remainingTime--;
 																	} else {
-																		window.location.href = 'http://127.0.0.1:8000/kuis5prepare'; // Ganti dengan URL tujuan Anda
+																		window.location.href = 'http://127.0.0.1:8000/read_then_speak_prepare'; // Ganti dengan URL tujuan Anda
 																		return; // Menghentikan eksekusi fungsi setelah pengalihan
 																	}
 																	setTimeout(updateTimer, 1000);
@@ -107,7 +107,7 @@
                                                             <hr>
 															<div class="recording-bar">
                                                                 <span id="recording-text">RECORDING...</span>
-                                                                <form class="btn-list text-end mt-3" action="{% url 'kuis4prepare' %}">
+                                                                <form class="btn-list text-end mt-3" action="{% url 'app:listen_then_speak_prepare' %}">
                                                                     <button type="button" class="btn btn-info mx-2" id="myButton" disabled>YOU CAN CONTINUE AFTER 30 SECONDS</button>
                                                                 </form>
                                                             </div>

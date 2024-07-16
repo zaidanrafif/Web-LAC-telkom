@@ -1,4 +1,4 @@
-{% extends 'components/base.html' %}
+{% include 'components/layouts/styles.html' %} 
 
         {% block content %}
         
@@ -55,7 +55,7 @@
 																if (remainingTime > 0) {
         															remainingTime--;
     															} else {
-        															window.location.href = 'http://127.0.0.1:8000/kuis5'; // Ganti dengan URL tujuan Anda
+        															window.location.href = 'http://127.0.0.1:8000/read_then_speak'; // Ganti dengan URL tujuan Anda
         															return; // Menghentikan eksekusi fungsi setelah pengalihan
     															}
 																setTimeout(updateTimer, 1000);
@@ -64,20 +64,20 @@
 															updateTimer();
 														</script>
 														<div>
-															<h3 class="font-weight-normal text-dark-light mt-4 mb-3"><center><strong>{{ instructions.instruction }}</strong></center></h3>
-															<h6 class="font-weight-normal text-dark-light mt-4 mb-8"><center>You will have 90 seconds to speak.</center></h6>
+															<h3 class="font-weight-normal text-dark-light mt-4 mb-3"><center><strong>Prepare to speak about the topic below.</strong></center></h3>
+															<h6 class="font-weight-normal text-dark-light mt-4 mb-6"><center>You will have 90 seconds to speak.</center></h6>
 														</div>
 														<br>
 													</div>
 														<div class="container" style="width: 50%;border:1px solid black; padding:10px; margin-top:10px; margin-bottom: 50px;">
 															<center>
-															<h4><strong>Talk about a person you know and respect.</strong></h4>
+															<h4><strong>{{topics.topic}}</strong></h4>
 															</center>
 															<div style="display: flex; justify-content: center;">
 																<ul style="list-style-type:disc;font-size:15px;">
-																	<li>Who is this person?</li>
-																	<li>Why do you respect them?</li>
-																	<li>How could you show your appreciation for this person?</li>
+																	{% for key, value in list.question_list.items %}
+																		<li>{{ value }}</li>
+																	{% endfor %}
 																</ul>
 															</div>
 															
@@ -87,34 +87,13 @@
 								
                                                             <hr>
 															
-                                                                <form class="btn-list text-end mt-3" action="{% url 'testjundi' %}">
+                                                                <form class="btn-list text-end mt-3" action="{% url 'app:testjundi' %}">
                                                                     <button type="button" class="btn btn-info mx-2" id="myButton">RECORD NOW</button>
                                                                 </form>
                                                             </div>
 															<script>
 																document.getElementById("myButton").addEventListener("click", function() {
-																	window.location.href = "kuis5";
-																});
-															</script>
-															<script>
-																var replayCount = 2;
-
-																document.getElementById('topic').addEventListener('click', function() {
-																	if (replayCount > 0) {
-																		// Play the audio
-																		var audio = document.getElementById('myAudio');
-																		audio.play();
-
-																		// Decrease the replay count
-																		replayCount--;
-																		document.getElementById('replayCount').innerText = replayCount;
-																		
-																		// If no replays left, disable the button and change its color
-																		if (replayCount === 0) {
-																			this.style.backgroundColor = '#ccc'; // change color
-																			this.disabled = true; // disable button
-																		}
-																	}
+																	window.location.href = "read_then_speak";
 																});
 															</script>
 

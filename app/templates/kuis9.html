@@ -1,0 +1,135 @@
+{% include 'components/layouts/styles.html' %} 
+{% load static %}
+
+        {% block content %}
+        
+							<!-- PAGE-HEADER -->
+							<div class="page-header">
+								<div>
+									<h1 class="page-title"></h1>
+								</div>
+							</div>
+							<!-- PAGE-HEADER END -->
+
+							<!-- row -->
+							<div class="row">
+								<div class="col-xl-12">
+									<div class="card">
+										<div class="card-body">
+											<div class="row">
+														<div class="container">
+															<div class="row">
+																<div class="col-md-6">
+																	<div class="float-start">
+																		<h2 id="timer" class="card-title mb-1" style="font-size: 2rem;"><strong>1:00</strong></h2>
+																	</div>
+																</div>
+																<div class="col-md-6">
+																	<div class="btn-list text-end">
+																		<a href='index' class="btn btn-outline-default">QUIT TEST</a>
+																	</div>
+																</div>
+															</div>
+														</div>
+														<div class="container mt-5">
+															<div class="progress mb-5">
+																<div id="progressBar" class="progress-bar bg-warning" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+															</div>
+														</div>
+														<script>
+															// Countdown timer logic
+															let timerElement = document.getElementById('timer');
+															let progressBarElement = document.getElementById('progressBar');
+															let totalTime = 1 * 60 + 0; // Total time in seconds (1 minutes)
+															let remainingTime = totalTime;
+														
+															function updateTimer() {
+																let minutes = Math.floor(remainingTime / 60);
+																let seconds = remainingTime % 60;
+																timerElement.textContent = minutes + ":" + (seconds < 10 ? '0' : '') + seconds;
+														
+																// Update progress bar
+																let progressPercentage = (remainingTime / totalTime) * 100;
+																progressBarElement.style.width = progressPercentage + '%';
+																progressBarElement.setAttribute('aria-valuenow', progressPercentage);
+														
+																if (remainingTime > 0) {
+        															remainingTime--;
+    															} else {
+        															window.location.href = 'http://127.0.0.1:8000/listen_then_speak'; // Ganti dengan URL tujuan Anda
+        															return; // Menghentikan eksekusi fungsi setelah pengalihan
+    															}
+																setTimeout(updateTimer, 1000);
+															}
+														
+															updateTimer();
+														</script>
+														<div>
+															<h3 class="font-weight-normal text-dark-light mt-4 mb-7"><center><strong>Write about the topic below for 5 minutes.</strong></center></h3>
+														</div>
+														<br>
+													</div>
+													<div class="container">
+														<div class="row justify-content-center">
+															<div class="d-flex align-items-start mb-2">
+															  <div class="col-md-4">
+																<span style="font-size: 16px;" >{{topics.topic}}</span>
+															  </div>
+															  <div class="col-md-6 mb-3">
+																<div class="textarea-wrapper"></div>
+																<textarea class="form-control mb-1" placeholder="Textarea" rows="8" id="myTextarea" oninput="checkInput()"></textarea>																
+															</div>
+														  </div>
+														</div>
+													  </div>
+																<style>
+																	.d-flex {
+																		justify-content: center; /* center the elements horizontally */
+																	}
+																	.textarea-wrapper {
+																		display: flex; /* make the wrapper a flex container */
+																		flex-direction: column; /* stack the elements vertically */
+																		align-items: flex-start; /* align the elements to the left */
+																	}
+																	</style>
+																
+														
+                                                            <hr>
+                                                                <div class="btn-list text-end mt-3">
+                                                                    <button type="button" class="btn btn-info mx-2" id="myButton" disabled>NEXT</button>
+                                                                </div>
+																
+															<script>
+																function checkInput() {
+																  var textarea = document.getElementById('myTextarea');
+																  var button = document.getElementById('myButton');
+																  
+																  if (textarea.value.trim() !== '') {
+																	button.style.backgroundColor = 'blue';
+																	button.disabled = false;
+																  } else {
+																	button.style.backgroundColor = '';
+																	button.disabled = true;
+																  }
+																}
+																</script>
+
+																<script>
+																	document.getElementById("myButton").addEventListener("click", function() {
+																		window.location.href = "read_aloud";
+																	});
+																</script>
+
+                                                            
+                                                            
+														</div>
+													</div>																																		
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<!-- /row -->
+
+        {% endblock %}
