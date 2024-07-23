@@ -76,13 +76,13 @@
 															<div class="col-md-6 mb-3">
 																<textarea class="form-control mb-4" placeholder="Your response" rows="15" id="myTextarea" oninput="checkInput()"></textarea>
 															</div>
-															<form class="btn-list text-end mt-3" action="{% url 'app:summarize_the_conversation' %}">
+															<form class="btn-list text-end mt-3" action="{% url 'app:speaking_session' %}">
 																<hr>
 																<button type="button" class="btn btn-info mx-2" id="myButton" disabled>NEXT</button>
 															</form>
 															<script>
 																document.getElementById("myButton").addEventListener("click", function() {
-																	window.location.href = "summarize_the_conversation";
+																	window.location.href = "speaking_session";
 																});
 															</script>
 														</div>

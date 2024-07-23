@@ -56,7 +56,7 @@
 																if (remainingTime > 0) {
         															remainingTime--;
     															} else {
-        															window.location.href = 'http://127.0.0.1:8000/listen_then_speak'; // Ganti dengan URL tujuan Anda
+        															window.location.href = 'http://127.0.0.1:8000/read_and_select_session'; // Ganti dengan URL tujuan Anda
         															return; // Menghentikan eksekusi fungsi setelah pengalihan
     															}
 																setTimeout(updateTimer, 1000);
@@ -77,7 +77,7 @@
 															  </div>
 															  <div class="col-md-6 mb-3">
 																<div class="textarea-wrapper"></div>
-																<textarea class="form-control mb-1" placeholder="Textarea" rows="8" id="myTextarea" oninput="checkInput()"></textarea>																
+																<textarea class="form-control mb-1" placeholder="Your response" rows="8" id="myTextarea" oninput="checkInput()"></textarea>																
 															</div>
 														  </div>
 														</div>
@@ -116,7 +116,7 @@
 
 																<script>
 																	document.getElementById("myButton").addEventListener("click", function() {
-																		window.location.href = "read_aloud";
+																		window.location.href = "read_and_select_session";
 																	});
 																</script>
 

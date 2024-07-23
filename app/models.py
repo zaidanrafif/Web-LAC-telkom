@@ -87,43 +87,43 @@ from django.contrib.auth.models import User
 
 # rom django.db import models
 
-class Kuis(models.Model):
-    task = models.IntegerField(
-        verbose_name="Task", help_text="The level of the task")
-    text_before_blank = models.TextField(
-        verbose_name="Text Before Blank", help_text="Text before the blank")
-    text_after_blank = models.TextField(
-        verbose_name="Text After Blank", help_text="Text after the blank")
-    question = models.TextField(
-        verbose_name="Pertanyaan", help_text="Pertanyaan")
-    a1 = models.TextField(verbose_name="A1", help_text="Jawaban 1")
-    a2 = models.TextField(verbose_name="A2", help_text="Jawaban 2")
-    a3 = models.TextField(verbose_name="A3", help_text="Jawaban 3")
-    a4 = models.TextField(verbose_name="A4", help_text="Jawaban 4")
-    correct_option = models.TextField(
-        verbose_name="Correct Option", help_text="Jawaban yang benar")
-    progress = models.IntegerField(
-        default=0,
-        verbose_name="Progress",
-        help_text="The progress of the task in percentage (0-100).",
-        validators=[
-            MinValueValidator(0),
-            MaxValueValidator(100)
-        ]
-    )
+# class Kuis(models.Model):
+#     task = models.IntegerField(
+#         verbose_name="Task", help_text="The level of the task")
+#     text_before_blank = models.TextField(
+#         verbose_name="Text Before Blank", help_text="Text before the blank")
+#     text_after_blank = models.TextField(
+#         verbose_name="Text After Blank", help_text="Text after the blank")
+#     question = models.TextField(
+#         verbose_name="Pertanyaan", help_text="Pertanyaan")
+#     a1 = models.TextField(verbose_name="A1", help_text="Jawaban 1")
+#     a2 = models.TextField(verbose_name="A2", help_text="Jawaban 2")
+#     a3 = models.TextField(verbose_name="A3", help_text="Jawaban 3")
+#     a4 = models.TextField(verbose_name="A4", help_text="Jawaban 4")
+#     correct_option = models.TextField(
+#         verbose_name="Correct Option", help_text="Jawaban yang benar")
+#     progress = models.IntegerField(
+#         default=0,
+#         verbose_name="Progress",
+#         help_text="The progress of the task in percentage (0-100).",
+#         validators=[
+#             MinValueValidator(0),
+#             MaxValueValidator(100)
+#         ]
+#     )
 
-    def __str__(self):
-        return f"Kuis {self.task}"
+#     def __str__(self):
+#         return f"Kuis {self.task}"
 
 
-class Answer(models.Model):
-    kuis = models.ForeignKey(Kuis, on_delete=models.CASCADE)
-    selected_option = models.CharField(
-        max_length=2, verbose_name="Selected Option")
-    is_correct = models.BooleanField(verbose_name="Is Correct")
+# class Answer(models.Model):
+#     kuis = models.ForeignKey(Kuis, on_delete=models.CASCADE)
+#     selected_option = models.CharField(
+#         max_length=2, verbose_name="Selected Option")
+#     is_correct = models.BooleanField(verbose_name="Is Correct")
 
-    def __str__(self):
-        return f"Answer for {self.kuis.task}: {self.selected_option} ({'Correct' if self.is_correct else 'Incorrect'})"
+#     def __str__(self):
+#         return f"Answer for {self.kuis.task}: {self.selected_option} ({'Correct' if self.is_correct else 'Incorrect'})"
 
 
 class Quiz(models.Model):
@@ -196,61 +196,61 @@ class User(models.Model):
 # Soal
 
 
-class Passage(models.Model):
-    text = models.TextField()
+# class Passage(models.Model):
+#     text = models.TextField()
 
 
 # class Question(models.Model):
 #     passage = models.ForeignKey(Passage, on_delete=models.CASCADE)
 #     text = models.CharField(max_length=225)
 
-class VoiceNote(models.Model):
-    title = models.CharField(max_length=100)
-    audio_file = models.FileField(upload_to='voice_notes/')
+# class VoiceNote(models.Model):
+#     title = models.CharField(max_length=100)
+#     audio_file = models.FileField(upload_to='voice_notes/')
 
-    def __str__(self):
-        return self.title
-
-
-class Question2(models.Model):
-    question = models.ForeignKey(Question, on_delete=models.CASCADE)
-    text = models.CharField(max_length=225)
+#     def __str__(self):
+#         return self.title
 
 
-class Option(models.Model):
-    question = models.ForeignKey(Question, on_delete=models.CASCADE)
-    text = models.CharField(max_length=250)
-    is_correct = models.BooleanField(default=False)
+# class Question2(models.Model):
+#     question = models.ForeignKey(Question, on_delete=models.CASCADE)
+#     text = models.CharField(max_length=225)
+
+
+# class Option(models.Model):
+#     question = models.ForeignKey(Question, on_delete=models.CASCADE)
+#     text = models.CharField(max_length=250)
+#     is_correct = models.BooleanField(default=False)
 
 # Test
 
 
-class Title(models.Model):
-    text = models.CharField(max_length=225)
+# class Title(models.Model):
+#     text = models.CharField(max_length=225)
 
 
-class Duration(models.Model):
-    title = models.ForeignKey(Title, on_delete=models.CASCADE)
-    duration = models.IntegerField()
+# class Duration(models.Model):
+#     title = models.ForeignKey(Title, on_delete=models.CASCADE)
+#     duration = models.IntegerField()
 
 # Register
 
 
-class UserProfile(models.Model):
-    user = models.OneToOneField(User, on_delete=models.CASCADE)
+# class UserProfile(models.Model):
+#     user = models.OneToOneField(User, on_delete=models.CASCADE)
 
 
-class Instruction(models.Model):
-    instruction = models.TextField()
+# class Instruction(models.Model):
+#     instruction = models.TextField()
 
 
-class Image(models.Model):
-    image_file = models.ImageField(upload_to='image/')
-    description = models.TextField()
+# class Image(models.Model):
+#     image_file = models.ImageField(upload_to='image/')
+#     description = models.TextField()
 
 
-class Audio(models.Model):
-    audio_file = models.FileField(upload_to='')
+# class Audio(models.Model):
+#     audio_file = models.FileField(upload_to='')
 
 
 class ReadAndSelect(models.Model):
@@ -482,3 +482,19 @@ class WritingSample(models.Model):
 
     def _str_(self):
         return f'WritingSample {self.write_sample_id}'
+
+
+class ListenAndRespond(models.Model):
+    audio = models.FileField(upload_to='audios/')
+    question = models.CharField(max_length=255)
+
+    def __str__(self):
+        return self.question
+
+class ResponseOption(models.Model):
+    listen_and_respond = models.ForeignKey(ListenAndRespond, related_name='options', on_delete=models.CASCADE)
+    text = models.CharField(max_length=255)
+    is_correct = models.BooleanField(default=False)
+
+    def __str__(self):
+        return self.text

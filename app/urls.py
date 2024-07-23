@@ -1,6 +1,8 @@
 from django.contrib import admin
 from django.urls import path
 from .import views
+from django.conf import settings
+from django.conf.urls.static import static
 
 app_name = 'app'
 
@@ -19,20 +21,18 @@ urlpatterns = [
     path('kuis', views.kuis, name='kuis'),
     # path('kuis/<int:quiz_id>/', kuis_view, name='kuis'),
     # path('kuis', views.kuis, name='kuis'),
-    path('summarize_the_conversation', views.kuis2, name='summarize_the_conversation'),
-    path('speak_about_photo', views.kuis3, name='speak_about_photo'),
-    path('listen_then_speak', views.kuis4, name='listen_then_speak'),
+    path('summarize_the_conversation', views.summarize_the_conversation_view, name='summarize_the_conversation'),
+    path('speak_about_photo', views.speak_about_photo_view, name='speak_about_photo'),
+    path('listen_then_speak', views.listen_then_speak_view, name='listen_then_speak'),
     # path('kuis4', views.kuis4, name='kuis4'),
     path('testjundi', views.testjundi, name='testjundi'),
     path('coba', views.coba, name='coba'),
-    path('write_about_photo', views.kuis1, name='write_about_photo'),
+    path('write_about_photo', views.write_about_photo_view, name='write_about_photo'),
     path('kuis2farell', views.kuis2farell, name='kuis2farell'),
-    path('speak_about_photo_prepare', views.kuis3prepare, name='speak_about_photo_prepare'),
-    path('kuis3farell', views.kuis3farell, name='kuis3farell'),
-    path('listen_then_speak_prepare', views.kuis4prepare, name='listen_then_speak_prepare'),
-    path('kuis4farell', views.kuis4farell, name='kuis4farell'),
-    path('read_then_speak_prepare', views.kuis5prepare, name='read_then_speak_prepare'),
-    path('read_then_speak', views.kuis5, name='read_then_speak'),
+    path('speak_about_photo_prepare', views.speak_about_photo_prepare_view , name='speak_about_photo_prepare'),
+    path('listen_then_speak_prepare', views.listen_then_speak_prepare_view, name='listen_then_speak_prepare'),
+    path('read_then_speak_prepare', views.read_then_speak_prepare_view, name='read_then_speak_prepare'),
+    path('read_then_speak', views.read_then_speak_view, name='read_then_speak'),
     path('isikata', views.isikata, name='isikata'),
     path('summarize', views.summarize, name='summarize'),
     path('essay', views.essay, name='essay'),
@@ -44,7 +44,11 @@ urlpatterns = [
     path('EssayQuestion', views.EssayQuestion, name='EssayQuestion'),
     path('ListenQuestion', views.ListenQuestion, name='ListenQuestion'),
     path('practice', views.practice, name='practice'),
-
+    path('mixed_session', views.mixedsession, name='mixed_session'),
+    path('writing_session', views.writingsession, name='writing_session'),
+    path('speaking_session', views.speakingsession, name='speaking_session'),
+    path('sample_session', views.sample_session, name='sample_session'),
+    path('read_and_select_session', views.readselect_session, name='read_and_select_session'),
     path('login1', views.login_view, name='login1'),
     path('show', views.show, name='show'),
     path('register1', views.registration, name='register1'),
@@ -186,8 +190,8 @@ urlpatterns = [
     path('width', views.width, name='width'),
     path('wishlist', views.wishlist, name='wishlist'),
     path('wysiwyag', views.wysiwyag, name='wysiwyag'),
-    path('kuis1', views.kuis1, name='kuis1'),
-    path('kuis2', views.kuis2, name='kuis2'),
+    # path('kuis1', views.kuis1, name='kuis1'),
+    # path('kuis2', views.kuis2, name='kuis2'),
     path('kuis3prepare', views.kuis3prepare, name='kuis3prepare'),
     path('interactive_session', views.interactive_session, name='interactive_session'),
     path('interactive_listening', views.interactive_listening, name='interactive_listening'),
@@ -199,10 +203,13 @@ urlpatterns = [
     # path('check-answer/', views.check_answer, name='check_answer'),
     path('title_passage/', views.title_passage_view, name='title_passage_view'),
     path('identify_idea/', views.identify_idea_view, name='identify_idea_view'),
-    path('speaking_sample_prepare', views.kuis6prepare, name='speaking_sample_prepare'),
-    path('speaking_sample', views.kuis6, name='speaking_sample'),
-    path('read_and_select', views.kuis7, name='read_and_select'),
-    path('listen_and_type', views.kuis8, name='listen_and_type'),
-    path('writing_sample', views.kuis9, name='writing_sample'),
-    path('read_aloud', views.kuis10, name='read_aloud'),
+    path('speaking_sample_prepare', views.speaking_sample_prepare_view, name='speaking_sample_prepare'),
+    path('speaking_sample', views.speaking_sample_view, name='speaking_sample'),
+    path('read_and_select', views.read_and_select_view, name='read_and_select'),
+    path('listen_and_type', views.listen_and_type_view, name='listen_and_type'),
+    path('writing_sample', views.writing_sample_view, name='writing_sample'),
+    path('read_aloud', views.read_aloud_view, name='read_aloud'),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

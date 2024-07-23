@@ -5,27 +5,25 @@ from .forms import LoginForm
 from django.contrib import messages
 from django.contrib.auth import authenticate, login
 from django.shortcuts import get_object_or_404, render
-from . models import Passage, Question, VoiceNote
-from .forms import VoiceNoteForm
-from django.shortcuts import render, get_object_or_404
-from .models import Passage, Question, Question2, Kuis
+from . models import Question
+
 
 from django.shortcuts import render, redirect
-from .models import Instruction, Image, Audio, SpeakAboutThePhoto
+from .models import SpeakAboutThePhoto
 from django.contrib.auth.decorators import login_required
-from .models import Instruction, Image, Audio, User
+from .models import User
 from .forms import CustomUserCreationForm, CustomUserChangeForm
 from django.shortcuts import render
 from django.shortcuts import render, get_object_or_404
 # from .models import QuizSession, Question, UserAnswer
 from django.utils import timezone
 from django.shortcuts import render, get_object_or_404, redirect
-from .models import Instruction, Image, Audio, WriteAboutThePhoto ,ReadAndSelect, SpeakAboutThePhoto, SpeakAboutThePhoto, ListenThenSpeak, ReadThenSpeak, SpeakingSample, ListenAndType, WritingSample, ReadAloud
+from .models import WriteAboutThePhoto ,ReadAndSelect, SpeakAboutThePhoto, SpeakAboutThePhoto, ListenThenSpeak, ReadThenSpeak, SpeakingSample, ListenAndType, WritingSample, ReadAloud
 from django.contrib import messages
 
 
 from django.shortcuts import render, get_object_or_404, redirect
-from .models import Question, Answer
+from .models import Question
 
 from django.shortcuts import render
 
@@ -394,18 +392,18 @@ def kuis(request):
     return render(request, 'kuis.html', {'kuis': kuis})
 
 
-def kuis2(request):
-    kuis = get_object_or_404(Kuis, task=1)  # Mengambil kuis dengan task=1
+# def kuis2(request):
+#     kuis = get_object_or_404(Kuis, task=1)  # Mengambil kuis dengan task=1
 
-    if request.method == 'POST':
-        selected_option = request.POST.get('option')
-        # Simpan atau proses jawaban yang dipilih
-        # Misalnya simpan ke database atau cek jawaban benar/salah
+#     if request.method == 'POST':
+#         selected_option = request.POST.get('option')
+#         # Simpan atau proses jawaban yang dipilih
+#         # Misalnya simpan ke database atau cek jawaban benar/salah
 
-        # Redirect ke halaman berikutnya atau ke halaman yang sama
-        return redirect('kuis3')
+#         # Redirect ke halaman berikutnya atau ke halaman yang sama
+#         return redirect('kuis3')
 
-    return render(request, 'kuis2.html', {'kuis': kuis})
+#     return render(request, 'kuis2.html', {'kuis': kuis})
 
 # def kuis3(request):
 #     # Filter tasks untuk hanya menampilkan yang levelnya 1
@@ -480,9 +478,17 @@ def jumlahtest(request):
 def durasihasil(request):
     return render(request, 'durasihasil.html')
 
+def mixedsession(request):
+    return render(request, 'mixedsession.html')
+
+def writingsession(request):
+    return render(request, 'writingsession.html')
+
+def speakingsession(request):
+    return render(request, 'speakingsession.html')
 
 def isikata2(request):
-    fill_id = 1
+    fill_id = -4919
     soals = FillTheBlanks.objects.get(fillid=fill_id)
     return render(request, 'isikata2.html', {'soals': soals})
 
@@ -498,6 +504,10 @@ def isikata3(request):
 
 def soalchat(request):
     return render(request, 'soalchat.html')
+
+# def soalchat(request):
+#     questions = ListenAndRespond.objects.all()
+#     return render(request, 'soalchat.html', {'questions': questions})
 
 # Fungsi lain tetap sama
 
@@ -1027,8 +1037,9 @@ def wysiwyag(request):
     return render(request, 'wysiwyag.html')
 
 
-def kuis1(request):
-    return render(request, 'kuis1.html')
+def write_about_photo_view(request):
+    image = WriteAboutThePhoto.objects.get(pk=2)
+    return render(request, 'kuis1.html', {'image':image})
 
 from django.shortcuts import render, get_object_or_404
 from .models import InteractiveReading
@@ -1036,12 +1047,18 @@ from .models import InteractiveReading
 def interactive_session(request):
     return render(request, 'interactivesession.html')
 
+def sample_session(request):
+    return render(request, 'samplesession.html')
+
+def readselect_session(request):
+    return render(request, 'readselectsession.html')
+
 def interactive_listening(request):
     return render(request, 'interactive_listening.html')
 
 def complete_the_sentence_view(request):
     # Ambil data dari database
-    task_id = 10
+    task_id = 2
     interactive_reading = InteractiveReading.objects.get(task=task_id)  # Sesuaikan dengan ID yang benar
 
     # Proses paragraf menjadi daftar kata
@@ -1081,7 +1098,7 @@ def complete_the_sentence_view(request):
     # return render(request, 'kuis1.html', {'instructions': instructions, 'image': image})
     
 def complete_passage_view(request):
-    task_id = 2  # Ganti dengan ID tugas yang sesuai
+    task_id = 16536  # Ganti dengan ID tugas yang sesuai
     interactive_reading = get_object_or_404(InteractiveReading, task=task_id)
     paragraf_parts = interactive_reading.paragraf.split("[GAP]")
     
@@ -1093,7 +1110,7 @@ def complete_passage_view(request):
 
 from .models import CompleteThePassage
 def complete_the_passage_view(request):
-    complete_passage = get_object_or_404(CompleteThePassage, interactive_reading__task=905)  # Mengambil kuis dengan task=1
+    complete_passage = get_object_or_404(CompleteThePassage, interactive_reading__task=16536)  # Mengambil kuis dengan task=1
 
     if request.method == 'POST':
         selected_option = request.POST.get('option')
@@ -1124,7 +1141,7 @@ from django.http import JsonResponse
 from .models import InteractiveReading
 
 def title_passage_view(request):
-    task_id = 5  # Ganti dengan ID tugas yang sesuai
+    task_id = 16536  # Ganti dengan ID tugas yang sesuai
     try:
         interactive_reading = InteractiveReading.objects.get(task=task_id)
         passages = CompleteThePassage.objects.filter(interactive_reading=interactive_reading)
@@ -1145,7 +1162,7 @@ def title_passage_view(request):
 # from .models import IdentifyIdea
 
 def identify_idea_view(request):
-    task_id = -1477  # Ganti dengan ID tugas yang sesuai
+    task_id = 16536  # Ganti dengan ID tugas yang sesuai
     interactive_reading = get_object_or_404(InteractiveReading, task=task_id)
     passages = CompleteThePassage.objects.filter(interactive_reading=interactive_reading)
     
@@ -1162,7 +1179,7 @@ from django.http import JsonResponse
 from .models import InteractiveReading, HighlightAnswer
 
 def highlight_reading_view(request):
-    task_id = 6136  # Ganti dengan logika untuk mendapatkan ID tugas yang sesuai
+    task_id = 16536  # Ganti dengan logika untuk mendapatkan ID tugas yang sesuai
     interactive_reading = get_object_or_404(InteractiveReading, task=task_id)
     
     paragraphs = interactive_reading.paragraf.split('\n')
@@ -1211,70 +1228,51 @@ def kuis3 (request):
 # def kuis4prepare (request): 
 
 
-def kuis3farell(request):
-    instructions = Instruction.objects.get(pk=3)
-    image = Image.objects.get(pk=9)
-    return render(request, 'kuis3farell.html', {'instructions': instructions, 'image': image})
-
-
 def kuis4prepare(request):
     instructions = Instruction.objects.get(pk=7)
     audio = Audio.objects.get(pk=1)
     return render(request, 'kuis4prepare.html', {'instructions': instructions, 'audio': audio})
 
 
-def kuis4farell(request):
-    instructions = Instruction.objects.get(pk=1)
-    audio = Audio.objects.get(pk=1)
-    return render(request, 'kuis4farell.html', {'instructions': instructions, 'audio': audio})
-
-
 def kuis5prepare(request):
     instructions = Instruction.objects.get(pk=7)
     return render(request, 'kuis5prepare.html', {'instructions': instructions})
 
-
-def kuis5(request):
-    instructions = Instruction.objects.get(pk=5)
-    return render(request, 'kuis5.html', {'instructions': instructions})
-    image = WriteAboutThePhoto.objects.get(pk=1)
-    return render(request, 'kuis1.html', {'image': image})
-def kuis2(request):
-    instructions = Instruction.objects.get(pk=1)
-    return render(request, 'kuis2.html', {'instructions': instructions})
-def kuis3prepare (request): 
-    satp = SpeakAboutThePhoto.objects.get(pk=1)
+def summarize_the_conversation_view(request):
+    return render(request, 'kuis2.html')
+def speak_about_photo_prepare_view (request): 
+    satp = SpeakAboutThePhoto.objects.get(pk=2)
     return render(request, 'kuis3prepare.html', {'image': satp})
-def kuis3 (request):
-    satp = SpeakAboutThePhoto.objects.get(pk=1)
+def speak_about_photo_view (request):
+    satp = SpeakAboutThePhoto.objects.get(pk=2)
     return render(request, 'kuis3.html', {'image': satp, 'sample': satp})
-def kuis4prepare (request): 
+def listen_then_speak_prepare_view (request): 
     lts = ListenThenSpeak.objects.get(pk=1)
     return render(request, 'kuis4prepare.html', {'audio': lts})
-def kuis4 (request): 
+def listen_then_speak_view (request): 
     lts = ListenThenSpeak.objects.get(pk=1)
     return render(request, 'kuis4.html', {'sample': lts})
-def kuis5prepare (request):
-    rts = ReadThenSpeak.objects.get(pk=1)
+def read_then_speak_prepare_view (request):
+    rts = ReadThenSpeak.objects.get(pk=2)
     return render(request, 'kuis5prepare.html', {'topics': rts, 'list': rts})
-def kuis5 (request):
-    rts = ReadThenSpeak.objects.get(pk=1)
+def read_then_speak_view (request):
+    rts = ReadThenSpeak.objects.get(pk=2)
     return render(request, 'kuis5.html', {'topics': rts, 'list': rts, 'sample': rts})
-def kuis6prepare (request):
+def speaking_sample_prepare_view (request):
     ss = SpeakingSample.objects.get(pk=1)
     return render(request, 'kuis6prepare.html', {'topics': ss})
-def kuis6 (request):
+def speaking_sample_view (request):
     ss = SpeakingSample.objects.get(pk=1)
     return render(request, 'kuis6.html', {'topics': ss, 'sample': ss})
-def kuis7(request):
+def read_and_select_view(request):
     ras = ReadAndSelect.objects.get(pk=1)
     return render(request, 'kuis7.html', {'word': ras})
-def kuis8 (request): 
-    lat = ListenAndType.objects.get(pk=1)
+def listen_and_type_view (request): 
+    lat = ListenAndType.objects.get(pk=3)
     return render(request, 'kuis8.html', {'audio': lat, 'answer': lat})
-def kuis9 (request): 
+def writing_sample_view (request): 
     ws = WritingSample.objects.get(pk=1)
     return render(request, 'kuis9.html', {'topics': ws})
-def kuis10 (request): 
+def read_aloud_view (request): 
     ra = ReadAloud.objects.get(pk=1)
     return render(request, 'kuis10.html', {'statement': ra, 'sample': ra})

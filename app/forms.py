@@ -2,9 +2,9 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 # from .models import CustomUser
-from .models import VoiceNote
+# from .models import VoiceNote
 from django.contrib.auth.models import User
-from .models import UserProfile
+# from .models import UserProfile
 from django import forms
 from django.contrib.auth.forms import UserCreationForm, UserChangeForm
 from .models import User
@@ -17,10 +17,10 @@ from django import forms
 #         model = CustomUser
 #         fields = ('username', 'email', 'password1', 'password2')
 
-class VoiceNoteForm(forms.ModelForm):
-    class Meta:
-        model = VoiceNote
-        fields = ['title', 'audio_file']
+# class VoiceNoteForm(forms.ModelForm):
+#     class Meta:
+#         model = VoiceNote
+#         fields = ['title', 'audio_file']
 
 
 

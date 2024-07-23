@@ -1,0 +1,138 @@
+{% load static %}
+{% include 'components/layouts/styles.html' %}
+{% block styles %}
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+        .container {
+            width: 105%;
+            max-width: 1200px; /* Sesuaikan dengan lebar maksimum yang diinginkan */
+            margin: 20px auto; /* Posisikan tengah dengan margin atas 20px */
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            min-height: 80vh;
+        }
+        .centered-text {
+            color: blue;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .centered-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            position: relative;
+        }
+        .description-text {
+            text-align: center;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        .separator {
+            border-top: 1px solid #ccc;
+            margin: 20px 0;
+        }
+        .continue-button {
+            background-color: blue;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: auto; /* Geser ke pojok kanan bawah */
+            margin-left: auto; /* Geser ke pojok kanan bawah */
+            display: block; /* Agar button tetap satu baris dengan content */
+        }
+        .continue-button:hover {
+            background-color: darkblue;
+        }
+        .quit-button {
+            position: absolute;
+            top: 10px; /* Adjusted from 20px to 10px */
+            right: 20px;
+            background-color: white;
+            color: black;
+            border: 1px solid #ccc;
+            padding: 5px 10px; /* Diperkecil paddingnya */
+            font-size: 14px; /* Diperkecil ukurannya */
+            cursor: pointer;
+            border-radius: 5px;
+            z-index: 1;
+        }
+        .progress-container {
+            width: 100%;
+            max-width: 95%; /* Adjust width as needed */
+            background-color: #e0e0e0;
+            height: 10px; /* Adjust height as needed */
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 50px 0 10px; /* Diberi sedikit margin atas */
+            position: relative;
+            z-index: 0; /* Lower z-index for progress bar */
+        }
+        .progress-bar {
+            width: 50%; /* You can set the progress percentage here */
+            height: 100%;
+            background-color: orange;
+        }
+        .timer {
+            position: absolute;
+            top: 10px; /* Adjusted from 20px to 10px */
+            left: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            z-index: 1;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+<div class="col-md-12">
+    <div class="container">
+        <div class="card-header border-bottom">
+        </div>
+        <div class="card-body centered-image">
+            <button class="quit-button">Quit Test</button>
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+            <div class="timer">0:12</div>
+            <div class="centered-text">Speaking</div>
+            <img src="{% static 'assets/images/media/interactivesession.png' %}" alt="counter-image" class="wd-5000 ht-5000">
+            <div class="mt-4 text-white p-3 br-5">
+                <span id="timer-countinbetween1" class="text-26 mb-0"></span>
+            </div>
+            <p class="description-text">
+                This section will have 18-21 questions from three question types: Read and Complete, Listen, and Type, and Read Aloud. It will take up to 30 minutes.
+            </p>
+            <div class="separator"></div>
+            <a href= "{% url 'app:listen_then_speak_prepare' %} " class="continue-button">Continue</a>
+        </div>
+    </div>
+</div><!-- COL-END -->
+{% endblock %}
+
+{% block scripts %}
+    <!-- INTERNAL ion.rangeSlider.min js -->
+    <script src="{% static 'assets/plugins/ion-rangeslider/js/ion.rangeSlider.min.js' %}"></script>
+    <script src="{% static 'assets/js/rangeslider.js' %}"></script>
+
+    <!-- THEMECOLORS JS -->
+    <script src="{% static 'assets/js/themeColors.js' %}"></script>
+{% endblock %}

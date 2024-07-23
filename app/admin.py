@@ -1,7 +1,7 @@
 from .models import User
-from .models import Question, Answer
+from .models import Question
 from django.contrib import admin
-from .models import Instruction, Image, Audio, Test, Practice, Question, ReadAndSelect, ReadandComplete, ListenAndType, InteractiveReading, ReadAloud, SpeakAboutThePhoto, ReadThenSpeak, ListenThenSpeak, SpeakingSample
+from .models import Test, Practice, Question, ReadAndSelect, ReadandComplete, ListenAndType, InteractiveReading, ReadAloud, SpeakAboutThePhoto, ReadThenSpeak, ListenThenSpeak, SpeakingSample
 from .models import GapWord, GapOptionWord, GapOptionSentence, HighlightAnswer
 from .models import CompleteThePassage
 
@@ -57,20 +57,33 @@ class HighlightInteractiveReadingAdmin(admin.ModelAdmin):
 
 # class InteractiveReadingAdmin(admin.ModelAdmin):
 #     inlines = [HighlightQuestionInline]
+
+from django.contrib import admin
+from .models import ListenAndRespond, ResponseOption
+
+class ResponseOptionInline(admin.TabularInline):
+    model = ResponseOption
+    extra = 5
+
+class ListenAndRespondAdmin(admin.ModelAdmin):
+    inlines = [ResponseOptionInline]
+
+admin.site.register(ListenAndRespond, ListenAndRespondAdmin)
+
 from . import models
-from . models import Question, Passage, VoiceNote, Question2, Option, Title, Duration, UserProfile
-from .models import Kuis, User, Quiz  # Answer
-from .models import Instruction, Image, Audio, FillTheBlanks
+from . models import Question
+from .models import User, Quiz  # Answer
+from .models import FillTheBlanks
 # Register your models here.
 
 admin.site.register(Question)
-admin.site.register(Passage)
-admin.site.register(VoiceNote)
-admin.site.register(Question2)
-admin.site.register(Option)
-admin.site.register(Title)
-admin.site.register(Duration)
-admin.site.register(UserProfile)
+# admin.site.register(Passage)
+# admin.site.register(VoiceNote)
+# admin.site.register(Question2)
+# admin.site.register(Option)
+# admin.site.register(Title)
+# admin.site.register(Duration)
+# admin.site.register(UserProfile)
 admin.site.register(FillTheBlanks)
 admin.site.register(ReadandComplete)
 
@@ -80,7 +93,6 @@ admin.site.register(ReadandComplete)
 # admin.site.register(Option)
 # admin.site.register(Answer)
 
-admin.site.register(Kuis)
 admin.site.register(Quiz)
 
 
@@ -102,13 +114,10 @@ class UserAdmin(admin.ModelAdmin):
     list_display = ('username', 'email')
     search_fields = ('username', 'email')
 
-from .models import Instruction, Image, Audio, User, Test, Practice, Question, ReadAndSelect, ReadandComplete, FillTheBlanks, ListenAndType, InteractiveReading, ReadAloud, SpeakAboutThePhoto, ReadThenSpeak, ListenThenSpeak, SpeakingSample, WriteAboutThePhoto, WritingSample
+from .models import User, Test, Practice, Question, ReadAndSelect, ReadandComplete, FillTheBlanks, ListenAndType, InteractiveReading, ReadAloud, SpeakAboutThePhoto, ReadThenSpeak, ListenThenSpeak, SpeakingSample, WriteAboutThePhoto, WritingSample
 
 # Register your models here.
-admin.site.register(Instruction)
-admin.site.register(Image)
-admin.site.register(Audio)
-# admin.site.register(User)
+admin.site.register(User)
 admin.site.register(Test)
 admin.site.register(Practice)
 # admin.site.register(Question)
@@ -128,11 +137,9 @@ admin.site.register(ReadThenSpeak)
 admin.site.register(ListenThenSpeak)
 admin.site.register(SpeakingSample)
 admin.site.register(SpeakAboutThePhoto)
-from.models import Question, Answer
+from.models import Question
 from.models import User
 
-
-admin.site.register(Answer)
 
 
 # @admin.register(User)
