@@ -474,6 +474,11 @@ def practice(request):
 def jumlahtest(request):
     return render(request, 'jumlahtest.html')
 
+def real_session(request):
+    return render(request, 'realorfake.html')
+
+def find_session(request):
+    return render(request, 'findsession.html')
 
 def durasihasil(request):
     return render(request, 'durasihasil.html')
@@ -487,10 +492,44 @@ def writingsession(request):
 def speakingsession(request):
     return render(request, 'speakingsession.html')
 
-def isikata2(request):
-    fill_id = -4919
-    soals = FillTheBlanks.objects.get(fillid=fill_id)
-    return render(request, 'isikata2.html', {'soals': soals})
+def fill_in_the_blanks_view(request):
+    questions_fill = FillTheBlanks.objects.all().order_by('fill_in_the_blanks_id')   # Ambil semua soal untuk pagination
+    paginator = Paginator(questions_fill, 1)  # Tampilkan 1 soal per halaman
+
+    # Reset page number if 'reset' parameter is in GET request
+    if 'reset' in request.GET:
+        request.session['page'] = 1
+
+    # Get page number from session or start from the first page
+    page_number = request.session.get('page', 1)
+
+    try:
+        questions_page = paginator.page(page_number)
+    except PageNotAnInteger:
+        questions_page = paginator.page(1)
+    except EmptyPage:
+        return redirect('app:listen_and_type_view')  # Redirect to another view if no more questions
+
+    if request.method == 'POST':
+        if 'next' in request.POST:
+            # Determine the next page
+            next_page_number = questions_page.next_page_number() if questions_page.has_next() else None
+
+            if next_page_number:
+                request.session['page'] = next_page_number
+                return redirect('app:fill_in_the_blanks_view')
+            else:
+                return redirect('app:listen_and_type_view')  # Redirect if no more questions
+
+    # Save the page number in the session
+    request.session['page'] = page_number
+
+    context = {
+        'questions_page': questions_page,
+    }
+
+    return render(request, 'isikata2.html', context)
+
 
 
 # def isikata3(request):
@@ -498,16 +537,74 @@ def isikata2(request):
 #     soals = get_object_or_404(ReadandComplete, readid=read_id)
 #     return render(request, 'isikata3.html', {'soals': soals})
 
-def isikata3(request):
+def read_and_complete_view(request):
     soals = ReadandComplete.objects.all()
     return render(request, 'isikata3.html', {'soals': soals})
 
-def soalchat(request):
-    return render(request, 'soalchat.html')
+# def read_and_complete_view(request):
+#     soal_complete = ReadAloud.objects.all()
+#     paginator = Paginator(soal_complete, 1)
+
+#     # Reset page number if 'reset' parameter is in GET request
+#     if 'reset' in request.GET:
+#         request.session['page'] = 1
+
+#     # Get page number from session or start from the first page
+#     page_number = request.session.get('page', 1)
+
+#     try:
+#         questions_page = paginator.page(page_number)
+#     except PageNotAnInteger:
+#         questions_page = paginator.page(1)
+#     except EmptyPage:
+#         return redirect('app:interactive_session')  # Redirect to the next view if no more questions
+
+#     if request.method == 'POST':
+#         # Handle the form submission logic if needed
+#         next_page_number = questions_page.next_page_number() if questions_page.has_next() else None
+
+#         if next_page_number:
+#             request.session['page'] = next_page_number
+#             return redirect('app:read_and_complete_view')
+#         else:
+#             return redirect('app:interactive_session')  # Redirect to the next view if no more questions
+
+#     request.session['page'] = page_number
+
+#     context = {
+#         'questions_page': questions_page,
+#     }
+
+#     return render(request, 'isikata3.html', context)
+
 
 # def soalchat(request):
-#     questions = ListenAndRespond.objects.all()
-#     return render(request, 'soalchat.html', {'questions': questions})
+#     return render(request, 'soalchat.html')
+
+from django.http import HttpResponse
+from .models import ListenAndRespond, ResponseOption
+
+def soalchat(request):
+    if request.method == "POST":
+        question_id = request.POST.get("question_id")
+        selected_option_id = request.POST.get("selected_option")
+
+        question = get_object_or_404(ListenAndRespond, pk=question_id)
+        selected_option = get_object_or_404(ResponseOption, pk=selected_option_id)
+
+        is_correct = selected_option.is_correct
+        result = "Correct!" if is_correct else "Incorrect!"
+        result_class = "chat-right-correct" if is_correct else "chat-right-incorrect"
+
+        return JsonResponse({
+            'result': result,
+            'result_class': result_class,
+            'is_correct': is_correct
+        })
+
+    else:
+        questions = ListenAndRespond.objects.all()
+        return render(request, 'soalchat.html', {'questions': questions})
 
 # Fungsi lain tetap sama
 
@@ -1038,7 +1135,7 @@ def wysiwyag(request):
 
 
 def write_about_photo_view(request):
-    image = WriteAboutThePhoto.objects.get(pk=2)
+    image = WriteAboutThePhoto.objects.get(pk=1)
     return render(request, 'kuis1.html', {'image':image})
 
 from django.shortcuts import render, get_object_or_404
@@ -1058,8 +1155,8 @@ def interactive_listening(request):
 
 def complete_the_sentence_view(request):
     # Ambil data dari database
-    task_id = 2
-    interactive_reading = InteractiveReading.objects.get(task=task_id)  # Sesuaikan dengan ID yang benar
+    reading_id = 1
+    interactive_reading = InteractiveReading.objects.get(interactive_reading_id=reading_id)  # Sesuaikan dengan ID yang benar
 
     # Proses paragraf menjadi daftar kata
     paragraf = interactive_reading.paragraf.split()
@@ -1097,20 +1194,22 @@ def complete_the_sentence_view(request):
     # image = Image.objects.get(pk=8)
     # return render(request, 'kuis1.html', {'instructions': instructions, 'image': image})
     
-def complete_passage_view(request):
-    task_id = 16536  # Ganti dengan ID tugas yang sesuai
-    interactive_reading = get_object_or_404(InteractiveReading, task=task_id)
-    paragraf_parts = interactive_reading.paragraf.split("[GAP]")
+# def complete_passage_view(request):
+#     reading_id = 16536  # Ganti dengan ID tugas yang sesuai
+#     interactive_reading = get_object_or_404(InteractiveReading, interactive_reading_id=reading_id)
+#     paragraf_parts = interactive_reading.paragraf.split("[GAP]")
     
-    context = {
-        'interactive_reading': interactive_reading,
-        'paragraf_parts': paragraf_parts,
-    }
-    return render(request, 'completepassage.html', context)
+#     context = {
+#         'interactive_reading': interactive_reading,
+#         'paragraf_parts': paragraf_parts,
+#     }
+#     return render(request, 'completepassage.html', context)
 
 from .models import CompleteThePassage
+
 def complete_the_passage_view(request):
-    complete_passage = get_object_or_404(CompleteThePassage, interactive_reading__task=16536)  # Mengambil kuis dengan task=1
+    reading_complete_id = 5
+    complete_passage = get_object_or_404(CompleteThePassage, interactive_reading_id=reading_complete_id)  
 
     if request.method == 'POST':
         selected_option = request.POST.get('option')
@@ -1141,9 +1240,9 @@ from django.http import JsonResponse
 from .models import InteractiveReading
 
 def title_passage_view(request):
-    task_id = 16536  # Ganti dengan ID tugas yang sesuai
+    reading_id = 5  # Ganti dengan ID tugas yang sesuai
     try:
-        interactive_reading = InteractiveReading.objects.get(task=task_id)
+        interactive_reading = InteractiveReading.objects.get(interactive_reading_id=reading_id)
         passages = CompleteThePassage.objects.filter(interactive_reading=interactive_reading)
         paragraf_parts = interactive_reading.paragraf.split('\n')
 
@@ -1162,8 +1261,8 @@ def title_passage_view(request):
 # from .models import IdentifyIdea
 
 def identify_idea_view(request):
-    task_id = 16536  # Ganti dengan ID tugas yang sesuai
-    interactive_reading = get_object_or_404(InteractiveReading, task=task_id)
+    reading_id = 4 # Ganti dengan ID tugas yang sesuai
+    interactive_reading = get_object_or_404(InteractiveReading, interactive_reading_id=reading_id)
     passages = CompleteThePassage.objects.filter(interactive_reading=interactive_reading)
     
     paragraf_parts = interactive_reading.paragraf.split('\n')
@@ -1179,8 +1278,8 @@ from django.http import JsonResponse
 from .models import InteractiveReading, HighlightAnswer
 
 def highlight_reading_view(request):
-    task_id = 16536  # Ganti dengan logika untuk mendapatkan ID tugas yang sesuai
-    interactive_reading = get_object_or_404(InteractiveReading, task=task_id)
+    reading_id = 3  # Ganti dengan logika untuk mendapatkan ID tugas yang sesuai
+    interactive_reading = get_object_or_404(InteractiveReading, interactive_reading_id=reading_id)
     
     paragraphs = interactive_reading.paragraf.split('\n')
 
@@ -1211,11 +1310,6 @@ def kuis3prepare (request):
     return render(request, 'kuis1.html', {'instructions': instructions, 'image': image})
 
 
-def kuis2farell(request):
-    instructions = Instruction.objects.get(pk=2)
-    return render(request, 'kuis2farell.html', {'instructions': instructions})
-
-
 def kuis3prepare(request):
     instructions = Instruction.objects.get(pk=6)
     image = SpeakAboutThePhoto.objects.get(pk=1)
@@ -1241,10 +1335,10 @@ def kuis5prepare(request):
 def summarize_the_conversation_view(request):
     return render(request, 'kuis2.html')
 def speak_about_photo_prepare_view (request): 
-    satp = SpeakAboutThePhoto.objects.get(pk=2)
+    satp = SpeakAboutThePhoto.objects.get(pk=1)
     return render(request, 'kuis3prepare.html', {'image': satp})
 def speak_about_photo_view (request):
-    satp = SpeakAboutThePhoto.objects.get(pk=2)
+    satp = SpeakAboutThePhoto.objects.get(pk=1)
     return render(request, 'kuis3.html', {'image': satp, 'sample': satp})
 def listen_then_speak_prepare_view (request): 
     lts = ListenThenSpeak.objects.get(pk=1)
@@ -1264,15 +1358,139 @@ def speaking_sample_prepare_view (request):
 def speaking_sample_view (request):
     ss = SpeakingSample.objects.get(pk=1)
     return render(request, 'kuis6.html', {'topics': ss, 'sample': ss})
-def read_and_select_view(request):
-    ras = ReadAndSelect.objects.get(pk=1)
-    return render(request, 'kuis7.html', {'word': ras})
-def listen_and_type_view (request): 
-    lat = ListenAndType.objects.get(pk=3)
-    return render(request, 'kuis8.html', {'audio': lat, 'answer': lat})
 def writing_sample_view (request): 
     ws = WritingSample.objects.get(pk=1)
     return render(request, 'kuis9.html', {'topics': ws})
-def read_aloud_view (request): 
-    ra = ReadAloud.objects.get(pk=1)
-    return render(request, 'kuis10.html', {'statement': ra, 'sample': ra})
+
+from .models import InteractiveWriting
+ 
+def interactive_writing(request):
+    iw = InteractiveWriting.objects.get(pk=1)
+    return render(request, 'interactive_writing.html', {'topic1': iw, 'topic2': iw})
+
+from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
+from django.shortcuts import render, redirect
+from django.urls import reverse
+from .models import ReadAndSelect
+
+def read_aloud_view(request):
+    questions = ReadAloud.objects.all().order_by('read_aloud_id')
+    paginator = Paginator(questions, 1)
+
+    # Reset page number if 'reset' parameter is in GET request
+    if 'reset' in request.GET:
+        request.session['page'] = 1
+
+    # Get page number from session or start from the first page
+    page_number = request.session.get('page', 1)
+
+    try:
+        questions_page = paginator.page(page_number)
+    except PageNotAnInteger:
+        questions_page = paginator.page(1)
+    except EmptyPage:
+        return redirect('app:read_and_complete')  # Redirect to the next view if no more questions
+
+    if request.method == 'POST':
+        # Handle the form submission logic if needed
+        next_page_number = questions_page.next_page_number() if questions_page.has_next() else None
+
+        if next_page_number:
+            request.session['page'] = next_page_number
+            return redirect('app:read_aloud_view')
+        else:
+            return redirect('app:read_and_complete')  # Redirect to the next view if no more questions
+
+    request.session['page'] = page_number
+
+    context = {
+        'questions_page': questions_page,
+    }
+
+    return render(request, 'kuis10.html', context)
+
+
+def listen_and_type_view(request):
+    questions = ListenAndType.objects.all().order_by('listen_and_type_id')  # Mengurutkan berdasarkan 'listen_and_type_id'
+    print(f"Total questions: {questions.count()}")  # Debugging line
+
+    paginator = Paginator(questions, 1)
+
+    if 'reset' in request.GET:
+        request.session['page'] = 1
+
+    page_number = request.session.get('page', 1)
+    try:
+        questions_page = paginator.page(page_number)
+        print(f"Page number: {page_number}, Questions on page: {questions_page.object_list.count()}")  # Debugging line
+    except PageNotAnInteger:
+        questions_page = paginator.page(1)
+    except EmptyPage:
+        request.session['page'] = 1
+        return redirect('app:listen_and_type_view')  # Mengarahkan kembali ke halaman pertama jika halaman kosong
+
+    if request.method == 'POST':
+        if 'answer' in request.POST:
+            answer = request.POST.get('answer')
+            next_page_number = questions_page.next_page_number() if questions_page.has_next() else None
+            if next_page_number:
+                request.session['page'] = next_page_number
+                return redirect('app:listen_and_type_view')
+            else:
+                return redirect('app:read_aloud_view')
+
+    context = {
+        'questions_page': questions_page,
+    }
+
+    return render(request, 'kuis8.html', context)
+
+
+def read_and_select_view(request):
+    questions_read = ReadAndSelect.objects.all().order_by('read_and_select_id') 
+    paginator = Paginator(questions_read, 1)
+
+    # Reset page number if 'reset' parameter is in GET request
+    if 'reset' in request.GET:
+        request.session['page'] = 1
+
+    # Get page number from session or start from the first page
+    page_number = request.session.get('page', 1)
+
+    try:
+        questions_page = paginator.page(page_number)
+    except PageNotAnInteger:
+        questions_page = paginator.page(1)
+    except EmptyPage:
+        return redirect('app:find_session')  # If no more questions, proceed to listen_and_type
+
+    if request.method == 'POST':
+        if 'answer' in request.POST:
+            # Save user's answer if needed
+            answer = request.POST.get('answer')
+            # Logic to save answer (if needed)
+
+            # Determine the next page
+            next_page_number = questions_page.next_page_number() if questions_page.has_next() else None
+
+            if next_page_number:
+                request.session['page'] = next_page_number
+                return redirect('app:read_and_select_view')
+            else:
+                return redirect('app:find_session')  # If no more questions, proceed to listen_and_type
+
+    # Save the page number in the session
+    request.session['page'] = page_number
+
+    context = {
+        'questions_page': questions_page,
+    }
+
+    return render(request, 'kuis7.html', context)
+
+
+
+
+
+
+

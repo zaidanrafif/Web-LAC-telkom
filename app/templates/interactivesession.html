@@ -13,15 +13,15 @@
             min-height: 80vh;
         }
         .container {
-            width: 105%;
-            max-width: 1200px; /* Sesuaikan dengan lebar maksimum yang diinginkan */
-            margin: 20px auto; /* Posisikan tengah dengan margin atas 20px */
-            padding: 30px;
             background-color: #ffffff;
             border-radius: 8px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            position: relative;
+            width: 95%;
+            max-width: 1200px;
+            padding: 30px;
+            margin-top: 20px;
             min-height: 80vh;
+            position: relative;
         }
         .centered-text {
             color: blue;
@@ -47,52 +47,50 @@
             margin: 20px 0;
         }
         .continue-button {
-            background-color: blue;
+            background-color: #007bff;
             color: white;
             border: none;
             padding: 10px 20px;
             font-size: 16px;
             cursor: pointer;
             border-radius: 5px;
-            margin-top: auto; /* Geser ke pojok kanan bawah */
-            margin-left: auto; /* Geser ke pojok kanan bawah */
-            display: block; /* Agar button tetap satu baris dengan content */
+            margin-top: auto;
+            margin-left: auto;
+            display: block;
         }
         .continue-button:hover {
-            background-color: darkblue;
+            background-color: #0056b3;
         }
         .quit-button {
             position: absolute;
-            top: 10px; /* Adjusted from 20px to 10px */
+            top: 10px;
             right: 20px;
             background-color: white;
             color: black;
             border: 1px solid #ccc;
-            padding: 5px 10px; /* Diperkecil paddingnya */
-            font-size: 14px; /* Diperkecil ukurannya */
+            padding: 5px 10px;
+            font-size: 14px;
             cursor: pointer;
             border-radius: 5px;
             z-index: 1;
         }
         .progress-container {
             width: 100%;
-            max-width: 95%; /* Adjust width as needed */
             background-color: #e0e0e0;
-            height: 10px; /* Adjust height as needed */
+            height: 5px;
             border-radius: 5px;
             overflow: hidden;
-            margin: 50px 0 10px; /* Diberi sedikit margin atas */
+            margin: 50px 0 10px;
             position: relative;
-            z-index: 0; /* Lower z-index for progress bar */
         }
         .progress-bar {
-            width: 50%; /* You can set the progress percentage here */
+            width: 50%;
             height: 100%;
-            background-color: orange;
+            background-color: #ffc107;
         }
         .timer {
             position: absolute;
-            top: 10px; /* Adjusted from 20px to 10px */
+            top: 10px;
             left: 20px;
             font-size: 24px;
             font-weight: bold;
@@ -122,7 +120,7 @@
                 This section will have 1 reading passage. You will have 7 or 8 minutes to answer 6 questions.
             </p>
             <div class="separator"></div>
-            <a href= "{% url 'app:complete_the_sentence_view' %} " class="continue-button">Continue</a>
+            <a href="{% url 'app:complete_the_sentence_view' %}" class="continue-button">Continue</a>
         </div>
     </div>
 </div><!-- COL-END -->

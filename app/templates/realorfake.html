@@ -1,0 +1,136 @@
+{% load static %}
+{% include 'components/layouts/styles.html' %}
+{% block styles %}
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 95%;
+            max-width: 1200px;
+            padding: 30px;
+            margin-top: 20px;
+            min-height: 80vh;
+            position: relative;
+        }
+        .centered-text {
+            color: blue;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .centered-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            position: relative;
+        }
+        .description-text {
+            text-align: center;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        .separator {
+            border-top: 1px solid #ccc;
+            margin: 20px 0;
+        }
+        .continue-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: auto;
+            margin-left: auto;
+            display: block;
+        }
+        .continue-button:hover {
+            background-color: #0056b3;
+        }
+        .quit-button {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            background-color: white;
+            color: black;
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 5px;
+            z-index: 1;
+        }
+        .progress-container {
+            width: 100%;
+            background-color: #e0e0e0;
+            height: 5px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 50px 0 10px;
+            position: relative;
+        }
+        .progress-bar {
+            width: 50%;
+            height: 100%;
+            background-color: #ffc107;
+        }
+        .timer {
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            z-index: 1;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+<div class="col-md-12">
+    <div class="container">
+        <div class="card-header border-bottom">
+        </div>
+        <div class="card-body centered-image">
+            <button class="quit-button">Quit Test</button>
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+            <div class="timer">0:12</div>
+            <div class="centered-text">Real or fake?</div>
+            <img src="{% static 'assets/images/media/interactivesession.png' %}" alt="counter-image" class="wd-5000 ht-5000">
+            <div class="mt-4 text-white p-3 br-5">
+                <span id="timer-countinbetween1" class="text-26 mb-0"></span>
+            </div>
+            <p class="description-text">
+                In this section, you will see a word on the screen. You will have 5 seconds to decide if the word is a real word in English. There will be 10-20 words in this section.
+            </p>
+            <div class="separator"></div>
+            <a href="{% url 'app:read_and_select_view' %}" class="continue-button">Continue</a>
+        </div>
+    </div>
+</div><!-- COL-END -->
+{% endblock %}
+
+{% block scripts %}
+    <!-- INTERNAL ion.rangeSlider.min js -->
+    <script src="{% static 'assets/plugins/ion-rangeslider/js/ion.rangeSlider.min.js' %}"></script>
+    <script src="{% static 'assets/js/rangeslider.js' %}"></script>
+
+    <!-- THEMECOLORS JS -->
+    <script src="{% static 'assets/js/themeColors.js' %}"></script>
+{% endblock %}

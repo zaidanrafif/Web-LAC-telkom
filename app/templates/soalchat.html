@@ -1,5 +1,5 @@
-{% include 'components/layouts/styles.html' %} {% load static %}
-<!-- Any additional stylesheets can be included here -->
+{% include 'components/layouts/styles.html' %} 
+{% load static %}
 <style>
   .timer {
     padding-bottom: 20px;
@@ -87,8 +87,15 @@
   }
 
   .chat-right {
-    background-color: #d4edda;
     align-self: flex-end;
+  }
+
+  .chat-right.correct {
+    background-color: #d4edda;
+  }
+
+  .chat-right.incorrect {
+    background-color: #f8d7da;
   }
 
   .chat-container {
@@ -120,121 +127,49 @@
       <div class="timer">
         <h5>
           <strong>7.30</strong>
-          <a href="javascript:void(0)" class="btn btn-outline-light"
-            ><strong>Quit Test</strong></a
-          >
+          <a href="javascript:void(0)" class="btn btn-outline-light"><strong>Quit Test</strong></a>
         </h5>
       </div>
 
       <div class="storage-percent">
         <div class="progress fileprogress h-auto ps-0 shadow1">
-          <span
-            class="progress-bar progress-bar-xs wd-15p received"
-            role="progressbar"
-            aria-valuenow="25"
-            aria-valuemin="0"
-            aria-valuemax="100"
-          ></span>
+          <span class="progress-bar progress-bar-xs wd-15p received" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></span>
         </div>
         <br />
         <div class="d-flex flex-row">
           <div>
-            <img
-              alt="Buku"
-              class="gambar-buku"
-              src="{% static 'assets/images/photos/bapak.png' %}"
-              style="width: 70%; margin-left: 15%"
-            />
+            <img alt="Buku" class="gambar-buku" src="{% static 'assets/images/photos/bapak.png' %}" style="width: 70%; margin-left: 15%" />
           </div>
           <div style="text-align: center">
-            <strong
-              >You will participate in a conversation about the scenario
-              below.</strong
-            >
+            <strong>You will participate in a conversation about the scenario below.</strong>
             <br />
-            <p>
-              You are a student in an Introduction to Psychology class. You have
-              several papers due at the same time, so you approach your
-              professor after class to ask for an extension.
-            </p>
+            <p>You are a student in an Introduction to Psychology class. You have several papers due at the same time, so you approach your professor after class to ask for an extension.</p>
             <hr />
             <div class="chat-container" id="chat-container">
-              <div class="audio-section" id="audio-section">
-                <img
-                  src="{% static 'assets/images/photos/bapak-2.png' %}"
-                  alt="Audio Icon"
-                  style="width: 50px"
-                />
+              {% for question in questions %}
+              <div class="audio-section" id="audio-section-{{ forloop.counter }}">
+                <img src="{% static 'assets/images/photos/bapak-2.png' %}" alt="Audio Icon" style="width: 50px" />
                 <div>
-                  <p class="audio-text" id="audio-text">
-                    Listen closely! You can only play the audio clips once.
-                  </p>
-                  <audio id="audio" controls>
-                    <source
-                      src="{% static 'assets/music/bapak.mp3' %}"
-                      type="audio/mp3"
-                    />
+                  <p class="audio-text" id="audio-text-{{ forloop.counter }}">Listen closely! You can only play the audio clips once.</p>
+                  <audio id="audio-{{ forloop.counter }}" controls>
+                    <source src="{{ question.audio.url }}" type="audio/mp3" />
                     Your browser does not support the audio element.
                   </audio>
                 </div>
               </div>
-            </div>
-            <div
-              class="question-section"
-              id="question-section"
-              style="text-align: left"
-            >
-              <p class="question">
-                Question 1 of 5<br />Select the best response.
-              </p>
-              <label class="option"
-                ><input
-                  type="radio"
-                  name="option"
-                  value="Hi, Professor. I'm in your Irish language class. I have a question about our next assignment."
-                />
-                Hi, Professor. I'm in your Irish language class. I have a
-                question about our next assignment.</label
-              >
-              <label class="option"
-                ><input
-                  type="radio"
-                  name="option"
-                  value="Hi, Professor. I'm in your East Asian History class. I have a question about the lecture yesterday."
-                />
-                Hi, Professor. I'm in your East Asian History class. I have a
-                question about the lecture yesterday.</label
-              >
-              <label class="option"
-                ><input
-                  type="radio"
-                  name="option"
-                  value="Hi Professor, I'm in your Humanities Research class. I had a question about my research project."
-                />
-                Hi Professor, I'm in your Humanities Research class. I had a
-                question about my research project.</label
-              >
-              <label class="option"
-                ><input
-                  type="radio"
-                  name="option"
-                  value="Hi, Professor. I wanted to talk to you about the research paper."
-                />
-                Hi, Professor. I wanted to talk to you about the research
-                paper.</label
-              >
-              <label class="option"
-                ><input
-                  type="radio"
-                  name="option"
-                  value="Yes, I'm in your Environmental Engineering course. I missed the announcement you made in class today."
-                />
-                Yes, I'm in your Environmental Engineering course. I missed the
-                announcement you made in class today.</label
-              >
-              <button class="btn btn-primary next-button" id="next-button">
-                Next
-              </button>
+              <div class="question-section" id="question-section-{{ forloop.counter }}" style="text-align: left;">
+                <p class="question">
+                  Select the best response.
+                </p>
+                {% for option in question.options.all %}
+                <label class="option">
+                  <input type="radio" name="option-{{ forloop.parentloop.counter }}" value="{{ option.id }}" data-correct="{{ option.is_correct }}" />
+                  {{ option.text }}
+                </label>
+                {% endfor %}
+                <button class="btn btn-primary next-button" id="next-button-{{ forloop.counter }}">Next</button>
+              </div>
+              {% endfor %}
             </div>
           </div>
         </div>
@@ -244,146 +179,90 @@
   <!-- END CARD EXAMPLE -->
 </div>
 <!-- MAIN-CONTENT END -->
-{% endblock %} {% block scripts %}
-<!--- TABS JS -->
-<script src="{% static 'assets/plugins/tabs/jquery.multipurpose_tabcontent.js' %}"></script>
-<script src="{% static 'assets/plugins/tabs/tab-content.js' %}"></script>
-
-<!-- Internal Chat js-->
-<script src="{% static 'assets/js/chat.js' %}"></script>
-
-<!-- THEMECOLORS JS -->
-<script src="{% static 'assets/js/themeColors.js' %}"></script>
-
+{% endblock %} 
+{% block scripts %}
 <script>
-  const questions = [
-    {
-      question: "Question 1 of 5. Select the best response.",
-      options: [
-        "Hi, Professor. I'm in your Irish language class. I have a question about our next assignment.",
-        "Hi, Professor. I'm in your East Asian History class. I have a question about the lecture yesterday.",
-        "Hi Professor, I'm in your Humanities Research class. I had a question about my research project.",
-        "Hi, Professor. I wanted to talk to you about the research paper.",
-        "Yes, I'm in your Environmental Engineering course. I missed the announcement you made in class today.",
-      ],
-      audio: "{% static 'assets/music/bapak.mp3' %}",
-    },
-    {
-      question: "Question 2 of 5. Select the best response.",
-      options: [
-        "Option 1 for question 2.",
-        "Option 2 for question 2.",
-        "Option 3 for question 2.",
-        "Option 4 for question 2.",
-        "Option 5 for question 2.",
-      ],
-      audio: "{% static 'assets/music/sample2.mp3' %}",
-    },
-    {
-      question: "Question 3 of 5. Select the best response.",
-      options: [
-        "Option 1 for question 3.",
-        "Option 2 for question 3.",
-        "Option 3 for question 3.",
-        "Option 4 for question 3.",
-        "Option 5 for question 3.",
-      ],
-      audio: "{% static 'assets/music/sample3.mp3' %}",
-    },
-    {
-      question: "Question 4 of 5. Select the best response.",
-      options: [
-        "Option 1 for question 4.",
-        "Option 2 for question 4.",
-        "Option 3 for question 4.",
-        "Option 4 for question 4.",
-        "Option 5 for question 4.",
-      ],
-      audio: "{% static 'assets/music/sample4.mp3' %}",
-    },
-    {
-      question: "Question 5 of 5. Select the best response.",
-      options: [
-        "Option 1 for question 5.",
-        "Option 2 for question 5.",
-        "Option 3 for question 5.",
-        "Option 4 for question 5.",
-        "Option 5 for question 5.",
-      ],
-      audio: "{% static 'assets/music/sample5.mp3' %}",
-    },
-  ];
+  let currentQuestionIndex = 1;
+  const totalQuestions = {{ questions|length }};
 
-  let currentQuestionIndex = 0;
-
-  function loadQuestion() {
-    const questionData = questions[currentQuestionIndex];
-    document.querySelector(".question").textContent = questionData.question;
-    const optionsContainer = document.querySelector(".question-section");
-    optionsContainer.querySelectorAll(".option").forEach((option, index) => {
-      option.querySelector("input").value = questionData.options[index];
-      option.querySelector("label").textContent = questionData.options[index];
+  function showAudio(index) {
+    document.querySelectorAll('.audio-section').forEach((section, i) => {
+      section.style.display = (i + 1) === index ? 'flex' : 'none';
     });
-    document.getElementById("audio").querySelector("source").src =
-      questionData.audio;
-    document.getElementById("audio").load();
   }
 
-  document.getElementById("audio").addEventListener("ended", function () {
-    document.getElementById("question-section").style.display = "block";
+  function showQuestion(index) {
+    document.querySelectorAll('.question-section').forEach((section, i) => {
+      section.style.display = (i + 1) === index ? 'block' : 'none';
+    });
+  }
+
+  document.querySelectorAll('audio').forEach((audio, index) => {
+    audio.addEventListener('ended', () => {
+      showQuestion(index + 1);
+    });
   });
 
-  document.getElementById("next-button").addEventListener("click", function () {
-    const selectedOption = document.querySelector(
-      'input[name="option"]:checked'
-    );
-    if (selectedOption) {
-      const chatContainer = document.getElementById("chat-container");
-      const audioSection = document.getElementById("audio-section");
-      const audioText = document.getElementById("audio-text");
-      const audio = document.getElementById("audio");
-      const questionSection = document.getElementById("question-section");
+  document.querySelectorAll('.next-button').forEach((button, index) => {
+    button.addEventListener('click', () => {
+      const selectedOption = document.querySelector(
+        `input[name="option-${index + 1}"]:checked`
+      );
+      if (selectedOption) {
+        const chatContainer = document.getElementById('chat-container');
+        const audioSection = document.getElementById(`audio-section-${index + 1}`);
+        const questionSection = document.getElementById(`question-section-${index + 1}`);
 
-      // Add chat bubbles
-      const professorBubble = document.createElement("div");
-      professorBubble.className = "chat-bubble chat-left";
-      professorBubble.textContent = "Hi! How can I help you?";
-      chatContainer.insertBefore(professorBubble, audioSection);
+        fetch("{% url 'app:soalchat' %}", {
+          method: "POST",
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRFToken': '{{ csrf_token }}'
+          },
+          body: new URLSearchParams({
+            'question_id': '{{ question.id }}',
+            'selected_option': selectedOption.value
+          })
+        })
+        .then(response => response.json())
+        .then(data => {
+          const professorBubble = document.createElement('div');
+          professorBubble.className = 'chat-bubble chat-left';
+          professorBubble.textContent = 'hi';
+          chatContainer.insertBefore(professorBubble, audioSection);
 
-      const studentBubble = document.createElement("div");
-      studentBubble.className = "chat-bubble chat-right";
-      studentBubble.textContent = selectedOption.value;
-      chatContainer.insertBefore(studentBubble, audioSection);
+          const studentBubble = document.createElement('div');
+          studentBubble.className = `chat-bubble chat-right ${data.result_class}`;
+          studentBubble.textContent = selectedOption.value;
+          chatContainer.insertBefore(studentBubble, audioSection);
 
-      // Hide question section
-      questionSection.style.display = "none";
+          questionSection.style.display = 'none';
 
-      // Move to the next question
-      currentQuestionIndex++;
-      if (currentQuestionIndex < questions.length) {
-        loadQuestion();
+          currentQuestionIndex++;
+          if (currentQuestionIndex <= totalQuestions) {
+            showAudio(currentQuestionIndex);
+          } else {
+            const taskCompleteText = document.createElement('div');
+            taskCompleteText.className = 'task-complete';
+            taskCompleteText.textContent = 'Task Complete';
+            chatContainer.appendChild(taskCompleteText);
+
+            const nextPageButton = document.createElement('button');
+            nextPageButton.className = 'btn btn-primary next-page-button';
+            nextPageButton.textContent = 'NEXT';
+            nextPageButton.addEventListener('click', function () {
+              window.location.href = "{% url 'app:summarize_the_conversation' %}";
+            });
+            chatContainer.appendChild(nextPageButton);
+          }
+        })
+        .catch(error => console.error('Error:', error));
       } else {
-        audioText.textContent = "End of test.";
-        const taskCompleteText = document.createElement("div");
-        taskCompleteText.className = "task-complete";
-        taskCompleteText.textContent = "Task Complete";
-        chatContainer.appendChild(taskCompleteText);
-
-        const nextPageButton = document.createElement("button");
-        nextPageButton.className = "btn btn-primary next-page-button";
-        nextPageButton.textContent = "NEXT";
-        nextPageButton.addEventListener("click", function () {
-          window.location.href = "summarize_the_conversation";
-        });
-        chatContainer.appendChild(nextPageButton);
-
-        document.getElementById("audio-section").style.display = "none";
-        document.getElementById("next-button").style.display = "none";
+        alert("Please select an option before proceeding.");
       }
-    }
+    });
   });
 
-  // Load the first question
-  loadQuestion();
+  showAudio(1);
 </script>
 {% endblock %}

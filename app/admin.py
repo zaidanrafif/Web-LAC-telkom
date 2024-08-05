@@ -70,13 +70,22 @@ class ListenAndRespondAdmin(admin.ModelAdmin):
 
 admin.site.register(ListenAndRespond, ListenAndRespondAdmin)
 
+# from .models import QuestionAudio
+
+# @admin.register(QuestionAudio)
+# class QuestionAdmin(admin.ModelAdmin):
+#     list_display = ['audio', 'response_text']
+#     search_fields = ['response_text']
+
 from . import models
 from . models import Question
 from .models import User, Quiz  # Answer
 from .models import FillTheBlanks
+from .models import InteractiveWriting
 # Register your models here.
 
 admin.site.register(Question)
+admin.site.register(InteractiveWriting)
 # admin.site.register(Passage)
 # admin.site.register(VoiceNote)
 # admin.site.register(Question2)

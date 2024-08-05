@@ -1,0 +1,257 @@
+{% include 'components/layouts/styles.html' %}
+{% load static %}
+
+{% block styles %}
+    <!-- Any additional stylesheets can be included here -->
+    <style>
+        .card {
+            width: 80%;
+            margin: auto; /* Mengatur card ke tengah */
+        }
+
+        .d-flex {
+            display: flex;
+            gap: 20px; /* Jarak antara kolom */
+        }
+
+        .card-body-soal1, .card-body-soal2 {
+            flex: 1; /* Membuat kedua div memiliki lebar yang sama */
+            display: flex;
+            flex-direction: column; /* Mengatur konten dalam kolom */
+            background-color: #ffffff; /* Warna putih */
+            padding: 15px; /* Padding untuk memisahkan konten dari tepi */
+            border-radius: 5px; /* Membuat sudut card membulat */
+            min-height: 400px; /* Menetapkan tinggi minimum untuk memastikan keseragaman */
+            box-sizing: border-box; /* Memastikan padding dan border dihitung dalam tinggi dan lebar */
+        }
+
+        .card-body-soal1 {
+            margin-right: 25px; /* Jarak antara card-body-soal dan card-body-soal2 */
+        }
+
+        .card-body-soal2 {
+            opacity: 0.5; /* Mengurangi opacity untuk tampak disabled */
+            pointer-events: none; /* Menonaktifkan interaksi mouse */
+            cursor: not-allowed; /* Mengganti cursor untuk indikasi non-klik */
+            color: #ccc; /* Mengubah warna teks */
+        }
+
+        .form-control {
+            width: 100%; /* Memastikan textarea mengisi lebar penuh dari kontainernya */
+            box-sizing: border-box; /* Menghitung padding dan border dalam lebar elemen */
+            flex: 1; /* Membuat textarea mengisi ruang yang tersisa di dalam container */
+            resize: none; /* Mencegah perubahan ukuran */
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Mengatur isi secara vertikal */
+            height: 100%; /* Membuat wrapper mengisi tinggi penuh dari kontainernya */
+        }
+
+        .input-jawab {
+            background-color: #eeeded;
+            padding: 10px; /* Ubah padding untuk menyesuaikan kebutuhan Anda */
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 100%;
+            height: 200px; /* Contoh tinggi elemen input */
+            box-sizing: border-box;
+        }
+
+        .card-body-soal2 .label {
+            border: 1px solid #ccc;
+        }
+
+        .text-placeholder {
+            color: #aaa; /* Warna untuk teks bayangan */
+            font-style: italic; /* Gaya huruf untuk teks bayangan */
+        }
+
+        .btn-quit {
+            background-color: white; /* Warna latar putih */
+            color: gray; /* Warna teks abu-abu */
+            border: 1px solid #ccc; /* Border untuk tombol */
+            padding: 0.25rem 0.5rem; /* Padding untuk tombol */
+            font-size: 0.75rem; /* Ukuran font */
+        }
+
+        .btn-quit:hover {
+            background-color: #f8f9fa; /* Warna latar saat hover */
+            color: darkgray; /* Warna teks saat hover */
+        }
+
+        /* Penyesuaian tambahan jika diperlukan */
+        .mb-5 {
+            margin-bottom: 0.5rem !important; /* Mengurangi margin bawah pada h5 */
+        }
+
+        /* New class for button alignment */
+        .btn-container {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-container .btn {
+            margin-left: auto; /* This will push the button to the right */
+        }
+
+        /* Adjust margin of flex container */
+        .d-flex.flex-row {
+            padding-left: 10px; /* Menambahkan padding di kiri */
+            padding-right: 10px; /* Menambahkan padding di kanan */
+            justify-content: center; /* Mengatur elemen dalam flex container ke tengah */
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <!-- PAGE-HEADER END -->
+
+    <!-- MAIN-CONTENT -->
+    <div class="main-content">
+        <!-- CARD -->
+        <div class="card"style="margin-top:7%">
+            <div class="card-body d-flex align-items-center justify-content-between">
+                <div class="float-start">
+                    <h2 id="timer" class="card-title mb-1" style="font-size: 2rem;"><strong>5:00</strong></h2>
+                </div>
+                <div class="btn-list text-end">
+                    <a href='index' class="btn btn-outline-default">QUIT TEST</a>
+                </div>
+            </div>
+            <div class="container mt-2">
+                <div class="progress mb-2">
+                    <div id="progressBar" class="progress-bar bg-warning" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="storage-percent">
+                    <script>
+                        // Countdown timer logic
+                        let timerElement = document.getElementById('timer');
+                        let progressBarElement = document.getElementById('progressBar');
+                        let totalTime = 5 * 60 + 0; // Total time in seconds (5 minutes)
+                        let remainingTime = totalTime;
+                        let timerInterval;
+                    
+                        function updateTimer() {
+                            let minutes = Math.floor(remainingTime / 60);
+                            let seconds = remainingTime % 60;
+                            timerElement.textContent = minutes + ":" + (seconds < 10 ? '0' : '') + seconds;
+                    
+                            // Update progress bar
+                            let progressPercentage = (remainingTime / totalTime) * 100;
+                            progressBarElement.style.width = progressPercentage + '%';
+                            progressBarElement.setAttribute('aria-valuenow', progressPercentage);
+                    
+                            if (remainingTime > 0) {
+                                remainingTime--;
+                            } else {
+                                window.location.href = 'http://127.0.0.1:8000/speaking_session'; // Ganti dengan URL tujuan Anda
+                                clearInterval(timerInterval); // Hentikan interval timer
+                                return; // Menghentikan eksekusi fungsi setelah pengalihan
+                            }
+                        }
+                        updateTimer()
+                        timerInterval = setInterval(updateTimer, 1000);
+                    </script>
+                    <br>
+                    <div class="d-flex flex-row"> <!-- Menggunakan flexbox untuk mengatur row -->
+                        <div class="card-body-soal1">
+                            <strong>Write about the topic below for 5 minutes</strong><br><br>
+                            {{topic1.topic1}}
+                            <br><br>
+                            <textarea class="form-control mb-2" placeholder="Your response" rows="10" id="myTextarea" oninput="checkInput()"></textarea>
+                            <br><br>
+                        </div>
+                        <div class="card-body-soal2">
+                            <strong>Write about the topic below for 3 minutes</strong><br><br>
+                            {{topic2.topic2}}
+                            <br><br>
+                            <textarea class="form-control mb-2" placeholder="Your response" rows="10" id="myTextarea" oninput="checkInput()"></textarea>
+                            <br><br>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="btn-list text-end mt-3">
+                        <button type="button" class="btn btn-info mx-2" id="myButton" disabled>YOU CAN CONTINUE AFTER 3 MINUTES</button>
+                    </div>
+                    <script>
+                          var button1 = document.getElementById('myButton');
+                          var timeLeft1 = 3 * 60;
+                      
+                          var countdownTimer1 = setInterval(function() {
+                            if (timeLeft1 > 0) {
+                              timeLeft1 -= 1;
+                            } else {
+                              clearInterval(countdownTimer1);
+                              button1.innerHTML = 'NEXT';
+                              button1.disabled = false;
+                            }
+                          }, 1000);
+                      </script>
+                    <div class="hidden-content" id="nextQuestion">
+                        <div class="btn-list text-end mt-3">
+                            <button type="button" class="btn btn-info mx-2" id="myButton2" disabled>YOU CAN CONTINUE AFTER 1 MINUTES</button>
+                        </div>
+                        <script>
+                            document.getElementById("myButton2").addEventListener("click", function() {
+                                window.location.href = "speaking_session";
+                            });
+                        </script>
+                        </div>
+                            <style>
+                                .hidden-content {
+                                    display: none;
+                                }
+                            </style>
+                    </div>
+                    <script>
+                        function startTimer(duration) {
+                            totalTime = duration;
+                            remainingTime = totalTime;
+                            updateTimer(); // Initialize the timer display
+                            clearInterval(timerInterval); // Clear any existing timer
+                            timerInterval = setInterval(updateTimer, 1000); // Start the new timer
+                        }
+                    </script>
+                    <script>
+                        document.getElementById("myButton").addEventListener("click", function() {
+                            startTimer(3 * 60); // Update timer to 3 minutes
+                            const cardBodySoal1 = document.querySelector('.card-body-soal1');
+                            cardBodySoal1.style.opacity = '0.5';
+                            cardBodySoal1.style.pointerEvents = 'none';
+                            cardBodySoal1.style.cursor = 'not allowed';
+                            cardBodySoal1.style.color = '#ccc';
+                            const cardBodySoal2 = document.querySelector('.card-body-soal2');
+                            cardBodySoal2.style.opacity = '1';
+                            cardBodySoal2.style.pointerEvents = 'auto';
+                            cardBodySoal2.style.cursor = 'default';
+                            cardBodySoal2.style.color = 'inherit';
+                            const myButton = document.getElementById("myButton");
+                            myButton.style.display = "none"; // Sembunyikan tombol "NEXT"
+                            const nextQuestion = document.getElementById("nextQuestion");
+            				nextQuestion.style.display = "block"; // Tampilkan konten
+                            var button2 = document.getElementById('myButton2');
+                              var timeLeft2 = 1 * 60;
+                          
+                              var countdownTimer2 = setInterval(function() {
+                                if (timeLeft2 > 0) {
+                                  timeLeft2 -= 1;
+                                } else {
+                                  clearInterval(countdownTimer2);
+                                  button2.innerHTML = 'NEXT';
+                                  button2.disabled = false;
+                                }
+                              }, 1000);
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+        <!-- END CARD EXAMPLE -->
+    </div>
+    <!-- MAIN-CONTENT END -->
+{% endblock %}

@@ -42,6 +42,11 @@
     line-height: 20px;
     font-size: 10px;
   }
+  .next-button-container {
+    display: flex;
+    justify-content: flex-end; /* Memposisikan ke kanan */
+    padding: 20px; /* Atur padding jika diperlukan */
+  }
 </style>
 {% block content %}
 
@@ -506,19 +511,20 @@
             </div>
           </div>
         </div>
-      </div>
-      <form class="timer" action="{% url 'app:summarize' %}">
-        <a href="interactive_session" class="btn btn-default"
-          ><strong>Next</strong></a
-        >
-      </form>
-    </div>
+        <div class="next-button-container">
+          <form action="{% url 'app:interactive_session' %}" method="GET">
+            <button type="submit" class="btn btn-default">
+              <strong>Next</strong>
+            </button>
+          </form>
+        </div>
   </div>
   <!-- END CARD EXAMPLE -->
   {% endfor %}
 </div>
 <!-- MAIN-CONTENT END -->
-{% endblock %} {% block scripts %}
+{% endblock %} 
+{% block scripts %}
 <!--- TABS JS -->
 <script src="{% static 'assets/plugins/tabs/jquery.multipurpose_tabcontent.js' %}"></script>
 <script src="{% static 'assets/plugins/tabs/tab-content.js' %}"></script>

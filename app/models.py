@@ -277,20 +277,19 @@ class ListenAndType(models.Model):
     listen_and_type_id = models.AutoField(primary_key=True)
     question = models.ForeignKey(Question, on_delete=models.CASCADE)
     audiofile = models.FileField(upload_to='audio/')
-    answer = models.TextField()
 
-    def _str_(self):
+    def str(self):
         return f'ListenAndType {self.listen_and_type_id}'
 
 class InteractiveReading(models.Model):
-    task = models.IntegerField(verbose_name="Task", help_text="The level of the task")
+    interactive_reading_id = models.IntegerField(verbose_name="ID", help_text="The ID of interactive reading")
     paragraf = models.TextField(verbose_name="Paragraf", help_text="Paragraf yang mengandung gap")
     soal = models.CharField(max_length=100, verbose_name="Soal", help_text="Pertanyaan terkait paragraf")
-    question_type = models.CharField(max_length=50, verbose_name="Question Type", help_text="Tipe soal")
-    gap_number = models.IntegerField(verbose_name="Gap Number", help_text="Jumlah gap dalam paragraf")
+    # question_type = models.CharField(max_length=50, verbose_name="Question Type", help_text="Tipe soal")
+    # gap_number = models.IntegerField(verbose_name="Gap Number", help_text="Jumlah gap dalam paragraf")
 
     def __str__(self):
-        return f"InteractiveReading {self.task}"
+        return f"InteractiveReading {self.interactive_reading_id}"
     
 
 class GapWord(models.Model):
@@ -298,7 +297,7 @@ class GapWord(models.Model):
     gap_number = models.IntegerField(verbose_name="Gap Number", help_text="Nomor gap dalam paragraf")
 
     def __str__(self):
-        return f"Gap {self.gap_number} in InteractiveReading {self.interactive_reading.task}"
+        return f"Gap {self.gap_number} in InteractiveReading {self.interactive_reading.interactive_reading_id}"
 
 class GapOptionWord(models.Model):
     gap = models.ForeignKey(GapWord, related_name='options', on_delete=models.CASCADE)
@@ -306,7 +305,7 @@ class GapOptionWord(models.Model):
     is_correct = models.BooleanField(default=False, verbose_name="Is Correct", help_text="Apakah opsi ini benar")
 
     def __str__(self):
-        return f"Option for Gap {self.gap.gap_number} in InteractiveReading {self.gap.interactive_reading.task}"
+        return f"Option for Gap {self.gap.gap_number} in InteractiveReading {self.gap.interactive_reading.interactive_reading_id}"
 
 # class Answer(models.Model):
 #     gap = models.ForeignKey(GapWord, on_delete=models.CASCADE)
@@ -335,7 +334,7 @@ class CompleteThePassage(models.Model):
     correct_option = models.TextField(verbose_name="Correct Option", help_text="Jawaban yang benar")
 
     def __str__(self):
-        return f"CompleteThePassage {self.interactive_reading.task}"
+        return f"CompleteThePassage {self.interactive_reading.interactive_reading_id}"
     
     
 class HighlightAnswer(models.Model):
@@ -349,21 +348,15 @@ class HighlightAnswer(models.Model):
 class ReadAloud(models.Model):
     read_aloud_id = models.AutoField(primary_key=True)
     question = models.ForeignKey(Question, on_delete=models.CASCADE)
-    pertanyaan = models.TextField()
-    kuncijawaban = models.FileField(upload_to='audio/')
-    jawaban = models.FileField(upload_to='audio/')
-    
     statement = models.TextField()
-    sample = models.FileField(upload_to='sampleaudio/')
 
-    def _str_(self):
+    def str(self):
         return f'ReadAloud {self.read_aloud_id}'
 
 class SpeakAboutThePhoto(models.Model):
     speak_about_the_photo_id = models.AutoField(primary_key=True)
     question = models.ForeignKey(Question, on_delete=models.CASCADE)
     image_file = models.ImageField(upload_to='image/')
-    sample = models.FileField(upload_to='sampleaudio/')
 
     def str(self):
         return f'SpeakAboutThePhoto {self.speak_about_the_photo_id}'
@@ -373,7 +366,6 @@ class ReadThenSpeak(models.Model):
     question = models.ForeignKey(Question, on_delete=models.CASCADE)
     topic = models.TextField()
     question_list = models.JSONField()
-    sample = models.FileField(upload_to='sampleaudio/')
 
     def str(self):
         return f'ReadThenSpeak {self.read_then_speak_id}'
@@ -382,16 +374,14 @@ class ListenThenSpeak(models.Model):
     listen_then_speak_id = models.AutoField(primary_key=True)
     question = models.ForeignKey(Question, on_delete=models.CASCADE)
     audiofile = models.FileField(upload_to='audio/')
-    sample = models.FileField(upload_to='sampleaudio/')
     
-    def _str_(self):
+    def str(self):
         return f'ListenThenSpeak {self.listen_then_speak_id}'
 
 class SpeakingSample(models.Model):
     speaking_sample_id = models.AutoField(primary_key=True)
     question = models.ForeignKey(Question, on_delete=models.CASCADE)
     topic = models.TextField()
-    sample = models.FileField(upload_to='sampleaudio/')
 
     def str(self):
         return f'SpeakingSample {self.speaking_sample_id}'
@@ -417,7 +407,8 @@ class UserManager(BaseUserManager):
 
 
 class FillTheBlanks(models.Model):
-    fillid = models.IntegerField(verbose_name="fill the blanks ID", help_text="The ID of this question")
+    fill_in_the_blanks_id = models.AutoField(primary_key=True)
+    # fillid = models.IntegerField(verbose_name="fill the blanks ID", help_text="The ID of this question")
     soal_p1 = models.CharField(max_length=255)
     soal_p2 = models.CharField(max_length=255)
 
@@ -426,7 +417,8 @@ class FillTheBlanks(models.Model):
 
 
 class ReadandComplete(models.Model):
-    readid = models.IntegerField(verbose_name="read and complete ID", help_text="The ID of this question")
+    read_and_complete_id = models.AutoField(primary_key=True)
+    # readid = models.IntegerField(verbose_name="read and complete ID", help_text="The ID of this question")
     soal_p1 = models.CharField(max_length=255)
     soal_p2 = models.CharField(max_length=255)
     soal_p3 = models.CharField(max_length=255)
@@ -485,8 +477,10 @@ class WritingSample(models.Model):
 
 
 class ListenAndRespond(models.Model):
+    listenid = models.IntegerField(verbose_name="listen and respond ID", help_text="The ID of this question")
     audio = models.FileField(upload_to='audios/')
     question = models.CharField(max_length=255)
+    response_text = models.CharField(max_length=255, default="Hi! How can I help you?")
 
     def __str__(self):
         return self.question
@@ -498,3 +492,31 @@ class ResponseOption(models.Model):
 
     def __str__(self):
         return self.text
+    
+# class QuestionAudio(models.Model):
+#     audio = models.FileField(upload_to='audios/')
+#     response_text = models.CharField(max_length=255, blank=True, null=True)
+
+#     def __str__(self):
+#         return f"Question {self.id}"
+
+# from django.db import models
+
+# class ListenAndRespond(models.Model):
+#     audio = models.FileField(upload_to='audio/')
+#     question = models.CharField(max_length=255)
+#     option1 = models.CharField(max_length=255)
+#     option2 = models.CharField(max_length=255)
+#     option3 = models.CharField(max_length=255)
+#     option4 = models.CharField(max_length=255)
+#     option5 = models.CharField(max_length=255)
+#     correct_answer = models.IntegerField(choices=[
+#         (1, 'Option 1'),
+#         (2, 'Option 2'),
+#         (3, 'Option 3'),
+#         (4, 'Option 4'),
+#         (5, 'Option 5')
+#     ])
+
+#     def __str__(self):
+#         return self.question
