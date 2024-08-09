@@ -64,7 +64,7 @@ urlpatterns = [
     path('read_and_complete/', views.read_and_complete_view, name='read_and_complete'),
     # path('isikata2', views.isikata2, name='isikata2'),
     # path('isikata3', views.isikata3, name='isikata3'),
-    path('soalchat', views.soalchat, name='soalchat'),
+    path('listen_and_respond', views.listen_and_respond_view, name='listen_and_respond'),
 
     path('accordion', views.accordion, name='accordion'),
     path('alerts', views.alerts, name='alerts'),

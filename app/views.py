@@ -584,7 +584,7 @@ def read_and_complete_view(request):
 from django.http import HttpResponse
 from .models import ListenAndRespond, ResponseOption
 
-def soalchat(request):
+def listen_and_respond_view(request):
     if request.method == "POST":
         question_id = request.POST.get("question_id")
         selected_option_id = request.POST.get("selected_option")

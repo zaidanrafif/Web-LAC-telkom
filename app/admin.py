@@ -79,7 +79,7 @@ admin.site.register(ListenAndRespond, ListenAndRespondAdmin)
 
 from . import models
 from . models import Question
-from .models import User, Quiz  # Answer
+from .models import User # Answer
 from .models import FillTheBlanks
 from .models import InteractiveWriting
 # Register your models here.
@@ -102,7 +102,7 @@ admin.site.register(ReadandComplete)
 # admin.site.register(Option)
 # admin.site.register(Answer)
 
-admin.site.register(Quiz)
+# admin.site.register(Quiz)
 
 
 class TaskAdmin(admin.ModelAdmin):

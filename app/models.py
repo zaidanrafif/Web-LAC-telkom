@@ -126,14 +126,14 @@ from django.contrib.auth.models import User
 #         return f"Answer for {self.kuis.task}: {self.selected_option} ({'Correct' if self.is_correct else 'Incorrect'})"
 
 
-class Quiz(models.Model):
-    audio_file = models.URLField()
-    correct_answer = models.CharField(max_length=255)
-    replays_left = models.IntegerField(default=3)
-    created_at = models.DateTimeField(auto_now_add=True)
+# class Quiz(models.Model):
+#     audio_file = models.URLField()
+#     correct_answer = models.CharField(max_length=255)
+#     replays_left = models.IntegerField(default=3)
+#     created_at = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
-        return f"Quiz {self.id}"
+#     def __str__(self):
+#         return f"Quiz {self.id}"
 
 
 class Practice(models.Model):
