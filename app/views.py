@@ -1347,10 +1347,10 @@ def listen_then_speak_view (request):
     lts = ListenThenSpeak.objects.get(pk=1)
     return render(request, 'kuis4.html', {'sample': lts})
 def read_then_speak_prepare_view (request):
-    rts = ReadThenSpeak.objects.get(pk=2)
+    rts = ReadThenSpeak.objects.get(pk=1)
     return render(request, 'kuis5prepare.html', {'topics': rts, 'list': rts})
 def read_then_speak_view (request):
-    rts = ReadThenSpeak.objects.get(pk=2)
+    rts = ReadThenSpeak.objects.get(pk=1)
     return render(request, 'kuis5.html', {'topics': rts, 'list': rts, 'sample': rts})
 def speaking_sample_prepare_view (request):
     ss = SpeakingSample.objects.get(pk=1)

@@ -25,9 +25,108 @@
 																</div>
 																<div class="col-md-6">
 																	<div class="btn-list text-end">
-																		<a href='index' class="btn btn-outline-default">QUIT TEST</a>
+																		<a href='index' class="btn btn-outline-default" id='quitButton'>QUIT TEST</a>
 																	</div>
 																</div>
+																<div id="customModal" class="modal">
+																	<div class="modal-content">
+																	  <p>Are you sure?</p>
+																	  <div class="modal-buttons">
+																		<button id="confirmQuit" class="btn btn-primary">YES</button>
+																		<button id="cancelQuit" class="btn btn-danger">NO</button>
+																	  </div>
+																	</div>
+																</div>
+																<style>
+																	.modal {
+																	display: none; /* Hidden by default */
+																	position: fixed; /* Stay in place */
+																	z-index: 1; /* Sit on top */
+																	left: 0;
+																	top: 0;
+																	width: 100%; /* Full width */
+																	height: 100%; /* Full height */
+																	overflow: auto; /* Enable scroll if needed */
+																	background-color: rgba(0, 0, 0, 0.5); /* Black with opacity */
+																	}
+									
+																	/* Modal Content */
+																	.modal-content {
+																	position: relative;
+																	background-color: #fff;
+																	margin: 15% auto; /* 15% from the top and centered */
+																	padding: 20px;
+																	border: 1px solid #888;
+																	width: 80%; /* Could be more or less, depending on screen size */
+																	max-width: 400px;
+																	border-radius: 5px;
+																	text-align: center; /* Center the text */
+																	}
+									
+																	.modal-content p {
+																	font-size: 1.5em; /* Increase font size (adjust as needed) */
+																	font-weight: bold; /* Optional: Make the text bold */
+																	margin: 0 0 20px 0; /* Optional: Add some spacing at the bottom */
+																	}
+									
+																	/* Close Button */
+																	.close {
+																	color: #aaa;
+																	float: right;
+																	font-size: 28px;
+																	font-weight: bold;
+																	}
+									
+																	.close:hover,
+																	.close:focus {
+																	color: black;
+																	text-decoration: none;
+																	cursor: pointer;
+																	}
+									
+																	/* Buttons */
+																	.modal button {
+																	margin: 10px 0;
+																	padding: 10px 20px;
+																	}
+																</style>
+																<script>
+																	document.addEventListener("DOMContentLoaded", function() {
+																		// Dapatkan elemen modal
+																		var modal = document.getElementById("customModal");
+																	
+																		// Dapatkan tombol yang membuka modal
+																		var quitButton = document.getElementById("quitButton");
+																	
+																		// Dapatkan tombol YES dan NO
+																		var confirmQuit = document.getElementById("confirmQuit");
+																		var cancelQuit = document.getElementById("cancelQuit");
+																	
+																		// Saat tombol "QUIT TEST" diklik, buka modal
+																		quitButton.onclick = function(e) {
+																			e.preventDefault(); // Mencegah tindakan default dari link
+																			modal.style.display = "block"; // Tampilkan modal
+																		}
+																	
+																		// Saat tombol "NO" diklik, tutup modal
+																		cancelQuit.onclick = function() {
+																			modal.style.display = "none"; // Sembunyikan modal
+																		}
+																	
+																		// Saat tombol "YES" diklik, pindah ke halaman lain
+																		confirmQuit.onclick = function() {
+																			// Ganti URL di sini dengan halaman yang diinginkan
+																			window.location.href = "http://127.0.0.1:8000/index";
+																		}
+																	
+																		// Tutup modal jika pengguna mengklik di luar modal
+																		window.onclick = function(event) {
+																			if (event.target == modal) {
+																				modal.style.display = "none"; // Sembunyikan modal
+																			}
+																		}
+																	});
+																	</script>
 															</div>
 														</div>
 														<div class="container mt-5">
@@ -173,7 +272,7 @@
 
 															  <script>
 																document.getElementById("myButton").addEventListener("click", function() {
-																	window.location.href = "writing_sample";
+																	window.location.href = "speaking_sample_prepare";
 																});S
 															  </script>
                                                             
